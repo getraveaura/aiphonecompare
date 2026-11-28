@@ -3,12 +3,18 @@ import Base from '../../layouts/Base.astro';
 import models from '../../data/cost-models.json';
 import vendors from '../../data/vendors.json';
 import { DEFAULT_INPUT, INDUSTRY_OPTIONS, quoteDirectory, quoteSummary, shownBill } from '../../lib/calculator.mjs';
+import { HIRE_OVERHEAD, HIRE_WAGE, hireQuote, hireSavingsCents, lowestReadyMonthly } from '../../lib/hire.mjs';
+import { formatUsd } from '../../lib/cost.mjs';
 import { formatDate } from '../../lib/stories.mjs';
 import { outboundLink, REFERRAL_NOTE } from '../../lib/outbound.mjs';
 import { hostLabel, shortDay } from '../../lib/source-label.mjs';
 import SetupNextStep from '../../components/SetupNextStep.astro';
 const quote = quoteDirectory(vendors, models, DEFAULT_INPUT);
-const description = 'Calculate your monthly and first-year AI receptionist bill from published plans. If a company does not publish a fee, we say so instead of guessing. For AI receptionist pricing and cost, start on the cost page.';
+const hire = hireQuote();
+const hireAi = lowestReadyMonthly(quote.priced);
+const hireGap = hireAi ? hireSavingsCents(hire.monthlyCents, hireAi.monthlyCents) : null;
+const wageTimesYear = (HIRE_WAGE.medianHourly * HIRE_WAGE.fullTimeHours).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+const description = 'Calculate your monthly and first-year AI receptionist bill from published plans, and compare it with hiring a receptionist. If a company does not publish a fee, we say so instead of guessing.';
 const pageUrl = new URL('/cost/calculator/', Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
@@ -40,9 +46,37 @@ const jsonld = {
       <ul class="trust-chips"><li>Free, no sign-up</li><li>Real prices from each company</li><li>Rankings not for sale</li></ul>
       <p class="tool-line">Already paying for one? <a id="overpaying-link" href="/overpaying/">Compare what you pay with these plans</a>.</p>
       <p class="tool-line">Thinking about a live receptionist instead? See <a href="/cost/ai-vs-live-receptionist/">what live and AI cost at 50, 150 and 300 calls</a>.</p>
+      <p class="tool-line">Hiring your own receptionist? <a href="#hire">Compare that wage with these plans</a>. The live page is an outsourced answering service, not an employee.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" href="/match/" data-offer-cta="match" data-offer-cta-source="calculator">Find my best match <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary btn-lg" href="#hire">Compare with hiring a receptionist</a>
+      </div>
     </div>
   </header>
   <div class="wrap stack">
+    <section id="hire" aria-labelledby="hire-heading">
+      <h2 id="hire-heading" class="section-title">Compare with hiring a receptionist</h2>
+      <p>This is an in-house employee, not a live answering service. The wage starts at the BLS median for receptionists and information clerks. Hours and employer overhead start from published BLS figures, and you can change them. Every monthly total is our calculation.</p>
+      <form id="hire-form" class="calc-form cost-form">
+        <div>
+          <label for="hire-wage">Hourly wage, dollars</label>
+          <input id="hire-wage" name="wage" type="number" inputmode="decimal" min="0" max="200" step="0.01" value={hire.hourly} aria-describedby="hire-wage-hint">
+          <p id="hire-wage-hint" class="hint">Starts at {'$'}{HIRE_WAGE.medianHourly} an hour, the {HIRE_WAGE.period} national median for SOC {HIRE_WAGE.soc}. <a href={HIRE_WAGE.source}>{HIRE_WAGE.sourceLabel}</a>. Change it if you would pay a different wage.</p>
+        </div>
+        <div>
+          <label for="hire-hours">Hours per week</label>
+          <input id="hire-hours" name="hours" type="number" inputmode="decimal" min="0" max="80" step="0.5" value={hire.hoursPerWeek} aria-describedby="hire-hours-hint">
+          <p id="hire-hours-hint" class="hint">40 hours a week is the BLS full-time year of {HIRE_WAGE.fullTimeHours.toLocaleString('en-US')} hours (40 × 52). Change it for a part-time hire.</p>
+        </div>
+        <div>
+          <label for="hire-overhead">Employer overhead, percent of wages</label>
+          <input id="hire-overhead" name="overhead" type="number" inputmode="decimal" min="0" max="200" step="0.01" value={hire.overheadPercent} aria-describedby="hire-overhead-hint">
+          <p id="hire-overhead-hint" class="hint">{hire.overheadPercent}% (our calculation): {'$'}{HIRE_OVERHEAD.benefitsHourly} of benefits ÷ {'$'}{HIRE_OVERHEAD.wagesHourly} of wages. BLS says benefits were {HIRE_OVERHEAD.benefitsShareOfPay}% of total pay ({'$'}{HIRE_OVERHEAD.benefitsHourly} of {'$'}{HIRE_OVERHEAD.totalHourly}) for {HIRE_OVERHEAD.group} in {HIRE_OVERHEAD.period}. That group is wider than receptionists. <a href={HIRE_OVERHEAD.source}>{HIRE_OVERHEAD.sourceLabel}</a>.</p>
+        </div>
+      </form>
+      <p id="hire-result"><strong>{hire.monthly}/mo (our calculation)</strong> with overhead. Wages alone are {hire.wageOnly}/mo (our calculation). {hireAi ? `The lowest ready-made AI plan at these calls is ${shownBill(hireAi.monthly, hireAi.worked)} for ${hireAi.name}. The gap is ${formatUsd(hireGap)}/mo (our calculation).` : 'No ready-made AI plan on this page has a complete monthly price at these calls, so the gap is not reported.'}</p>
+      <p class="note">BLS also publishes a median annual wage of {'$'}{HIRE_WAGE.medianAnnual.toLocaleString('en-US')} for this occupation. That figure is wages only. {'$'}{HIRE_WAGE.medianHourly} × {HIRE_WAGE.fullTimeHours.toLocaleString('en-US')} hours is {wageTimesYear} (our calculation), the same median rounded to the cent. This occupation excludes answering-service operators (SOC 43-2011). Benefits, taxes, and paid time off in your city are not in the wage. <a href={HIRE_WAGE.handbook}>BLS Occupational Outlook Handbook</a>.</p>
+    </section>
     <form id="calc-form" class="calc-form cost-form">
       <div>
         <label for="industry">Industry</label>
@@ -167,6 +201,8 @@ const jsonld = {
   import models from '../../data/cost-models.json';
   import vendors from '../../data/vendors.json';
   import { calculatorPath, parseCalculatorQuery, quoteDirectory, quoteSummary, shownBill } from '../../lib/calculator.mjs';
+  import { hireQuote, hireSavingsCents, lowestReadyMonthly } from '../../lib/hire.mjs';
+  import { formatUsd } from '../../lib/cost.mjs';
   import { overpayingPath } from '../../lib/overpaying.mjs';
   import { track } from '../../lib/analytics.mjs';
   import { outboundLink, REFERRAL_NOTE } from '../../lib/outbound.mjs';
@@ -368,9 +404,33 @@ const jsonld = {
     });
   }
 
+  function readHire() {
+    const hourly = Number(document.getElementById('hire-wage').value);
+    const hoursPerWeek = Number(document.getElementById('hire-hours').value);
+    const overheadPercent = Number(document.getElementById('hire-overhead').value);
+    return hireQuote({
+      hourly: Number.isFinite(hourly) ? hourly : undefined,
+      hoursPerWeek: Number.isFinite(hoursPerWeek) ? hoursPerWeek : undefined,
+      overheadPercent: Number.isFinite(overheadPercent) ? overheadPercent : undefined,
+    });
+  }
+
+  function paintHire(quote) {
+    const result = document.getElementById('hire-result');
+    if (!result) return;
+    const staff = readHire();
+    const ai = lowestReadyMonthly(quote.priced);
+    const gap = ai ? hireSavingsCents(staff.monthlyCents, ai.monthlyCents) : null;
+    const aiLine = ai
+      ? ` The lowest ready-made AI plan at these calls is ${shownBill(ai.monthly, ai.worked)} for ${ai.name}. The gap is ${formatUsd(gap)}/mo (our calculation).`
+      : ' No ready-made AI plan on this page has a complete monthly price at these calls, so the gap is not reported.';
+    result.textContent = `${staff.monthly}/mo (our calculation) with overhead. Wages alone are ${staff.wageOnly}/mo (our calculation).${aiLine}`;
+  }
+
   function update(fromUser = false) {
     const quote = quoteDirectory(vendors, models, readForm());
     paint(quote);
+    paintHire(quote);
     if (fromUser) trackUse(quote);
   }
 
@@ -385,6 +445,10 @@ const jsonld = {
   }
 
   form.addEventListener('input', () => update(true));
+  document.getElementById('hire-form').addEventListener('input', () => {
+    update(true);
+    track('tool_used', { tool: 'hire_vs_ai' });
+  });
   document.getElementById('calc-update').addEventListener('click', () => update(true));
   document.getElementById('copy-link').addEventListener('click', async () => {
     const url = `${location.origin}${calculatorPath(readForm())}`;

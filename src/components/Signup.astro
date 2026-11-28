@@ -31,13 +31,13 @@ const industries = [
     <button class="btn btn-primary" type="submit" id="signup-submit">Join the list</button>
     <p id="signup-status" class="note" role="status" aria-live="polite"></p>
   </form>
-  <p class="note">We store the email and the industry in a database table the public can't read, and send a confirmation from timothy@aiphonecompare.com. To leave the list, reply to any email. Details are in the <a href="/privacy/">privacy policy</a>.</p>
+  <p class="note">We store the email and the industry in a database table the public can't read, and send a confirmation from timothy@aiphonecompare.com. If that save fails, email <a href="mailto:timothy@aiphonecompare.com?subject=Stories%20list">timothy@aiphonecompare.com</a> with your industry and we will add you. To leave the list, reply to any email. Details are in the <a href="/privacy/">privacy policy</a>.</p>
   <noscript>
     <p>This form needs JavaScript. Email <a href="mailto:timothy@aiphonecompare.com?subject=Stories%20list">timothy@aiphonecompare.com</a> with your industry instead.</p>
   </noscript>
 </section>
 <script>
-  import { LEAD_ENDPOINT, buildStoriesPayload, storiesSignupMessage } from '../lib/leads.mjs';
+  import { LEAD_ENDPOINT, LEAD_MAIL, buildStoriesPayload, leadMailto, storiesSignupMessage } from '../lib/leads.mjs';
   import { track } from '../lib/analytics.mjs';
 
   const form = document.getElementById('story-signup') as HTMLFormElement | null;
@@ -69,10 +69,22 @@ const industries = [
         code = 0;
       }
       button.disabled = false;
-      status.textContent = storiesSignupMessage(code, ok);
+      status.replaceChildren();
       if (ok) {
+        status.textContent = storiesSignupMessage(code, true);
         form.reset();
         track('lead_submit', { source: 'stories_signup', industry: payload.industry });
+      } else {
+        status.append(document.createTextNode(`${storiesSignupMessage(code, false)} `));
+        const mail = document.createElement('a');
+        const address = String(document.getElementById('signup-email')?.value || '');
+        mail.href = leadMailto({
+          subject: 'Stories list',
+          body: `Please add me to the stories list.\nEmail: ${address}\nIndustry: ${payload.industry}\n`,
+        });
+        mail.textContent = `Email ${LEAD_MAIL}`;
+        status.append(mail);
+        track('lead_submit_failed', { source: 'stories_signup', status: code });
       }
     });
   }

@@ -104,6 +104,10 @@ test('the newer industry guides list only vendors with their own industry pages'
     if (path === '/best/property-management/') {
       assert.match(page.scope, /property-management directory/i);
       assert.equal(page.industryPath, '/industries/property-management/');
+    } else if (path === '/best/chiropractors/') {
+      assert.equal(page.industryPath, '/industries/chiropractic/');
+    } else if (path === '/best/auto-repair/') {
+      assert.equal(page.industryPath, '/industries/auto-repair/');
     } else {
       assert.match(page.scope, /does not keep a separate .+ directory/i);
       assert.ok(!page.industryPath);

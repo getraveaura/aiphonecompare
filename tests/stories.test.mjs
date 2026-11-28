@@ -1,10 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import stories from '../src/data/stories.json' with { type: 'json' };
 import vendors from '../src/data/vendors.json' with { type: 'json' };
 import baseline from '../src/data/price-baseline.json' with { type: 'json' };
 import priceLog from '../src/data/price-changes.json' with { type: 'json' };
-import { byEvidence, catchGroups, addedThisWeek } from '../src/lib/stories.mjs';
+import { byEvidence, caseStudyFields, catchGroups, addedThisWeek, NOT_REPORTED } from '../src/lib/stories.mjs';
 import { questionsFor } from '../src/lib/checklist.mjs';
 import { renderFeed } from '../src/lib/feed.mjs';
 
@@ -52,6 +53,25 @@ test('every story has a source URL and date', () => {
       assert.ok(item.sources.length, item.id);
       for (const source of item.sources) assertSource(source, item.id);
     }
+  }
+});
+
+test('case studies copy reported fields and leave the rest not reported', () => {
+  const crosby = caseStudyFields(stories.find((story) => story.slug === 'crosby-roofing-callrail-labor-day-storm'));
+  assert.equal(crosby.business, 'Crosby Roofing');
+  assert.equal(crosby.chose, 'CallRail (Voice Assist)');
+  assert.equal(crosby.cost, NOT_REPORTED);
+  assert.deepEqual(crosby.catch, [NOT_REPORTED]);
+  assert.match(crosby.results, /33 calls/);
+  assert.equal(crosby.source.url, stories.find((story) => story.slug === 'crosby-roofing-callrail-labor-day-storm').sources[0].url);
+  const findlay = caseStudyFields(stories.find((story) => story.slug === 'findlay-automotive-flai-service-calls'));
+  assert.equal(findlay.business, 'Findlay Automotive Group');
+  assert.equal(findlay.chose, 'Flai');
+  assert.equal(findlay.cost, NOT_REPORTED);
+  assert.equal(findlay.catch.length, 2);
+  const page = fs.readFileSync(new URL('../src/pages/stories/[slug].astro', import.meta.url), 'utf8');
+  for (const heading of ['Problem', 'What they chose', 'Costs as reported', 'Results as reported', 'The catch', 'Source']) {
+    assert.match(page, new RegExp(heading));
   }
 });
 

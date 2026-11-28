@@ -8,6 +8,7 @@ import { servicesWithoutFullBill, unpricedBillSentence } from '../../lib/calcula
 import { BEST_SHORTLIST_SLUGS, bestFaqs } from '../../lib/best-faqs.mjs';
 import { billsByKind, readyRange } from '../../lib/cost-table.mjs';
 import { articleNode, breadcrumbNode } from '../../lib/answers.mjs';
+import { comparisonGraph } from '../../lib/schema.mjs';
 import { AUDIT_PATH, showAuditLinks } from '../../lib/audit.mjs';
 import { formatDate } from '../../lib/stories.mjs';
 import { latestVerifiedDate } from '../../lib/quotable.mjs';
@@ -16,9 +17,9 @@ import { hostLabel, shortDay } from '../../lib/source-label.mjs';
 const bySlug = Object.fromEntries(vendors.map((vendor) => [vendor.slug, vendor]));
 const ready = Object.fromEntries(billsByKind(models, 'ready').map((row) => [row.slug, row]));
 const aiRange = readyRange(models, 150);
-const title = 'Best AI phone receptionist for small business (2026)';
-const h1 = 'Best AI phone receptionists for small businesses (2026)';
-const description = 'An independent shortlist of AI phone receptionists. We start with the tools we already track, show prices from each company, and say when a fee is not listed.';
+const title = 'Best AI phone answering service (2026)';
+const h1 = 'Best AI phone answering service (2026)';
+const description = 'Best AI phone answering service for 2026: an independent shortlist. Prices come from each company, and we say when a fee is not listed.';
 const pageUrl = new URL('/best/ai-phone-receptionists/', Astro.site).href;
 const site = new URL('/', Astro.site).href;
 const checked = latestVerifiedDate(vendors, models);
@@ -75,17 +76,14 @@ const jsonld = {
     articleNode({ url: pageUrl, headline: h1, description, modified: checked, site }),
     breadcrumbNode([['Home', site], ['Best', new URL('/best/', site).href], [h1, pageUrl]]),
     { '@type': 'FAQPage', url: pageUrl, mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
-    {
-      '@type': 'ItemList',
-      name: 'AI phone receptionists compared by situation',
-      itemListElement: picks.map((pick, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: pick.name,
-        url: new URL(`/vendors/${pick.slug}/`, site).href,
-        description: pick.start,
-      })),
-    },
+    ...comparisonGraph({
+      vendors: picks.map((pick) => bySlug[pick.slug]).filter(Boolean),
+      providers: models.providers,
+      pageUrl,
+      listName: h1,
+      dateModified: checked,
+      site,
+    }),
   ],
 };
 const quick = `The best AI phone receptionist for a small business depends on how you are billed and what has to happen on the call. Prices come straight from each company's pricing page. We compare tools we already track.`;
@@ -104,6 +102,11 @@ const situationIds = new Set(['lowest-price', 'repeat-callers', 'human', 'indust
         </ol>
       </nav>
       <h1>{h1}</h1>
+      <p class="lead">This is the best AI phone receptionists shortlist for a small business, written for people comparing an answering service.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" href="/match/" data-offer-cta="match" data-offer-cta-source="best-ai">Find my best match <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary btn-lg" href="/cost/calculator/" data-offer-cta="calculator" data-offer-cta-source="best-ai">See my monthly cost</a>
+      </div>
       <p class="byline">By the {author}. Page updated <time datetime={checked}>{checkedLabel}</time>. Each row shows the date its price was checked. No one pays for placement. <a href="/about/">How this site works</a>.</p>
       <QuickAnswer text={quick} label="The short answer" />
       <p class="lead">If your calls are short and few, start with the lowest prices on the <a href="/best/under-50/">under-$50</a> and <a href="/best/under-100/">under-$100</a> lists, then confirm the real bill on the <a href="/cost/">cost page</a>. If the same customers call back, look at a unique-caller plan. If a person must be able to take over, look at Smith.ai, Abby Connect, or Ruby, and compare them on the <a href="/cost/ai-vs-live-receptionist/">live-versus-AI page</a>.</p>

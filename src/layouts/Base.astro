@@ -40,11 +40,14 @@ const groups = [
     ['/industries/plumbing/', 'Plumbing'],
     ['/industries/medical/', 'Medical'],
     ['/industries/property-management/', 'Property management'],
+    ['/industries/chiropractic/', 'Chiropractic'],
+    ['/industries/auto-repair/', 'Auto repair'],
     ['/vendors/', 'All vendors'],
   ]],
   ['Tools', [
     ['/match/', 'Match me to a tool'],
     ['/cost/calculator/', 'Cost calculator'],
+    ['/cost/calculator/#hire', 'Hire vs AI'],
     ['/overpaying/', 'Am I overpaying?'],
     ['/missed-call-calculator/', 'Missed-call calculator'],
     ['/cost/', 'Pricing and cost'],
@@ -172,6 +175,8 @@ const groupActive = (items) => items.some(([href]) => path === href || (href !==
           <a href="/best/">Industry guides</a>
           <a href="/alternatives/">Alternatives</a>
           <a href="/best/under-100/">Under $100/mo</a>
+          <a href="/industries/chiropractic/">Chiropractic</a>
+          <a href="/industries/auto-repair/">Auto repair</a>
           <a href="/vendors/">Vendors</a>
           <a href="/ai-answering-service/">AI answering service</a>
           <a href="/small-business/">Small business</a>
@@ -180,6 +185,7 @@ const groupActive = (items) => items.some(([href]) => path === href || (href !==
           <h2>Tools</h2>
           <a href="/match/">Match</a>
           <a href="/cost/calculator/">Calculator</a>
+          <a href="/cost/calculator/#hire">Hire vs AI</a>
           <a href="/overpaying/">Price check</a>
           <a href="/missed-call-calculator/">Missed-call calculator</a>
           {showAuditLinks() && <a href={AUDIT_PATH}>Call coverage check</a>}

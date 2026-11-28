@@ -25,8 +25,34 @@ export function industryLabel(id) {
   return LABEL[id] || EXTRA_LABEL[id] || id;
 }
 
+const EXTRA_HREF = {
+  chiropractic: '/industries/chiropractic/',
+  auto: '/industries/auto-repair/',
+};
+
 export function industryHref(id) {
-  return HREF[id] || '';
+  return HREF[id] || EXTRA_HREF[id] || '';
+}
+
+export const NOT_REPORTED = 'not reported';
+
+function reported(value) {
+  const text = value == null ? '' : String(value).trim();
+  return text || NOT_REPORTED;
+}
+
+// Case-study fields copied from the story record. A blank stays "not reported".
+export function caseStudyFields(story) {
+  const catches = (story.catches || []).map((item) => String(item.summary || '').trim()).filter(Boolean);
+  return {
+    business: reported(story.business),
+    problem: reported(story.whatTheyDid),
+    chose: reported(story.vendorName),
+    cost: reported(story.cost),
+    results: reported(story.outcome),
+    catch: catches.length ? catches : [NOT_REPORTED],
+    source: (story.sources || [])[0] || null,
+  };
 }
 
 export function formatDate(iso) {

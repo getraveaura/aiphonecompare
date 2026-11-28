@@ -6,13 +6,15 @@ const {
   primary = ['/match/', 'Find my best match'],
   secondary = ['/cost/calculator/', 'See my monthly cost'],
   trust = ['Free, no sign-up', 'Real prices from each company', 'Rankings not for sale'],
+  source = 'plain-intro',
 } = Astro.props;
+const offerFor = (href) => (String(href).includes('/match/') ? 'match' : String(href).includes('/cost/calculator') ? 'calculator' : String(href).includes('/audit') ? 'audit' : 'next');
 ---
 <div class="plain-intro">
   {text && <p class="plain-intro-text">{text}</p>}
   <div class="plain-intro-cta">
-    <a class="btn btn-primary" href={primary[0]}>{primary[1]} <span class="arrow" aria-hidden="true">→</span></a>
-    {secondary && <a class="btn btn-secondary" href={secondary[0]}>{secondary[1]}</a>}
+    <a class="btn btn-primary" href={primary[0]} data-offer-cta={offerFor(primary[0])} data-offer-cta-source={source}>{primary[1]} <span class="arrow" aria-hidden="true">→</span></a>
+    {secondary && <a class="btn btn-secondary" href={secondary[0]} data-offer-cta={offerFor(secondary[0])} data-offer-cta-source={source}>{secondary[1]}</a>}
   </div>
   {trust.length > 0 && <ul class="trust-chips">{trust.map((t) => <li>{t}</li>)}</ul>}
 </div>

@@ -4,11 +4,12 @@ import Base from '../../layouts/Base.astro';
 import Share from '../../components/Share.astro';
 import Checklist from '../../components/Checklist.astro';
 import stories from '../../data/stories.json';
-import { formatDate, industryHref, industryLabel } from '../../lib/stories.mjs';
+import { caseStudyFields, formatDate, industryHref, industryLabel, NOT_REPORTED } from '../../lib/stories.mjs';
 export function getStaticPaths() {
   return stories.map((story) => ({ params: { slug: story.slug }, props: { story } }));
 }
 const { story } = Astro.props;
+const study = caseStudyFields(story);
 const primary = story.sources[0];
 const description = story.whatTheyDid.slice(0, 220);
 const url = new URL(`/stories/${story.slug}/`, Astro.site).href;
@@ -45,7 +46,7 @@ const jsonld = {
     <dl class="record">
       <div>
         <dt>Business</dt>
-        <dd>{story.business || <span class="missing">Not stated</span>}</dd>
+        <dd>{study.business === NOT_REPORTED ? <span class="missing">not reported</span> : study.business}</dd>
       </div>
       <div>
         <dt>Industry</dt>
@@ -58,38 +59,44 @@ const jsonld = {
           ))}
         </dd>
       </div>
-      <div>
-        <dt>Vendor</dt>
-        <dd>
-          {story.vendorSlug
-            ? <a href={`/vendors/${story.vendorSlug}/`}>{story.vendorName}</a>
-            : (story.vendorName || <span class="missing">Not stated</span>)}
-        </dd>
-      </div>
-      <div>
-        <dt>Cost</dt>
-        <dd>{story.cost || <span class="missing">Not stated</span>}</dd>
-      </div>
     </dl>
+    <section>
+      <h2 class="section-title">Problem</h2>
+      <p>{study.problem === NOT_REPORTED ? <span class="missing">not reported</span> : study.problem}</p>
+    </section>
+    <section>
+      <h2 class="section-title">What they chose</h2>
+      <p>
+        {study.chose === NOT_REPORTED
+          ? <span class="missing">not reported</span>
+          : story.vendorSlug
+            ? <a href={`/vendors/${story.vendorSlug}/`}>{study.chose}</a>
+            : study.chose}
+      </p>
+    </section>
+    <section>
+      <h2 class="section-title">Costs as reported</h2>
+      <p>{study.cost === NOT_REPORTED ? <span class="missing">not reported</span> : study.cost}</p>
+    </section>
+    <section>
+      <h2 class="section-title">Results as reported</h2>
+      <p>{study.results === NOT_REPORTED ? <span class="missing">not reported</span> : study.results}</p>
+    </section>
+    <section>
+      <h2 class="section-title">The catch</h2>
+      {study.catch.map((item) => <p>{item === NOT_REPORTED ? <span class="missing">not reported</span> : item}</p>)}
+    </section>
+    <section>
+      <h2 class="section-title">Source</h2>
+      {study.source
+        ? <p><a href={study.source.url} rel="nofollow noopener">{study.source.publisher}: {study.source.title}</a>{study.source.date ? <> (dated <time datetime={study.source.date}>{formatDate(study.source.date)}</time>)</> : null}</p>
+        : <p class="missing">not reported</p>}
+    </section>
     <p class="story-proof">
       {primary && <a href={primary.url} rel="nofollow noopener">{story.source_publisher}: {primary.title} (dated {formatDate(primary.date)})</a>}
       {story.archive_url && <> · <a href={story.archive_url} rel="noopener">Saved copy</a></>}
     </p>
     <p class="checked-line">What we checked: {story.verified_claims}</p>
-    <section>
-      <h2 class="section-title">What they did</h2>
-      <p>{story.whatTheyDid}</p>
-    </section>
-    <section>
-      <h2 class="section-title">What went wrong, or the catch</h2>
-      {story.catches?.length
-        ? story.catches.map((item) => <p>{item.summary}</p>)
-        : <p class="missing">Not stated</p>}
-    </section>
-    <section>
-      <h2 class="section-title">Outcome</h2>
-      <p>{story.outcome}</p>
-    </section>
     <SetupNextStep source={`story_${story.slug}`} title="Want this set up the right way for your business?" />
     <Share url={url} title={story.title} />
     <Checklist catches={story.catches || []} />

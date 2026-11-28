@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import { calculatorPath, parseCalculatorQuery, quoteDirectory } from '../src/lib/calculator.mjs';
+import { HIRE_OVERHEAD, HIRE_WAGE, hireMonthlyCents, hireQuote, overheadMarkupPercent } from '../src/lib/hire.mjs';
 import models from '../src/data/cost-models.json' with { type: 'json' };
 import vendors from '../src/data/vendors.json' with { type: 'json' };
 
@@ -73,6 +74,25 @@ test('mins is accepted as an alias for minutes, with minutes taking precedence',
   assert.equal(parseCalculatorQuery({ industry: 'dental', calls: '300', mins: '3' }).minutes, 3);
   assert.equal(parseCalculatorQuery({ mins: '4.5' }).minutes, 4.5);
   assert.equal(parseCalculatorQuery({ minutes: '2', mins: '5' }).minutes, 2);
+});
+
+test('in-house cost uses the BLS wage and labels the overhead as our calculation', () => {
+  assert.equal(HIRE_WAGE.medianHourly, 18.27);
+  assert.equal(HIRE_WAGE.medianAnnual, 38010);
+  assert.equal(HIRE_WAGE.soc, '43-4171');
+  assert.equal(overheadMarkupPercent(11.51, 25.22), 45.64);
+  assert.equal(HIRE_OVERHEAD.markupPercent, 45.64);
+  const quote = hireQuote();
+  const cents = hireMonthlyCents({ hourly: 18.27, hoursPerWeek: 40, overheadPercent: 45.64 });
+  assert.equal(quote.monthlyCents, cents);
+  assert.equal(quote.monthly.endsWith('(our calculation)'), false);
+  const page = fs.readFileSync(new URL('../src/pages/cost/calculator.astro', import.meta.url), 'utf8');
+  const hire = fs.readFileSync(new URL('../src/lib/hire.mjs', import.meta.url), 'utf8');
+  assert.match(page, /id="hire"/);
+  assert.match(page, /HIRE_WAGE\.source/);
+  assert.match(hire, /bls\.gov\/news\.release\/ocwage\.t01\.htm/);
+  assert.match(hire, /bls\.gov\/news\.release\/ecec\.t04\.htm/);
+  assert.match(page, /\(our calculation\)/);
 });
 
 test('the share path round-trips the inputs', () => {

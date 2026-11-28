@@ -11,7 +11,9 @@ import AnswerSummary from './AnswerSummary.astro';
 import AuditCta from './AuditCta.astro';
 import NextSteps from './NextSteps.astro';
 import { industrySummary, sourceLinks, articleNode, breadcrumbNode } from '../lib/answers.mjs';
+import { comparisonGraph } from '../lib/schema.mjs';
 import data from '../data/vendors.json';
+import models from '../data/cost-models.json';
 import stories from '../data/stories.json';
 import { catchGroups, industryLabel, storiesForIndustry } from '../lib/stories.mjs';
 import { accent } from '../lib/industries.mjs';
@@ -63,6 +65,8 @@ const industries = [
   ['plumbing', 'Plumbing', '/industries/plumbing/'],
   ['medical', 'Medical', '/industries/medical/'],
   ['property', 'Property management', '/industries/property-management/'],
+  ['chiropractic', 'Chiropractic', '/industries/chiropractic/'],
+  ['auto', 'Auto repair', '/industries/auto-repair/'],
 ].filter(([id]) => id !== key);
 const dfy = dfyForIndustryPage(key);
 const summary = industrySummary({ key, vendors, priceSentence });
@@ -80,7 +84,7 @@ const jsonld = {
     articleNode({ url: pageUrl, headline: pageTitle, description: metaDescription, modified: latest, citations: vendors.map((v) => (v.sources || [])[0]).filter(Boolean), site }),
     breadcrumbNode([['Home', site], [title, pageUrl]]),
     { '@type': 'WebPage', name: title, url: new URL(Astro.url.pathname, Astro.site).href, isPartOf: { '@id': new URL('/#website', Astro.site).href }, ...(latest ? { dateModified: latest } : {}) },
-    { '@type': 'ItemList', name: title, ...(latest ? { dateModified: latest } : {}), itemListElement: vendors.map((v, i) => ({ '@type': 'ListItem', position: i + 1, name: v.name, url: new URL(`/vendors/${v.slug}/`, Astro.site).href })) },
+    ...comparisonGraph({ vendors, providers: models.providers, pageUrl, listName: title, dateModified: latest, site }),
     { '@type': 'FAQPage', mainEntity: allFaqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
   ],
 };

@@ -7,6 +7,8 @@ import Base from '../../layouts/Base.astro';
 import AuditCta from '../../components/AuditCta.astro';
 import models from '../../data/cost-models.json';
 import { articleNode } from '../../lib/answers.mjs';
+import { comparisonGraph } from '../../lib/schema.mjs';
+import vendors from '../../data/vendors.json';
 import { AUDIT_PATH, showAuditLinks } from '../../lib/audit.mjs';
 import { readyRange } from '../../lib/cost-table.mjs';
 import { formatDate } from '../../lib/stories.mjs';
@@ -69,6 +71,14 @@ const jsonld = {
       { '@type': 'ListItem', position: 2, name: 'Cost', item: new URL('/cost/', Astro.site).href },
       { '@type': 'ListItem', position: 3, name: 'AI vs live receptionist cost', item: pageUrl },
     ] },
+    ...comparisonGraph({
+      vendors: ['dialzara', 'smith-ai', 'agentzap', 'abby-connect', 'ruby'].map((slug) => vendors.find((vendor) => vendor.slug === slug)).filter(Boolean),
+      providers: models.providers,
+      pageUrl,
+      listName: 'AI vs live receptionist cost',
+      dateModified: CHECKED,
+      site: new URL('/', Astro.site).href,
+    }),
   ],
 };
 const dock = audit ? [[AUDIT_PATH, 'Get my free check'], ['/cost/calculator/', 'See my cost']] : [['/cost/calculator/', 'See my monthly cost'], ['#prices', 'See prices']];
@@ -91,8 +101,10 @@ const dock = audit ? [[AUDIT_PATH, 'Get my free check'], ['/cost/calculator/', '
       <p class="lead">AI answers your routine calls for far less. A person still earns the extra on some calls, and we show you which.</p>
       <div class="cta vs-cta">
         {audit && <a class="btn btn-primary btn-lg" href={AUDIT_PATH} data-offer-cta="audit" data-offer-cta-source="ai-vs-live">Get my free check <span class="arrow" aria-hidden="true">→</span></a>}
-        <a class={audit ? 'btn btn-secondary btn-lg' : 'btn btn-primary btn-lg'} href="/cost/calculator/" data-offer-cta="calculator" data-offer-cta-source="ai-vs-live">See my monthly cost</a>
+        <a class={audit ? 'btn btn-secondary btn-lg' : 'btn btn-primary btn-lg'} href="/match/" data-offer-cta="match" data-offer-cta-source="ai-vs-live">Find my best match</a>
+        <a class="btn btn-secondary btn-lg" href="/cost/calculator/#hire" data-offer-cta="calculator" data-offer-cta-source="ai-vs-live">Compare with hiring</a>
       </div>
+      <p class="vs-intro">The live prices on this page are outsourced answering services. The hiring link uses the BLS receptionist wage.</p>
       <ul class="trust-chips"><li>Ready-made prices checked <time datetime={CHECKED}>{checkedLabel}</time></li><li>Every price linked to its source</li><li>Rankings not for sale</li></ul>
       </div>
       <aside class="vs-hero-card" aria-label="Monthly cost at 150 calls">

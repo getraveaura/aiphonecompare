@@ -1,14 +1,15 @@
 ---
 // Tidy "Next steps" block: up to 3 action cards, a small trust note, and an
 // optional "Other industries" chip row. Replaces run-on link paragraphs.
-const { cards = [], others = [], othersLabel = 'Other industries', trust = 'Sponsored listings are labeled. Rankings are not for sale.', title = 'Next steps', id = 'next-steps-title' } = Astro.props;
+const { cards = [], others = [], othersLabel = 'Other industries', trust = 'Sponsored listings are labeled. Rankings are not for sale.', title = 'Next steps', id = 'next-steps-title', source = 'next-steps' } = Astro.props;
+const offerFor = (href) => (String(href).includes('/match/') ? 'match' : String(href).includes('/cost/calculator') ? 'calculator' : String(href).includes('/audit') ? 'audit' : 'next');
 ---
 <nav class="next-steps" aria-labelledby={id}>
   <h2 id={id} class="next-steps-title">{title}</h2>
   <ul class="next-cards" role="list">
     {cards.filter((c) => c && c.href).map((c) => (
       <li>
-        <a href={c.href}>
+        <a href={c.href} data-offer-cta={offerFor(c.href)} data-offer-cta-source={source}>
           <span class="next-card-title">{c.title}</span>
           {c.text && <span class="next-card-text">{c.text}</span>}
           <span class="arrow" aria-hidden="true">→</span>

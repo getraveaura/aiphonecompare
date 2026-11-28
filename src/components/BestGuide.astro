@@ -11,6 +11,8 @@ import SetupNextStep from './SetupNextStep.astro';
 import AuditCta from './AuditCta.astro';
 import NextSteps from './NextSteps.astro';
 import { articleNode, breadcrumbNode, sourceLinks } from '../lib/answers.mjs';
+import { comparisonGraph } from '../lib/schema.mjs';
+import models from '../data/cost-models.json';
 import { industryLabel } from '../lib/stories.mjs';
 import { accent } from '../lib/industries.mjs';
 import { REFERRAL_NOTE } from '../lib/outbound.mjs';
@@ -43,7 +45,7 @@ const jsonld = {
     articleNode({ url: pageUrl, headline: page.title, description: page.description, modified: latest, citations: page.vendors.map((v) => (v.sources || [])[0]).filter(Boolean), site }),
     breadcrumbNode([['Home', site], ['Industry guides', new URL('/best/', Astro.site).href], [page.h1, pageUrl]]),
     { '@type': 'WebPage', name: page.h1, url: pageUrl, isPartOf: { '@id': new URL('/#website', Astro.site).href }, ...(latest ? { dateModified: latest } : {}) },
-    { '@type': 'ItemList', name: page.h1, ...(latest ? { dateModified: latest } : {}), itemListElement: page.vendors.map((v, i) => ({ '@type': 'ListItem', position: i + 1, name: v.name, url: new URL(`/vendors/${v.slug}/`, Astro.site).href })) },
+    ...comparisonGraph({ vendors: page.vendors, providers: models.providers, pageUrl, listName: page.h1, dateModified: latest, site }),
     { '@type': 'FAQPage', mainEntity: page.faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
   ],
 };
@@ -62,9 +64,9 @@ const jsonld = {
       <p class="industry-kicker"><IndustryIcon name={page.accent || page.industryKey} />{page.kicker || industryLabel(page.industryKey)}</p>
       <h1>{page.h1}</h1>
       <QuickAnswer text={page.answer} />
-      <PlainIntro text={`A plain-English guide to choosing an AI phone answering service for ${(page.kicker || industryLabel(page.industryKey)).toLowerCase()}: who is listed, what it costs and what to test before you buy.`} />
+      <PlainIntro source={page.path} text={`A plain-English guide to choosing an AI phone answering service for ${(page.kicker || industryLabel(page.industryKey)).toLowerCase()}: who is listed, what it costs and what to test before you buy.`} />
       <KeyFindings findings={page.keyFindings} verified={latest} sources={summarySources} cite={page.cite} note="Not a ranking: rows are A to Z." />
-      <NextSteps
+      <NextSteps source={page.path}
         cards={[
           { href: page.industryKey ? `/match/?industry=${page.industryKey}` : '/match/', title: 'Find my best match', text: 'Pick your call volume and must-haves' },
           { href: page.calculatorPath, title: 'See my monthly cost', text: 'Estimate a bill from published prices' },

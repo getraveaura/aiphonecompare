@@ -60,3 +60,9 @@ export function storiesSignupMessage(status, ok) {
   if (status === 0) return 'That did not save. Try again, or email timothy@aiphonecompare.com.';
   return 'That did not save. Check the email and the industry, then try again.';
 }
+
+export const LEAD_MAIL = 'timothy@aiphonecompare.com';
+
+export function leadMailto({ subject, body }) {
+  return `mailto:${LEAD_MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}

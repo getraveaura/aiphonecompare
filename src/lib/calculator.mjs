@@ -11,6 +11,8 @@ export const INDUSTRY_OPTIONS = [
   ['plumbing', 'Home services'],
   ['medical', 'Medical'],
   ['property', 'Property management'],
+  ['chiropractic', 'Chiropractic'],
+  ['auto', 'Auto repair'],
 ];
 
 export const DEFAULT_INPUT = {

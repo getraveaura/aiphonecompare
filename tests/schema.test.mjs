@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { firstSentence, latestChecked, priceChangeLead, vendorOffer } from '../src/lib/schema.mjs';
+import { comparisonGraph, comparisonOffers, firstSentence, latestChecked, priceChangeLead, vendorOffer } from '../src/lib/schema.mjs';
 import { costFaqs } from '../src/lib/cost-faq.mjs';
 import { formatDate } from '../src/lib/stories.mjs';
 import vendors from '../src/data/vendors.json' with { type: 'json' };
@@ -25,6 +25,29 @@ test('vendor offer keeps the price as text and never sets a numeric price', () =
     assert.equal(offer.description, v.starting_price.trim());
     if (v.last_checked) assert.equal(offer.validFrom, v.last_checked);
   }
+});
+
+test('comparison offers use published plan prices and never add a rating', () => {
+  const models = JSON.parse(fs.readFileSync(new URL('../src/data/cost-models.json', import.meta.url), 'utf8'));
+  const dialzara = vendors.find((vendor) => vendor.slug === 'dialzara');
+  const provider = models.providers.find((item) => item.slug === 'dialzara');
+  const offers = comparisonOffers(dialzara, provider);
+  assert.equal(offers[0].price, 29);
+  assert.equal(offers[0].priceCurrency, 'USD');
+  assert.equal(offers[0].priceValidFrom, provider.checked);
+  const ruby = vendors.find((vendor) => vendor.slug === 'ruby');
+  const graph = comparisonGraph({
+    vendors: [dialzara, ruby],
+    providers: models.providers,
+    pageUrl: 'https://aiphonecompare.com/compare/x/',
+    listName: 'Dialzara and Ruby',
+  });
+  assert.equal(graph.find((node) => node.name === 'Ruby')['@type'], 'Product');
+  assert.equal(graph.find((node) => node.name === 'Dialzara')['@type'], 'SoftwareApplication');
+  assert.equal(graph.some((node) => node['@type'] === 'ItemList'), true);
+  assert.equal(JSON.stringify(graph).includes('reviewRating'), false);
+  assert.equal(JSON.stringify(graph).includes('aggregateRating'), false);
+  JSON.parse(JSON.stringify(graph));
 });
 
 test('vendor without a starting price has no Offer', () => {

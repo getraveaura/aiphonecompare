@@ -8,10 +8,10 @@ const pages = buildLandings();
 const dollars = (text) => text.match(/\$\d[\d,]*(?:\.\d{2})?/g) || [];
 
 test('landing pages have distinct paths, titles, and search phrases', () => {
-  assert.equal(pages.length, 18);
-  assert.equal(new Set(pages.map((page) => page.path)).size, 18);
-  assert.equal(new Set(pages.map((page) => page.title)).size, 18);
-  assert.equal(new Set(pages.map((page) => page.phrase)).size, 18);
+  assert.equal(pages.length, 21);
+  assert.equal(new Set(pages.map((page) => page.path)).size, 21);
+  assert.equal(new Set(pages.map((page) => page.title)).size, 21);
+  assert.equal(new Set(pages.map((page) => page.phrase)).size, 21);
   for (const page of pages) {
     assert.ok(page.h1);
     assert.ok(page.description.length > 40 && page.description.length <= 160);
@@ -90,6 +90,14 @@ test('new compare pages stay inside sourced records and do not invent a ServiceT
   assert.match(jobber.answer.join(' '), /no starting price/i);
   assert.doesNotMatch(jobber.answer.join(' '), /ServiceTitan AI Voice Agent: \$\d/);
   assert.match(oncrew.answer.join(' '), /\$199\/mo/);
+  for (const path of ['/compare/smith-ai-vs-dialzara/', '/compare/smith-ai-vs-rosie/', '/compare/dialzara-vs-upfirst/']) {
+    const page = pages.find((item) => item.path === path);
+    assert.ok(page, path);
+    assert.equal(page.kind, 'compare');
+    assert.match(page.answer.join(' '), /cost calculator/);
+  }
+  assert.match(pages.find((item) => item.path === '/compare/dialzara-vs-upfirst/').answer.join(' '), /\$24\.95\/mo/);
+  assert.match(pages.find((item) => item.path === '/compare/smith-ai-vs-dialzara/').answer.join(' '), /\$29\/mo/);
 });
 
 test('the missed-call explainer uses sourced stories and does not invent a typical cost', () => {

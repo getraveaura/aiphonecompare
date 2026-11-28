@@ -1,0 +1,24 @@
+---
+import Industry from '../../components/Industry.astro';
+const faqs = [
+  { q: 'What should a chiropractic office test before buying?', a: 'Book a new-patient visit and a follow-up in the demo, and see whether it lands in your practice software or only as a message. Ask for a signed HIPAA privacy agreement (BAA) before patients share health details. Place an after-hours call and see whether a person gets it.' },
+  { q: 'Does this page rank chiropractic AI receptionists?', a: 'No. The order is alphabetical, with sponsored rows labeled. A vendor with its own chiropractic page is also on the buying guide. Payment does not change a price.' },
+  { q: 'Where are phone-recording rules?', a: 'See the call recording consent by state page. It cites the statute we opened for each state and marks the rest Verify. It is not legal advice.' },
+];
+---
+<Industry
+  key="chiropractic"
+  title="AI receptionist for chiropractors"
+  guideTitle="What to test in a demo"
+  showRange={true}
+  showChecked={true}
+  intro="Compare AI receptionists for chiropractic offices: the published starting price, whether a person can take the call, and what each listing says about a privacy agreement."
+  metaTail="Booking, handing calls to a person, and HIPAA notes are compared from each vendor's own pages."
+  faqs={faqs}
+  guide={[
+    '<strong>Booking:</strong> test a new-patient visit and a follow-up, and ask whether it writes into your practice software or only sends a message.',
+    '<strong>Privacy agreement in writing:</strong> if patients share health details, ask for a signed HIPAA privacy agreement (a BAA). A HIPAA badge is not the same as a signed agreement.',
+    '<strong>After hours:</strong> place a call to reschedule and see whether a person gets the context.',
+    '<strong>Recording:</strong> if the tool records or transcribes, check the caller\'s state on the <a href="/call-recording-consent-by-state/">call recording consent</a> page.',
+  ]}
+/>

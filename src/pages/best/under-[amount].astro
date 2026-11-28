@@ -10,6 +10,8 @@ import AuditCta from '../../components/AuditCta.astro';
 import SetupNextStep from '../../components/SetupNextStep.astro';
 import { BUDGETS, buildBudget, getAlternatives, ALTERNATIVES_INDEX } from '../../lib/alternatives.mjs';
 import { articleNode, breadcrumbNode } from '../../lib/answers.mjs';
+import { comparisonGraph } from '../../lib/schema.mjs';
+import models from '../../data/cost-models.json';
 import { DFY_PATH } from '../../lib/offers.mjs';
 export function getStaticPaths() {
   return BUDGETS.map((amount) => ({ params: { amount: String(amount) }, props: { page: buildBudget(amount) } }));
@@ -24,7 +26,7 @@ const jsonld = {
     articleNode({ url: pageUrl, headline: page.title, description: page.description, modified: page.latest, citations: page.listed.map((r) => (r.vendor.sources || [])[0]).filter(Boolean), site }),
     breadcrumbNode([['Home', site], ['Industry guides', new URL('/best/', Astro.site).href], [page.h1, pageUrl]]),
     { '@type': 'WebPage', name: page.h1, url: pageUrl, isPartOf: { '@id': new URL('/#website', Astro.site).href }, ...(page.latest ? { dateModified: page.latest } : {}) },
-    { '@type': 'ItemList', name: page.h1, ...(page.latest ? { dateModified: page.latest } : {}), itemListOrder: 'https://schema.org/ItemListOrderAscending', itemListElement: page.listed.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.vendor.name, url: new URL(`/vendors/${r.vendor.slug}/`, Astro.site).href })) },
+    ...comparisonGraph({ vendors: page.listed.map((r) => r.vendor), providers: models.providers, pageUrl, listName: page.h1, dateModified: page.latest, site }).map((node) => (node['@type'] === 'ItemList' ? { ...node, itemListOrder: 'https://schema.org/ItemListOrderAscending' } : node)),
     { '@type': 'FAQPage', mainEntity: page.faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
   ],
 };
@@ -42,9 +44,9 @@ const jsonld = {
       </nav>
       <p class="industry-kicker">By budget</p>
       <h1>{page.h1}</h1>
-      <PlainIntro text={`AI phone answering services whose own website lists a plan at or under ${page.cap}, cheapest first.`} />
+      <PlainIntro source={page.path} text={`AI phone answering services whose own website lists a plan at or under ${page.cap}, cheapest first.`} />
       <AnswerSummary sentences={page.summary} verified={page.latest} sources={[{ href: '/price-index/', label: 'aiphonecompare price index' }]} note="Sorted by published price, lowest first. Payment never changes the order." />
-      <NextSteps
+      <NextSteps source={page.path}
         cards={[
           { href: '/match/', title: 'Find my best match', text: 'Pick your call volume and must-haves' },
           { href: '/cost/', title: 'See what it really costs', text: 'A low starting plan is not always a low bill' },

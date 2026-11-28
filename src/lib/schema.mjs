@@ -26,6 +26,86 @@ export function vendorOffer(v) {
   return offer;
 }
 
+// Comparison-page products. A numeric price is copied from a published plan
+// card. A starting-price sentence is kept as text and is not parsed into a
+// number. No Review and no rating: these pages do not publish one.
+export function comparisonOffers(vendor, provider) {
+  const checked = provider?.checked || vendor.last_checked || '';
+  const source = provider?.sources?.[0]?.href || (vendor.sources || [])[0] || vendor.website || '';
+  const plans = (provider?.plans || []).filter((plan) => typeof plan.publishedMonthly === 'number' && Number.isFinite(plan.publishedMonthly));
+  if (plans.length) {
+    return plans.map((plan) => {
+      const offer = {
+        '@type': 'Offer',
+        name: plan.name,
+        price: plan.publishedMonthly,
+        priceCurrency: 'USD',
+        description: plan.publishedLabel || `${vendor.name} ${plan.name}`,
+      };
+      if (source) offer.url = source;
+      if (checked) {
+        offer.priceValidFrom = checked;
+        offer.validFrom = checked;
+      }
+      return offer;
+    });
+  }
+  const text = (vendor.starting_price || '').trim();
+  if (!/\$\d/.test(text)) return [];
+  const offer = {
+    '@type': 'Offer',
+    name: `${vendor.name} starting price`,
+    description: text,
+    priceCurrency: 'USD',
+  };
+  if (source) offer.url = source;
+  if (vendor.last_checked) {
+    offer.priceValidFrom = vendor.last_checked;
+    offer.validFrom = vendor.last_checked;
+  }
+  return [offer];
+}
+
+export function comparisonGraph({ vendors = [], providers = [], pageUrl, listName, dateModified, site = 'https://aiphonecompare.com/' }) {
+  const bySlug = new Map(providers.map((provider) => [provider.slug, provider]));
+  const products = [];
+  for (const vendor of vendors) {
+    const provider = bySlug.get(vendor.slug);
+    const offers = comparisonOffers(vendor, provider);
+    if (!offers.length) continue;
+    const live = provider?.productKind === 'live';
+    const node = {
+      '@type': live ? 'Product' : 'SoftwareApplication',
+      '@id': `${pageUrl}#${vendor.slug}`,
+      name: vendor.name,
+      brand: { '@type': 'Brand', name: vendor.name },
+      offers: offers.length === 1 ? offers[0] : offers,
+    };
+    if (!live) node.applicationCategory = 'BusinessApplication';
+    if (vendor.website) node.url = vendor.website;
+    products.push(node);
+  }
+  const itemList = {
+    '@type': 'ItemList',
+    name: listName,
+    numberOfItems: vendors.length,
+    itemListElement: vendors.map((vendor, index) => {
+      const item = {
+        '@type': 'ListItem',
+        position: index + 1,
+        name: vendor.name,
+        url: new URL(`/vendors/${vendor.slug}/`, site).href,
+      };
+      if (products.some((product) => product['@id'] === `${pageUrl}#${vendor.slug}`)) {
+        item.item = { '@id': `${pageUrl}#${vendor.slug}` };
+      }
+      return item;
+    }),
+  };
+  if (dateModified) itemList.dateModified = dateModified;
+  return [...products, itemList];
+}
+
 // First sentence of a text, or the whole text when it has no sentence break.
 export function firstSentence(text) {
   const match = String(text || '').trim().match(/^(.+?[.!?])(?=\s|$)/);

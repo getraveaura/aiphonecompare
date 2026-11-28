@@ -182,7 +182,7 @@ const jsonld = {
     overpayingPath,
     parseOverpayingQuery,
   } from '../../lib/overpaying.mjs';
-  import { LEAD_ENDPOINT, buildLeadPayload, validEmail } from '../../lib/leads.mjs';
+  import { LEAD_ENDPOINT, LEAD_MAIL, buildLeadPayload, leadMailto, validEmail } from '../../lib/leads.mjs';
   import { track } from '../../lib/analytics.mjs';
 
   const $ = (id) => document.getElementById(id);
@@ -424,9 +424,14 @@ const jsonld = {
       return;
     }
     leadButton.textContent = 'Try again';
-    leadStatus.textContent = status === 429
-      ? 'A lot of requests came from this connection. Give it a minute, then try again. Your results are still here.'
-      : 'That did not send. Your results are still on this page. Try again in a moment.';
+    leadStatus.replaceChildren(document.createTextNode(status === 429
+      ? 'A lot of requests came from this connection. Give it a minute, then try again. Your results are still here. '
+      : 'That did not send. Your results are still on this page. '));
+    const mail = document.createElement('a');
+    const typed = String(new FormData(leadForm).get('email') || '');
+    mail.href = leadMailto({ subject: 'Price check', body: `Please email me this price check.\nEmail: ${typed}\n` });
+    mail.textContent = `Email ${LEAD_MAIL}`;
+    leadStatus.append(mail);
     track('lead_submit_failed', { source: 'overpaying', status });
   });
 </script>

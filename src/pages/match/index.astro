@@ -27,6 +27,8 @@ const jsonld = {
           <option value="legal">Legal</option>
           <option value="plumbing">Plumbing</option>
           <option value="property">Property management</option>
+          <option value="chiropractic">Chiropractic</option>
+          <option value="auto">Auto repair</option>
         </select>
       </div>
       <fieldset>
@@ -81,7 +83,7 @@ const jsonld = {
   const sponsoredBody = document.getElementById('match-sponsored-body');
   const params = new URLSearchParams(window.location.search);
   const industry = params.get('industry');
-  const allowed = ['dental', 'medical', 'legal', 'plumbing', 'property'];
+  const allowed = ['dental', 'medical', 'legal', 'plumbing', 'property', 'chiropractic', 'auto'];
   if (industry && allowed.includes(industry)) form.elements.industry.value = industry;
 
   function line(label, value) {

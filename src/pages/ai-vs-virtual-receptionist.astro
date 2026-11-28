@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import PlainIntro from '../components/PlainIntro.astro';
 import { articleNode, breadcrumbNode } from '../lib/answers.mjs';
+import { comparisonGraph } from '../lib/schema.mjs';
+import models from '../data/cost-models.json';
 import { formatDate } from '../lib/stories.mjs';
 import vendors from '../data/vendors.json';
 
@@ -57,6 +59,7 @@ const jsonld = {
     articleNode({ url: pageUrl, headline: title, description, modified: latest, citations: shown.flatMap((vendor) => (vendor.sources || []).slice(0, 1)), site }),
     breadcrumbNode([['Home', site], [title, pageUrl]]),
     { '@type': 'FAQPage', mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
+    ...comparisonGraph({ vendors: shown, providers: models.providers, pageUrl, listName: title, dateModified: latest, site }),
   ],
 };
 ---
@@ -77,7 +80,7 @@ const jsonld = {
         </p>
       )}
       <p class="lead">A virtual receptionist is a person who answers your calls. An AI receptionist is software. Use this page to choose. The monthly totals at 50, 150, and 300 calls are on the <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost</a> page, and they are not repeated here.</p>
-      <PlainIntro text="Run your own call count before you pick." primary={['/cost/calculator/?calls=150&minutes=3', 'See my monthly cost']} secondary={['/match/', 'Find my best match']} />
+      <PlainIntro source="ai-vs-virtual" text="Run your own call count before you pick." primary={['/match/', 'Find my best match']} secondary={['/cost/calculator/?calls=150&minutes=3', 'See my monthly cost']} />
     </div>
   </header>
   <div class="wrap stack">

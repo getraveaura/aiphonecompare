@@ -4,6 +4,9 @@ import Base from '../layouts/Base.astro';
 import Faq from './Faq.astro';
 import AnswerSummary from './AnswerSummary.astro';
 import { articleNode } from '../lib/answers.mjs';
+import { comparisonGraph } from '../lib/schema.mjs';
+import vendors from '../data/vendors.json';
+import models from '../data/cost-models.json';
 import { REFERRAL_NOTE } from '../lib/outbound.mjs';
 import AuditCta from './AuditCta.astro';
 import PricePlans from './PricePlans.astro';
@@ -49,6 +52,17 @@ for (const block of page.blocks) {
     })),
   });
 }
+if (page.kind === 'compare') {
+  const compared = (page.vendorSlugs || []).map((slug) => vendors.find((vendor) => vendor.slug === slug)).filter(Boolean);
+  graph.push(...comparisonGraph({
+    vendors: compared,
+    providers: models.providers,
+    pageUrl: url,
+    listName: page.h1,
+    dateModified: page.modified || page.date || '',
+    site: Astro.site.href,
+  }));
+}
 const summaryText = (page.summary || []).join(' ');
 const notes = page.answer.filter((p) => !summaryText.includes(p.replace(' That is the math on the published cards, not a ranking.', '')) && !(page.kind === 'compare' && /'s recorded starting price is /.test(p)));
 const verifiedDates = (Array.isArray(page.verified) ? page.verified.map((d) => d.date) : [page.verified]).filter(Boolean).sort();
@@ -79,7 +93,7 @@ graph.push(articleNode({
         </ol>
       </nav>
       <h1>{page.h1}</h1>
-      <PlainIntro {...(page.path.startsWith('/cost/') ? { primary: ['/cost/calculator/', 'See my monthly cost'], secondary: ['/match/', 'Find my best match'] } : {})} text={page.path.startsWith('/compare/') ? 'See how these two compare on price and features, side by side, using each company’s own published prices.' : page.path.startsWith('/cost/') ? 'See what you would really pay per month, using each company’s own price list. No guessing: if a fee is not published, we say so.' : ''} />
+      <PlainIntro {...(page.path.startsWith('/cost/') ? { primary: ['/cost/calculator/', 'See my monthly cost'], secondary: ['/match/', 'Find my best match'] } : { primary: ['/match/', 'Find my best match'], secondary: ['/cost/calculator/', 'See my monthly cost'] })} source={page.path} text={page.path.startsWith('/compare/') ? 'See how these two compare on price and features, side by side, using each company’s own published prices.' : page.path.startsWith('/cost/') ? 'See what you would really pay per month, using each company’s own price list. No guessing: if a fee is not published, we say so.' : ''} />
       <AnswerSummary sentences={page.summary} verified={dateLine ? [] : page.verified} sources={page.sources} dateLine={dateLine} />
       <div class="landing-notes">
         {notes.slice(0, 1).map((paragraph) => <p>{paragraph}</p>)}
