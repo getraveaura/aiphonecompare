@@ -180,7 +180,7 @@ export function costAnswer(f = marketFindings()) {
   const date = f.modelsChecked || formatDate(f.latest);
   const range = sbRangeText(f);
   const bills = range
-    ? `ready-made AI plans with full public pricing run **${range}** at ${EXAMPLE_CALLS} calls of ${EXAMPLE_MINUTES} minutes. `
+    ? `AI receptionist pricing for ready-made plans with full public pricing runs **${range}** at ${EXAMPLE_CALLS} calls of ${EXAMPLE_MINUTES} minutes. That AI receptionist cost is the bill at that call volume, not only a starting price. `
     : '';
   return `As of ${date}, ${bills}Half of the ${f.counted} priced services start at **${money(f.median)}/mo or less**, and **${f.under50} start at $50/mo or less**.`;
 }

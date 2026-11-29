@@ -53,7 +53,29 @@ const priceChanges = priceLog.changes.filter((change) => change.vendorSlug === v
 const guides = linksForVendor(v.slug);
 const summary = vendorSummary(v, priceLog.changes);
 const summarySources = sourceLinks(v.sources, 3);
-const description = `${summary[0]} Features, integrations and sources. Last checked ${v.last_checked}.`.slice(0, 300);
+// Title and meta for these four pages lead with pricing. Dollar amounts appear
+// only when the same figure is already on this page and on the vendor's own
+// pricing page. Arini and Rondah have no verified list price here.
+const seoCopy = {
+  keragon: {
+    title: 'Keragon Pricing (2026): Plans & Reviews',
+    description: "Keragon pricing starts at $99 a month on a yearly plan, or $149 a month paid monthly, on Keragon's pricing page. See plans, reviews and alternatives.",
+  },
+  arini: {
+    title: 'Arini Pricing (2026): Plans & Reviews',
+    description: "Arini pricing is not listed on Arini's website. See what we could check, plus reviews and alternatives for dental offices.",
+  },
+  peerlogic: {
+    title: 'Peerlogic Pricing (2026): Plans & Reviews',
+    description: 'Peerlogic pricing is $399 or $699 a month on its own pricing page. See the plans, reviews and dental alternatives.',
+  },
+  'rondah-ai': {
+    title: 'Rondah AI Pricing (2026): Plans & Reviews',
+    description: 'Rondah AI pricing, plans, reviews and alternatives for dental offices, with the source and the date we last checked.',
+  },
+};
+const seo = seoCopy[v.slug];
+const description = seo?.description || `${summary[0]} Features, integrations and sources. Last checked ${v.last_checked}.`.slice(0, 300);
 const outbound = outboundLink(v);
 const offer = vendorOffer(v);
 const vendorOrg = { '@type': 'Organization', name: v.name };
@@ -73,7 +95,7 @@ if (modified) webPage.dateModified = modified;
 const provider = models.providers.find((p) => p.slug === v.slug);
 const product = productNode({ vendor: v, provider, checked: models.checked, url: pageUrl });
 const pageYear = (v.last_checked || models.checked || '').slice(0, 4);
-const pageTitle = `${v.name} pricing & review${pageYear ? ` (${pageYear})` : ''}`;
+const pageTitle = seo?.title || `${v.name} pricing & review${pageYear ? ` (${pageYear})` : ''}`;
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [

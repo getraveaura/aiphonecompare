@@ -28,8 +28,8 @@ function headPrice(plan) {
   if (plan.publishedLabel.length <= 20) return plan.publishedLabel;
   return '';
 }
-const title = 'AI receptionist cost';
-const pageTitle = 'How much does an AI receptionist cost?';
+const title = 'AI receptionist cost and pricing';
+const pageTitle = 'AI receptionist cost and pricing (2026)';
 const summary = costHubSummary(models);
 const hubSources = sourceLinks(models.providers.map((provider) => provider.sources[0]?.href).filter(Boolean), 6);
 const market = marketFindings();
