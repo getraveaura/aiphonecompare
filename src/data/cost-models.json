@@ -690,7 +690,7 @@
       "unit": "minute",
       "productKind": "ready",
       "bestFor": "Bills by the minute",
-      "checked": "2026-11-23",
+      "checked": "2026-11-30",
       "sources": [
         {
           "href": "https://oncrew.ai/pricing",
@@ -720,10 +720,10 @@
           "id": "pro",
           "name": "Pro",
           "publishedMonthly": 149,
-          "included": 500,
+          "included": 1000,
           "overage": 0.39,
           "setupFee": 0,
-          "publishedLabel": "$149/month for 500 minutes, then $0.39/min"
+          "publishedLabel": "$149/month for 1,000 minutes, then $0.39/min"
         },
         {
           "id": "business",

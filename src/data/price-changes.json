@@ -189,6 +189,70 @@
           "publisher": "Rondah AI"
         }
       ]
+    },
+    {
+      "id": "oncrew-pro-1000-minutes",
+      "vendorSlug": "oncrew",
+      "added": "2026-11-30",
+      "observed": "2026-11-30",
+      "summary": "OnCrew's Pro plan now includes 1,000 minutes of answered calls, up from 500. The Pro price ($149/mo) and its extra-minute rate ($0.39) are unchanged, and Starter and Business are unchanged. We saw 500 minutes on our 22 November 2026 check and 1,000 on 30 November 2026, so we do not know the exact switch day from OnCrew's page. A third-party price tracker, AI Receptionist Index, reports that OnCrew told it the change took effect late on 24 November 2026 (US Pacific time) for sign-ups from 25 November 2026; we have not confirmed that with OnCrew, and the page does not say whether existing Pro customers get the extra minutes.",
+      "before": "Pricing page checked 22 November 2026 (and in a Wayback Machine capture from 18 November 2026): Starter $49/mo with 250 minutes, then $0.49 per extra minute; Pro $149/mo with 500 minutes, then $0.39 per extra minute; Business $349/mo with 1,500 minutes, then $0.29 per extra minute.",
+      "after": "Pricing page checked 30 November 2026: Starter $49/mo with 250 minutes, then $0.49 per extra minute; Pro $149/mo with 1,000 minutes, then $0.39 per extra minute; Business $349/mo with 1,500 minutes, then $0.29 per extra minute. The property-management page prints the same plans.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261118142234/https://oncrew.ai/pricing",
+          "title": "oncrew.ai/pricing (Wayback Machine capture, 18 November 2026)",
+          "date": "2026-11-18",
+          "publisher": "OnCrew (via Internet Archive)"
+        },
+        {
+          "url": "https://oncrew.ai/pricing",
+          "title": "oncrew.ai/pricing",
+          "date": "2026-11-30",
+          "publisher": "OnCrew"
+        },
+        {
+          "url": "https://web.archive.org/web/20261130162633/https://oncrew.ai/pricing",
+          "title": "oncrew.ai/pricing (Wayback Machine capture, 30 November 2026)",
+          "date": "2026-11-30",
+          "publisher": "OnCrew (via Internet Archive)"
+        },
+        {
+          "url": "https://www.aireceptionistindex.com/ai-receptionist-price-changes-november-2026/",
+          "title": "AI Receptionist Price Changes, November 2026",
+          "date": "2026-11-30",
+          "publisher": "AI Receptionist Index"
+        }
+      ]
+    },
+    {
+      "id": "bland-ai-healthcare-faq-range-removed",
+      "vendorSlug": "bland-ai",
+      "added": "2026-11-30",
+      "observed": "2026-11-30",
+      "summary": "Bland's plan prices are unchanged. Its healthcare page FAQ no longer gives a $0.11 to $0.14 per-minute range; it now says $0.14 a minute on the self-serve Start plan, with Enterprise pricing set by sales and phone billed separately. The new wording was already in a Wayback Machine capture from 22 November 2026, so the change happened between our 13 November 2026 check and 22 November 2026; the exact day is not known.",
+      "before": "Our record of bland.ai/industries/healthcare from 13 November 2026: the healthcare FAQ said $0.11 to $0.14 per minute. Pricing page: Start $0.14/min with a $0 platform fee; Build $0.12/min plus a $299/mo platform fee; Enterprise custom.",
+      "after": "Healthcare page checked 30 November 2026: \"Bland is $0.14 a minute on the self-serve Start plan. Enterprise pricing is custom.\" Pricing page checked 30 November 2026: Start $0.14/min with a $0 platform fee; Build $0.12/min plus a $299/mo platform fee; Enterprise custom.",
+      "sources": [
+        {
+          "url": "https://www.bland.ai/industries/healthcare",
+          "title": "Bland AI for healthcare (as recorded 13 November 2026)",
+          "date": "2026-11-13",
+          "publisher": "Bland AI"
+        },
+        {
+          "url": "https://web.archive.org/web/20261122175518/https://www.bland.ai/industries/healthcare",
+          "title": "Bland AI for healthcare (Wayback Machine capture, 22 November 2026)",
+          "date": "2026-11-22",
+          "publisher": "Bland AI (via Internet Archive)"
+        },
+        {
+          "url": "https://www.bland.ai/pricing",
+          "title": "Bland AI pricing",
+          "date": "2026-11-30",
+          "publisher": "Bland AI"
+        }
+      ]
     }
   ]
 }

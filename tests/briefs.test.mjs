@@ -62,8 +62,8 @@ test('the best-of page uses situations, not a numbered score', () => {
     assert.doesNotMatch(item.a, /\$1,635/);
   }
   const small = bestFaqs().find((item) => item.id === 'small-business');
-  assert.equal(bestRowCheckedSpan(), '13–20 November 2026');
-  assert.match(small.a, /Each row shows the date its price was checked \(13–20 November 2026\)\./);
+  assert.equal(bestRowCheckedSpan(), '13–30 November 2026');
+  assert.match(small.a, /Each row shows the date its price was checked \(13–30 November 2026\)\./);
   assert.doesNotMatch(small.a, /Prices were checked/);
   assert.match(page, /BEST_SHORTLIST_SLUGS/);
   assert.equal(BEST_SHORTLIST_SLUGS.length, 18);
