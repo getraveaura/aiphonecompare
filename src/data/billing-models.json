@@ -1,0 +1,187 @@
+{
+  "checked": "2026-11-30",
+  "title": "Answering service pricing comparison: cost per month",
+  "h1": "Answering service pricing comparison: the cost per month",
+  "description": "Answering service pricing comparison by the minute, the call, a flat fee, per seat, or per location. Each price links to the company page and the check date.",
+  "answer": "An **answering service pricing comparison** starts with how the company charges, because the **answering service cost per month** is not one number. On 30 November 2026, Rondah AI lists **$750** a month for one location, Peerlogic lists **$399** or **$699** a month, and Dialzara's Business Lite is **$29** a month for 60 minutes, then **$0.48** a minute.",
+  "models": [
+    {
+      "id": "per-minute",
+      "name": "Per minute",
+      "plain": "You pay for talk time. A short call costs less than a long one. The plan includes some minutes, then charges for each extra minute.",
+      "examples": [
+        {
+          "slug": "dialzara",
+          "what": "Minutes, then a per-minute rate",
+          "line": "Business Lite is $29 a month for 60 minutes, then $0.48 a minute. The page says there is no setup fee.",
+          "source": "https://dialzara.com/pricing",
+          "sourceLabel": "dialzara.com/pricing"
+        },
+        {
+          "slug": "agentzap",
+          "what": "Minutes, then a per-minute rate, plus setup",
+          "line": "Starter is $109 a month for 150 minutes, then $0.85 a minute, plus a $499 one-time setup fee.",
+          "source": "https://agentzap.ai/pricing",
+          "sourceLabel": "agentzap.ai/pricing"
+        },
+        {
+          "slug": "after-hours-ai",
+          "what": "A monthly fee, then a charge for every answered minute",
+          "line": "Starter is $19 a month with no minutes included, then $0.50 for every answered minute. The pricing page says there is no setup fee.",
+          "source": "https://afterhai.com/pricing",
+          "sourceLabel": "afterhai.com/pricing"
+        }
+      ]
+    },
+    {
+      "id": "per-call",
+      "name": "Per call",
+      "plain": "You pay for each call the service answers. Call length does not change the bill. A busy week costs more than a quiet one.",
+      "examples": [
+        {
+          "slug": "smith-ai",
+          "what": "A monthly bundle of calls, then a per-call rate",
+          "line": "Pro is $150 a month for 75 calls, then $2.50 per extra call. The same page also lists $270 a month for 150 calls and $500 a month for 300 calls.",
+          "source": "https://smith.ai/pricing/ai-receptionist",
+          "sourceLabel": "smith.ai/pricing/ai-receptionist"
+        }
+      ]
+    },
+    {
+      "id": "flat-monthly",
+      "name": "Flat monthly",
+      "plain": "One price a month. It stays put until you pass a cap the company prints, or until the company says a larger account is custom.",
+      "examples": [
+        {
+          "slug": "rondah-ai",
+          "what": "One location, month to month",
+          "line": "Single Location is $750 a month, month to month, with no setup fee. Online scheduling is +$150 a month. Multi-location pricing is custom.",
+          "source": "https://rondah.ai/pricing",
+          "sourceLabel": "rondah.ai/pricing"
+        },
+        {
+          "slug": "peerlogic",
+          "what": "Two flat plans, no call cap printed",
+          "line": "Professional is $399 a month. Premium, which includes the Aimee voice assistant, is $699 a month. Extra voice lines are $35 a month and extra fax lines are $20 a month.",
+          "source": "https://www.peerlogic.com/pricing-page",
+          "sourceLabel": "peerlogic.com/pricing-page"
+        },
+        {
+          "slug": "avec-peanut",
+          "what": "Flat fee up to a printed call cap",
+          "line": "One plan is $523 a month for up to 1,000 calls, plus a $385 one-time setup fee.",
+          "source": "https://www.avecpeanut.com/answering-service-cost",
+          "sourceLabel": "avecpeanut.com/answering-service-cost"
+        }
+      ]
+    },
+    {
+      "id": "per-seat",
+      "name": "Per seat",
+      "plain": "The price is for one user or one seat. A second person on the plan is another seat.",
+      "examples": [
+        {
+          "slug": "legalclerk-ai",
+          "what": "One seat, unlimited calls",
+          "line": "Unlimited Calls is $400 per seat a month, with unlimited calls and a $0 setup fee.",
+          "source": "https://legalclerk.ai/pricing",
+          "sourceLabel": "legalclerk.ai/pricing"
+        }
+      ]
+    },
+    {
+      "id": "per-location",
+      "name": "Per location",
+      "plain": "The price is for one office. A second office is another location, or a custom group price.",
+      "examples": [
+        {
+          "slug": "dentina",
+          "what": "Per location, billed annually",
+          "line": "Standard inbound starts at $299 a month, billed annually, per location. The page says there is no setup fee.",
+          "source": "https://dentina.ai/",
+          "sourceLabel": "dentina.ai"
+        },
+        {
+          "slug": "rondah-ai",
+          "what": "One published location price, then custom",
+          "line": "Single Location is $750 a month. Multi-location and DSO pricing is custom, with no dollar amount on the page.",
+          "source": "https://rondah.ai/pricing",
+          "sourceLabel": "rondah.ai/pricing"
+        }
+      ]
+    },
+    {
+      "id": "per-customer",
+      "name": "Per unique customer",
+      "plain": "The company counts each caller once a month, however many times that person calls. Minutes do not change the bill.",
+      "examples": [
+        {
+          "slug": "goodcall",
+          "what": "Unique customers, then a per-customer rate",
+          "line": "Starter is $79 a month for 100 unique customers, then 79¢ each. Growth is $129 a month. Scale is $299 a month.",
+          "source": "https://www.goodcall.com/pricing",
+          "sourceLabel": "goodcall.com/pricing"
+        }
+      ]
+    },
+    {
+      "id": "add-on",
+      "name": "Add-on",
+      "plain": "The receptionist sits on top of software you already pay for. The software plan is extra, and that plan price is not in the add-on price.",
+      "examples": [
+        {
+          "slug": "jobber-ai-receptionist",
+          "what": "Add-on with a conversation cap",
+          "line": "The add-on is $99 a month for 100 conversations, then $0.79 each, on top of a Jobber plan. It is included on Plus with unlimited conversations.",
+          "source": "https://help.getjobber.com/en/articles/receptionistpowered-by-jobber-ai/",
+          "sourceLabel": "help.getjobber.com"
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "name": "Workflow runs",
+      "plain": "Some listings are not a receptionist minute rate. They sell automation runs. Do not line that price up with a per-call answering bill.",
+      "examples": [
+        {
+          "slug": "keragon",
+          "what": "A platform fee, not receptionist minutes",
+          "line": "Starter is $99 a month on a yearly plan, or $149 a month paid monthly.",
+          "source": "https://www.keragon.com/pricing",
+          "sourceLabel": "keragon.com/pricing"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Arini does not print a dollar price. arini.ai/pricing returned a 404 on 30 November 2026, so Arini is not an example on this page.",
+    "Rondah AI's multi-location and DSO price is custom. The page says Canadian practices are billed in CAD and does not print a CAD amount.",
+    "Peerlogic Enterprise has no printed price. Rondah AI and Peerlogic do not print a call cap or an extra-use rate, so the cost calculator does not turn those plans into a bill at 50, 150, or 300 calls."
+  ],
+  "faqs": [
+    {
+      "q": "What is an answering service cost per month?",
+      "a": "It depends on the billing model. On 30 November 2026, flat prices included Rondah AI at $750 a month for one location and Peerlogic at $399 or $699 a month. A per-minute plan can start lower and rise with talk time. Dialzara's Business Lite is $29 a month for 60 minutes, then $0.48 a minute."
+    },
+    {
+      "q": "How do per-minute and per-call answering services charge?",
+      "a": "A per-minute plan charges for talk time. Dialzara's Business Lite is $29 a month for 60 minutes, then $0.48 a minute. A per-call plan charges for each answered call, whatever the length. Smith.ai's Pro plan is $150 a month for 75 calls, then $2.50 per extra call."
+    },
+    {
+      "q": "What is a flat monthly answering service price?",
+      "a": "One price a month, until you pass a cap the company prints or the company prices a larger account as custom. Avec Peanut is $523 a month for up to 1,000 calls, plus a $385 setup fee. Rondah AI is $750 a month for one location and does not print a call cap."
+    },
+    {
+      "q": "What does per seat or per location mean?",
+      "a": "Per seat is a price for one user. LegalClerk.ai is $400 per seat a month for unlimited calls, and the page lists a $0 setup fee. Per location is a price for one office. Dentina starts at $299 a month, billed annually, per location. Rondah AI is $750 a month for one location, and multi-location pricing is custom."
+    },
+    {
+      "q": "What are overage charges and setup fees?",
+      "a": "Overage is the rate after the included amount. AgentZap's Starter plan is $109 a month for 150 minutes, then $0.85 a minute, plus a $499 setup fee. A setup fee is charged once. Rondah AI's pricing page says there is no setup fee. Avec Peanut lists a $385 setup fee."
+    },
+    {
+      "q": "Which answering service price should I compare?",
+      "a": "Use the cost calculator when the company prints what is included and what extra use costs. Open the vendor list when the price is a flat fee or a custom quote. Rondah AI and Peerlogic do not print a call cap, so they stay out of the calculator totals."
+    }
+  ]
+}

@@ -14,6 +14,7 @@ S={
 'np':"https://www.getnextphone.com/blog/best-ai-receptionist-for-plumbers",
 'thera':"https://theraindex.com/blog/best-ai-tools-for-therapists-2026",
 'den':"https://dentina.ai/",
+'rondah':"https://rondah.ai/pricing",
 'x11':"https://x.com/MarkLindheimer/status/2113720372470186465",
 }
 # name, website, start_price, billing, trial, human, hipaa, integrations, industries, notes, source keys
@@ -29,7 +30,7 @@ V=[
 ("Viva AI","","$349 to $1,199/mo","Credit-based monthly tiers","","","Signs a BAA with every practice; SOC 2 Type II","Dentrix, Eaglesoft, Open Dental, Curve, Dentrix Ascend, CareStack, Cloud9","dental","100+ languages (per Keragon).",['adt','ker']),
 ("Dentina","https://dentina.ai","From $299/mo (billed annually, per location)","Flat monthly, unlimited calls & minutes","30-day free trial","Route to live representative on Premium","","Dentrix, Eaglesoft, Open Dental, Curve, Denticon","dental","Built by a dentist; English + Spanish.",['den']),
 ("Keragon","https://www.keragon.com","$99/mo annual, $149/mo monthly","","Two-week trial","","BAA on every paid plan; SOC 2 Type II","Open Dental, Planet DDS, Dentalink; Dentrix on request","dental","Phone via connected voice AI (per Keragon's own article).",['ker']),
-("Rondah AI","https://www.rondah.ai","Custom quote","","","Routing/follow-up when a person is needed","HIPAA compliant with BAAs (per Keragon)","Practice management systems via integration","dental","DSO-focused offering.",['ker']),
+("Rondah AI","https://www.rondah.ai","Single Location $750/mo, month to month, no setup fee; online scheduling +$150/mo; multi-location and DSO custom","Flat monthly per location, month to month. Online scheduling is an add-on. Multi-location pricing is custom.","","Routing/follow-up when a person is needed","HIPAA compliant; BAA signed with every practice; SOC 2","ABELDent, athenahealth, Carestream Dental, Cloud 9, Curve, Denticon, Dentitek, Dentrix, Dolphin, Eaglesoft, Open Dental, Sensei, TDO, Tracker","dental","Single Location is $750/month, month to month, with no setup fee. Online scheduling is +$150/month. Multi-location and DSO pricing is custom.",['rondah']),
 ("NexHealth","","Reported from ~$350/mo (per Keragon)","","","","Standard BAA in every contract (per Keragon)","~70 systems incl. Open Dental, Dentrix, Eaglesoft, Curve, Denticon","dental","Online booking focus rather than voice.",['ker']),
 ("Mango Voice (Margo)","","AI Suite from $419/mo incl. phones","","","","","","dental","Takes a structured message rather than booking (per AIDentalTools).",['adt']),
 ("VoiceStack","","","","","","Reviews compliance during contracting (per AIDentalTools)","CareStack","dental","Sold by CareStack as an add-on.",['adt']),

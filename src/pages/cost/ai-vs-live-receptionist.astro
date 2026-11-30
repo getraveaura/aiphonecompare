@@ -12,6 +12,7 @@ import vendors from '../../data/vendors.json';
 import { AUDIT_PATH, showAuditLinks } from '../../lib/audit.mjs';
 import { readyRange } from '../../lib/cost-table.mjs';
 import { formatDate } from '../../lib/stories.mjs';
+import { PAGE_UPDATED } from '../../lib/seo-files.mjs';
 
 const audit = showAuditLinks();
 
@@ -63,8 +64,8 @@ const citations = sources.flatMap(([, links]) => links.map(([href]) => href));
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebPage', name: pageTitle, url: pageUrl, description, dateModified: CHECKED, isPartOf: { '@id': new URL('/#website', Astro.site).href } },
-    articleNode({ url: pageUrl, headline: pageTitle, description, modified: CHECKED, published: CHECKED, citations, site: new URL('/', Astro.site).href }),
+    { '@type': 'WebPage', name: pageTitle, url: pageUrl, description, dateModified: PAGE_UPDATED, isPartOf: { '@id': new URL('/#website', Astro.site).href } },
+    articleNode({ url: pageUrl, headline: pageTitle, description, modified: PAGE_UPDATED, published: CHECKED, citations, site: new URL('/', Astro.site).href }),
     { '@type': 'FAQPage', url: pageUrl, mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
@@ -83,7 +84,7 @@ const jsonld = {
 };
 const dock = audit ? [[AUDIT_PATH, 'Get my free check'], ['/cost/calculator/', 'See my cost']] : [['/cost/calculator/', 'See my monthly cost'], ['#prices', 'See prices']];
 ---
-<Base title={pageTitle} description={description} jsonld={jsonld} modified={CHECKED} ogImage="/og/cost.png" dock={dock}>
+<Base title={pageTitle} description={description} jsonld={jsonld} modified={PAGE_UPDATED} ogImage="/og/cost.png" dock={dock}>
   <header class="page-intro vs-hero">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -97,7 +98,7 @@ const dock = audit ? [[AUDIT_PATH, 'Get my free check'], ['/cost/calculator/', '
       <div class="vs-hero-copy">
       <h1>AI vs live receptionist: what you’ll really pay each month</h1>
       <p class="vs-answer">At about 150 calls a month, an <strong>AI receptionist costs {aiRange.dash}</strong>. A <strong>live receptionist costs $1,347.75–$1,635</strong>.</p>
-      <p class="vs-intro">The AI range is the cheapest plan that fits for each of the {aiRange.count} ready-made services with full public pricing, the same range as the <a href="/cost/">cost page</a>. Ready-made prices were checked <time datetime={CHECKED}>{checkedLabel}</time>. Ruby is a live receptionist and is not in that range. The live range is Abby Connect, Smith.ai’s live agents, and Ruby.</p>
+      <p class="vs-intro">The AI range is the cheapest plan that fits for each of the {aiRange.count} ready-made services with full public pricing, the same range as the <a href="/cost/">cost page</a>. Ready-made prices were checked <time datetime={CHECKED}>{checkedLabel}</time>. Ruby is a live receptionist and is not in that range. The live range is Abby Connect, Smith.ai’s live agents, and Ruby. How those bills are built is in the <a href="/cost/billing-models/">answering service pricing comparison</a>.</p>
       <p class="lead">AI answers your routine calls for far less. A person still earns the extra on some calls, and we show you which.</p>
       <div class="cta vs-cta">
         {audit && <a class="btn btn-primary btn-lg" href={AUDIT_PATH} data-offer-cta="audit" data-offer-cta-source="ai-vs-live">Get my free check <span class="arrow" aria-hidden="true">→</span></a>}
