@@ -12,7 +12,7 @@
     {
       "slug": "goodcall",
       "name": "Goodcall",
-      "starting_price": "Starter $79/mo for 100 unique customers, then 79\u00a2 each; Growth $129/mo; Scale $299/mo",
+      "starting_price": "Starter $79/mo for 100 unique customers, then 79¢ each; Growth $129/mo; Scale $299/mo",
       "last_checked": "2026-11-14",
       "source": "https://www.goodcall.com/answering-services/ai-answering-service-healthcare-medical-offices-2025"
     },
@@ -41,7 +41,7 @@
       "slug": "arini",
       "name": "Arini",
       "starting_price": "Reported from ~$249/mo; custom (per Keragon)",
-      "last_checked": "2026-11-04",
+      "last_checked": "2026-11-30",
       "source": "https://www.keragon.com/blog/ai-receptionist-dental"
     },
     {
@@ -55,8 +55,8 @@
       "slug": "peerlogic",
       "name": "Peerlogic",
       "starting_price": "$399 or $699/mo flat",
-      "last_checked": "2026-11-04",
-      "source": "https://justcall.io/blog/best-ai-receptionists-dental.html"
+      "last_checked": "2026-11-30",
+      "source": "https://www.peerlogic.com/pricing-page"
     },
     {
       "slug": "viva-ai",
@@ -76,15 +76,15 @@
       "slug": "keragon",
       "name": "Keragon",
       "starting_price": "$99/mo annual, $149/mo monthly",
-      "last_checked": "2026-11-13",
+      "last_checked": "2026-11-30",
       "source": "https://www.keragon.com/blog/ai-receptionist-dental"
     },
     {
       "slug": "rondah-ai",
       "name": "Rondah AI",
-      "starting_price": "Custom quote",
-      "last_checked": "2026-11-13",
-      "source": "https://www.keragon.com/blog/ai-receptionist-dental"
+      "starting_price": "Single Location $750/mo, month to month, no setup fee; online scheduling +$150/mo; multi-location and DSO custom",
+      "last_checked": "2026-11-30",
+      "source": "https://rondah.ai/pricing"
     },
     {
       "slug": "nexhealth",
@@ -341,7 +341,7 @@
     {
       "slug": "callpad",
       "name": "CallPad",
-      "starting_price": "From US$150/mo per location in the US (from \u00a3100 in the UK, A$200 in Australia, and C$190 in Canada). Flat rate with all minutes included; the exact plan price depends on the plan and number of calendars and is given as a quote. New accounts get a free month",
+      "starting_price": "From US$150/mo per location in the US (from £100 in the UK, A$200 in Australia, and C$190 in Canada). Flat rate with all minutes included; the exact plan price depends on the plan and number of calendars and is given as a quote. New accounts get a free month",
       "last_checked": "2026-11-14",
       "source": "https://www.callpad.ai/pricing"
     },

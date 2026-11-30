@@ -12,7 +12,8 @@ test('AI vs live cost page keeps its sourced figures, blanks and labels', () => 
   assert.match(page, /readyRange\(models, 150\)/);
   assert.doesNotMatch(page, /\$199–\$295/);
   assert.match(page, /const CHECKED = models\.checked/);
-  assert.match(page, /modified=\{CHECKED\}/);
+  assert.match(page, /modified=\{PAGE_UPDATED\}/);
+  assert.match(page, /datetime=\{CHECKED\}/);
   assert.match(page, /\$1,347\.75–\$1,635/);
   assert.match(page, /Setup fee: Not published/);
   assert.match(page, /It is our calculation, not a printed list price/);

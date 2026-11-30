@@ -28,7 +28,8 @@ test('the AI vs live range is the same ready-made range as /cost/', () => {
   assert.match(vsPage, /\{aiRange\.dash\}/);
   assert.doesNotMatch(vsPage, /\$199–\$295/);
   assert.match(vsPage, /const CHECKED = models\.checked/);
-  assert.match(vsPage, /modified=\{CHECKED\}/);
+  assert.match(vsPage, /modified=\{PAGE_UPDATED\}/);
+  assert.match(vsPage, /dateModified: CHECKED/);
   assert.equal(models.checked, '2026-11-22');
 });
 
@@ -51,7 +52,7 @@ test('the unpriced count is computed once and reused', () => {
 });
 
 test('llms.txt last verified follows the newest cost-model check', () => {
-  assert.equal(latestVerifiedDate(vendors, models), '2026-11-24');
+  assert.equal(latestVerifiedDate(vendors, models), '2026-11-30');
   assert.equal(latestVerifiedDate(vendors, models) >= '2026-11-20', true);
   const postbuild = read('postbuild.mjs');
   assert.match(postbuild, /latestVerifiedDate\(vendors, costModels\)/);

@@ -24,8 +24,8 @@ test('Keragon, Arini, Peerlogic and Rondah titles and metas lead with pricing', 
       description: 'Peerlogic pricing is $399 or $699 a month on its own pricing page. See the plans, reviews and dental alternatives.',
     },
     {
-      title: 'Rondah AI Pricing (2026): Plans & Reviews',
-      description: 'Rondah AI pricing, plans, reviews and alternatives for dental offices, with the source and the date we last checked.',
+      title: 'Rondah AI Pricing (2026): $750/mo',
+      description: 'Rondah AI pricing starts at $750 a month for one location, month to month, with no setup fee. See plans, reviews and dental alternatives.',
     },
   ];
   for (const page of pages) {
@@ -38,7 +38,8 @@ test('Keragon, Arini, Peerlogic and Rondah titles and metas lead with pricing', 
     assert.match(page.description, /reviews and alternatives|reviews and dental alternatives/);
   }
   assert.doesNotMatch(pages[1].description, /\$/);
-  assert.doesNotMatch(pages[3].description, /\$/);
+  assert.match(pages[3].description, /\$750/);
+  assert.doesNotMatch(pages[3].description, /Custom quote/);
   assert.match(src, /getStaticPaths\(\)\{ return data\.map\(\(v\) => \(\{ params: \{ slug: v\.slug \}/);
 });
 

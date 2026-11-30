@@ -1,5 +1,9 @@
 // Builders for robots.txt and sitemap lastmod. Pure functions, no I/O.
 
+// Copy edit date for pages whose price-check date is older than this update.
+// It is not a claim that every price in the cost model was rechecked.
+export const PAGE_UPDATED = '2026-11-30';
+
 export const AI_BOTS = [
   'GPTBot', 'OAI-SearchBot', 'ChatGPT-User',
   'PerplexityBot', 'Perplexity-User',

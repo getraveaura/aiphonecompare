@@ -1,0 +1,148 @@
+---
+import Base from '../../layouts/Base.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import Faq from '../../components/Faq.astro';
+import NextSteps from '../../components/NextSteps.astro';
+import page from '../../data/billing-models.json';
+import vendors from '../../data/vendors.json';
+import { articleNode, breadcrumbNode } from '../../lib/answers.mjs';
+import { PAGE_UPDATED } from '../../lib/seo-files.mjs';
+import { formatDate } from '../../lib/stories.mjs';
+
+const bySlug = Object.fromEntries(vendors.map((vendor) => [vendor.slug, vendor]));
+const checkedLabel = formatDate(page.checked);
+const rows = page.models.flatMap((model) => model.examples.map((example) => ({
+  ...example,
+  model: model.name,
+  name: bySlug[example.slug]?.name || example.slug,
+})));
+const pageUrl = new URL('/cost/billing-models/', Astro.site).href;
+const site = new URL('/', Astro.site).href;
+const citations = [...new Set(rows.map((row) => row.source))];
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: page.h1,
+      url: pageUrl,
+      description: page.description,
+      dateModified: PAGE_UPDATED,
+      isPartOf: { '@id': `${site}#website` },
+    },
+    articleNode({
+      url: pageUrl,
+      headline: page.title,
+      description: page.description,
+      modified: PAGE_UPDATED,
+      citations,
+      site,
+    }),
+    {
+      '@type': 'FAQPage',
+      url: pageUrl,
+      mainEntity: page.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+    breadcrumbNode([
+      ['Home', site],
+      ['Cost', new URL('/cost/', Astro.site).href],
+      ['Billing models', pageUrl],
+    ]),
+  ],
+};
+---
+<Base title={page.title} description={page.description} jsonld={jsonld} modified={PAGE_UPDATED} ogImage="/og/cost.png">
+  <header class="page-intro guide-read">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/cost/">Cost</a></li>
+          <li><span aria-current="page">Billing models</span></li>
+        </ol>
+      </nav>
+      <h1>{page.h1}</h1>
+      <QuickAnswer text={page.answer} />
+      <p class="byline">Prices below were read on each company's own page on <time datetime={page.checked}>{checkedLabel}</time>. A fee the page does not print is left out. A vendor page may show an earlier saved date when the dollar amount did not change. <a href="/about/">How this site works</a>.</p>
+    </div>
+  </header>
+  <div class="wrap stack guide-copy">
+    <section aria-labelledby="model-table">
+      <h2 id="model-table">The ways these companies charge</h2>
+      <p>Start with the model, then the example. The dollar amount is the one printed on that company's page.</p>
+      <div class="tablewrap" tabindex="0">
+        <table class="compare">
+          <caption>Answering service pricing comparison. Each price was checked <time datetime={page.checked}>{checkedLabel}</time> on the linked page.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Billing model</th>
+              <th scope="col">Company</th>
+              <th scope="col">What we checked</th>
+              <th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <th scope="row" data-label="Billing model">{row.model}</th>
+                <td data-label="Company"><a href={`/vendors/${row.slug}/`}>{row.name}</a></td>
+                <td data-label="What we checked">{row.line}</td>
+                <td data-label="Source"><a href={row.source} rel="nofollow noopener">{row.sourceLabel}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="model-cards">
+      <h2 id="model-cards">What each model does to the bill</h2>
+      <div class="model-grid">
+        {page.models.map((model) => (
+          <article class="card model-card" id={model.id}>
+            <h3>{model.name}</h3>
+            <p>{model.plain}</p>
+            <ul>
+              {model.examples.map((example) => (
+                <li>
+                  <a href={`/vendors/${example.slug}/`}>{bySlug[example.slug]?.name}</a>: {example.line}{' '}
+                  <a href={example.source} rel="nofollow noopener">{example.sourceLabel}</a>, checked <time datetime={page.checked}>{checkedLabel}</time>.
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section aria-labelledby="not-printed">
+      <h2 id="not-printed">Prices these pages do not print</h2>
+      <ul>
+        {page.gaps.map((gap) => <li>{gap}</li>)}
+      </ul>
+    </section>
+    <Faq items={page.faqs} />
+    <NextSteps
+      source="billing-models"
+      title="Next step"
+      cards={[
+        { href: '/cost/calculator/', title: 'Price your own calls', text: 'See a monthly bill from plans that publish included use and extra-use rates.' },
+        { href: '/vendors/', title: 'Compare the services', text: 'Open every listing, with the starting price, the source, and the check date.' },
+        { href: '/cost/', title: 'See 50, 150, and 300 calls', text: 'The cost page totals the plans that publish enough to calculate.' },
+      ]}
+    />
+  </div>
+</Base>
+
+<style>
+  .model-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  .model-card h3 { margin: 0 0 0.45rem; font-size: 1.35rem; }
+  .model-card p { margin: 0 0 0.75rem; }
+  .model-card ul { margin: 0; padding-left: 1.1rem; }
+  .model-card li + li { margin-top: 0.65rem; }
+  @media (min-width: 800px) {
+    .model-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
