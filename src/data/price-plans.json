@@ -290,7 +290,7 @@
       ]
     },
     "oncrew": {
-      "basis": "Starter $49/mo with 250 minutes of answered calls, then $0.49/min; Pro $149/mo with 500 minutes, then $0.39/min; Business $349/mo with 1,500 minutes, then $0.29/min",
+      "basis": "Starter $49/mo with 250 minutes of answered calls, then $0.49/min; Pro $149/mo with 1,000 minutes, then $0.39/min; Business $349/mo with 1,500 minutes, then $0.29/min",
       "from": "$49/mo",
       "plans": [
         {
@@ -302,7 +302,7 @@
         {
           "name": "Pro",
           "price": "$149/mo",
-          "includes": "500 minutes",
+          "includes": "1,000 minutes",
           "extra": "then $0.39/min"
         },
         {
@@ -419,7 +419,7 @@
       "note": "AI voice minute = 15 credits"
     },
     "bland-ai": {
-      "basis": "Start: $0.14/min and $0 platform fee; Build: $0.12/min plus $299/mo platform fee; Enterprise custom. Healthcare FAQ also says $0.11 to $0.14 per minute",
+      "basis": "Start: $0.14/min and $0 platform fee; Build: $0.12/min plus $299/mo platform fee; Enterprise custom",
       "from": "$0.14/min",
       "plans": [
         {
@@ -437,8 +437,7 @@
           "price": "Custom"
         }
       ],
-      "headline": "From $0.14/min, no platform fee",
-      "note": "Healthcare FAQ also says $0.11 to $0.14 per minute"
+      "headline": "From $0.14/min, no platform fee"
     },
     "jobber-ai-receptionist": {
       "basis": "Jobber AI Receptionist add-on $99/mo for 100 conversations, then $0.79 each, on Core, Connect, and Grow, on top of a Jobber plan; included on Plus with unlimited conversations",
