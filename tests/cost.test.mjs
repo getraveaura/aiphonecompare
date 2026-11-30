@@ -155,7 +155,6 @@ test('reconfirmed plans still produce the 23 November 2026 monthly totals', () =
     'zinng-ai': [49, 99, 149],
     upfirst: [54.95, 119.95, 159.95],
     rosie: [49, 149, 149],
-    oncrew: [49, 147, 305],
     nextphone: [199, 199, 199],
     'legalclerk-ai': [400, 400, 400],
     serviceagent: [119, 349, 349],
@@ -170,6 +169,15 @@ test('reconfirmed plans still produce the 23 November 2026 monthly totals', () =
       assert.ok(row, slug);
       assert.equal(row.monthlyCents, Math.round(totals[index] * 100), `${slug} at ${calls} calls`);
     }
+  }
+  // OnCrew Pro went from 500 to 1,000 included minutes (re-read 30 November 2026).
+  const oncrew = models.providers.find((item) => item.slug === 'oncrew');
+  assert.equal(oncrew.checked, '2026-11-30');
+  for (const [index, calls] of [50, 150, 300].entries()) {
+    const quote = quoteDirectory(vendors, models, { industry: 'all', calls, minutes: 3, afterHours: null });
+    const row = quote.priced.find((item) => item.slug === 'oncrew');
+    assert.ok(row, 'oncrew');
+    assert.equal(row.monthlyCents, [4900, 14700, 14900][index], `oncrew at ${calls} calls`);
   }
   assert.equal(models.providers.find((item) => item.slug === 'autoleap-air').checked, '2026-11-22');
   assert.equal(models.providers.find((item) => item.slug === 'turnkey-dispatch').checked, '2026-11-22');
