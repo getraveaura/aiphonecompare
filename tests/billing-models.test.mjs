@@ -18,8 +18,11 @@ function allowedMoney(slug) {
 test('billing model examples use prices already recorded for that vendor', () => {
   assert.equal(page.checked, PAGE_UPDATED);
   assert.match(page.title, /answering service pricing comparison/i);
-  assert.match(page.title, /answering service cost per month/i);
-  assert.equal(page.h1, page.title);
+  assert.match(page.title, /cost per month/i);
+  assert.ok(page.title.length <= 60, page.title.length);
+  assert.match(page.h1, /answering service pricing comparison/i);
+  assert.match(page.h1, /cost per month/i);
+  assert.ok(page.h1.length > page.title.length);
   assert.ok(page.description.length <= 160, page.description.length);
   const answer = page.answer.replace(/\*\*/g, '');
   assert.match(answer, /answering service pricing comparison/i);
@@ -48,6 +51,7 @@ test('billing model examples use prices already recorded for that vendor', () =>
 
 test('the billing page, cost page, and calculator link the new guide in the body', () => {
   const billing = read('src/pages/cost/billing-models.astro');
+  assert.match(billing, /brand=\{false\}/);
   assert.match(billing, /FAQPage/);
   assert.match(billing, /page\.faqs/);
   assert.match(billing, /<Faq items=\{page\.faqs\}/);

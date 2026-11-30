@@ -32,7 +32,7 @@ const jsonld = {
     },
     articleNode({
       url: pageUrl,
-      headline: page.title,
+      headline: page.h1,
       description: page.description,
       modified: PAGE_UPDATED,
       citations,
@@ -55,7 +55,7 @@ const jsonld = {
   ],
 };
 ---
-<Base title={page.title} description={page.description} jsonld={jsonld} modified={PAGE_UPDATED} ogImage="/og/cost.png">
+<Base title={page.title} description={page.description} jsonld={jsonld} modified={PAGE_UPDATED} ogImage="/og/cost.png" brand={false}>
   <header class="page-intro guide-read">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
