@@ -362,7 +362,7 @@
     {
       "slug": "after-hours-ai",
       "name": "After Hours AI",
-      "starting_price": "Business receptionist Starter $19/mo, no minutes included, then $0.50 per answered minute; Business Starter $49/mo for 100 answered minutes, then $0.35/min; Business Team $149/mo for 400 shared minutes on 3 lines, then $0.30/min",
+      "starting_price": "Starter $19/mo, no minutes included, then $0.50 for every answered minute; Business Starter $49/mo for 100 answered minutes, then $0.35 per extra answered minute; Business Team $149/mo for 400 shared minutes on 3 lines, then $0.30 per extra answered minute",
       "last_checked": "2026-11-30",
       "source": "https://afterhai.com/pricing"
     },
