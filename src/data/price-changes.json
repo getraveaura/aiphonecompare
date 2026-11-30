@@ -2,6 +2,29 @@
   "trackingStarted": "2026-11-09",
   "changes": [
     {
+      "id": "bland-ai-healthcare-minute-rate",
+      "vendorSlug": "bland-ai",
+      "added": "2026-11-30",
+      "observed": "2026-11-30",
+      "summary": "Bland's healthcare page no longer prints the lower per-minute rate from our last listing. Start is still $0.14 a minute with no platform fee, and Build is still $0.12 a minute plus $299 a month.",
+      "before": "Listing recorded 13 November 2026: Start $0.14/min and $0 platform fee; Build $0.12/min plus $299/mo; Enterprise custom. The healthcare FAQ was recorded as saying $0.11 to $0.14 per minute.",
+      "after": "Pricing page and healthcare page checked 30 November 2026: Start is $0.14/min with a $0 platform fee. Build is $0.12/min plus a $299/mo platform fee. Enterprise is custom. The healthcare page says Bland is $0.14 a minute on the self-serve Start plan and does not print $0.11.",
+      "sources": [
+        {
+          "url": "https://www.bland.ai/pricing",
+          "title": "bland.ai/pricing",
+          "date": "2026-11-30",
+          "publisher": "Bland AI"
+        },
+        {
+          "url": "https://www.bland.ai/industries/healthcare",
+          "title": "bland.ai/industries/healthcare",
+          "date": "2026-11-30",
+          "publisher": "Bland AI"
+        }
+      ]
+    },
+    {
       "id": "smith-ai-pro-monthly-totals-printed",
       "vendorSlug": "smith-ai",
       "added": "2026-11-22",

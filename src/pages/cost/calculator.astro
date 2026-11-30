@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import models from '../../data/cost-models.json';
 import vendors from '../../data/vendors.json';
-import { DEFAULT_INPUT, INDUSTRY_OPTIONS, quoteDirectory, quoteSummary, shownBill } from '../../lib/calculator.mjs';
+import { DEFAULT_INPUT, INDUSTRY_OPTIONS, linkVendorNames, quoteDirectory, quoteSummary, shownBill } from '../../lib/calculator.mjs';
 import { HIRE_OVERHEAD, HIRE_WAGE, hireQuote, hireSavingsCents, lowestReadyMonthly } from '../../lib/hire.mjs';
 import { formatUsd } from '../../lib/cost.mjs';
 import { formatDate } from '../../lib/stories.mjs';
@@ -14,12 +14,12 @@ const hire = hireQuote();
 const hireAi = lowestReadyMonthly(quote.priced);
 const hireGap = hireAi ? hireSavingsCents(hire.monthlyCents, hireAi.monthlyCents) : null;
 const wageTimesYear = (HIRE_WAGE.medianHourly * HIRE_WAGE.fullTimeHours).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
-const description = 'Calculate your monthly and first-year AI receptionist bill from published plans, and compare it with hiring a receptionist. If a company does not publish a fee, we say so instead of guessing.';
+const description = 'Free calculator. Compare real AI receptionist prices from each company and see a monthly bill before you buy. No sign-up.';
 const pageUrl = new URL('/cost/calculator/', Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebPage', name: 'Calculate your monthly AI receptionist bill', description, url: pageUrl, isPartOf: { '@id': new URL('/#website', Astro.site).href }, ...(quote.checked ? { dateModified: quote.checked } : {}) },
+    { '@type': 'WebPage', name: 'Free calculator: compare real AI prices', description, url: pageUrl, isPartOf: { '@id': new URL('/#website', Astro.site).href }, ...(quote.checked ? { dateModified: quote.checked } : {}) },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -31,7 +31,7 @@ const jsonld = {
   ],
 };
 ---
-<Base title="Calculate your monthly AI receptionist bill" description={description} jsonld={jsonld} ogImage="/og/cost.png">
+<Base title="Free calculator: compare real AI prices" description={description} jsonld={jsonld} ogImage="/og/cost.png">
   <header class="page-intro guide-read">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -42,7 +42,7 @@ const jsonld = {
         </ol>
       </nav>
       <h1>Calculate your monthly AI receptionist bill</h1>
-      <p class="lead">Use this calculator to see a monthly and first-year bill from published plans. The table starts at 150 calls a month, 3 minutes each. For the AI receptionist pricing guide, start on the <a href="/cost/">cost page</a>. To compare with a person who answers the phone, see the <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost comparison</a>. Ruby's row is a live receptionist plan, not an AI plan. Bland AI and ElevenLabs are platforms you build. Jobber is an add-on.</p>
+      <p class="lead">Free calculator. Compare real prices and see a monthly bill before you buy. The table starts at 150 calls a month, 3 minutes each. For the AI receptionist pricing guide, start on the <a href="/cost/">cost page</a>. To compare with a person who answers the phone, see the <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost comparison</a>. <a href="/vendors/ruby/">Ruby</a>'s row is a live receptionist plan, not an AI plan. <a href="/vendors/bland-ai/">Bland AI</a> and <a href="/vendors/elevenlabs-ai-receptionist/">ElevenLabs</a> are platforms you build. <a href="/vendors/jobber-ai-receptionist/">Jobber</a> is an add-on.</p>
       <ul class="trust-chips"><li>Free, no sign-up</li><li>Real prices from each company</li><li>Rankings not for sale</li></ul>
       <p class="tool-line">Already paying for one? <a id="overpaying-link" href="/overpaying/">Compare what you pay with these plans</a>.</p>
       <p class="tool-line">Thinking about a live receptionist instead? See <a href="/cost/ai-vs-live-receptionist/">what live and AI cost at 50, 150 and 300 calls</a>.</p>
@@ -108,10 +108,10 @@ const jsonld = {
       <p>JavaScript is off, so this table stays on the default: all industries, 150 calls, 3 minutes. The buttons do not change it.</p>
     </noscript>
     <p id="calc-summary">{quoteSummary(quote)}</p>
-    <p class="note referral-note">{REFERRAL_NOTE} A Visit link sits on the same line as OnCrew, NextPhone, or Rosie when that vendor is in the table.</p>
+      <p class="note referral-note">{REFERRAL_NOTE} A Visit link sits on the same line as <a href="/vendors/oncrew/">OnCrew</a>, <a href="/vendors/nextphone/">NextPhone</a>, or <a href="/vendors/rosie/">Rosie</a> when that vendor is in the table.</p>
     <h2 class="section-title">Assumptions</h2>
     <ul id="assumptions">
-      {quote.assumptions.map((item) => <li>{item}</li>)}
+      {quote.assumptions.map((item) => <li set:html={linkVendorNames(item)} />)}
     </ul>
     <div class="tablewrap" tabindex="0">
       <table class="compare calc-results">
@@ -200,7 +200,7 @@ const jsonld = {
 <script>
   import models from '../../data/cost-models.json';
   import vendors from '../../data/vendors.json';
-  import { calculatorPath, parseCalculatorQuery, quoteDirectory, quoteSummary, shownBill } from '../../lib/calculator.mjs';
+  import { calculatorPath, linkVendorNames, parseCalculatorQuery, quoteDirectory, quoteSummary, shownBill } from '../../lib/calculator.mjs';
   import { hireQuote, hireSavingsCents, lowestReadyMonthly } from '../../lib/hire.mjs';
   import { formatUsd } from '../../lib/cost.mjs';
   import { overpayingPath } from '../../lib/overpaying.mjs';
@@ -328,7 +328,7 @@ const jsonld = {
     assumptions.replaceChildren();
     for (const item of quote.assumptions) {
       const li = document.createElement('li');
-      li.textContent = item;
+      li.innerHTML = linkVendorNames(item);
       assumptions.append(li);
     }
     pricedBody.replaceChildren();

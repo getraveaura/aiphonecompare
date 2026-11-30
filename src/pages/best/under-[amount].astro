@@ -44,7 +44,9 @@ const jsonld = {
       </nav>
       <p class="industry-kicker">By budget</p>
       <h1>{page.h1}</h1>
-      <PlainIntro source={page.path} text={`AI phone answering services whose own website lists a plan at or under ${page.cap}, cheapest first.`} />
+      <PlainIntro source={page.path} text={page.amount === 50
+        ? 'The cheapest AI answering service on this list is the one with the lowest monthly plan printed on the company’s own website. A low start is not always a low bill.'
+        : `AI phone answering services whose own website lists a plan at or under ${page.cap}, cheapest first.`} />
       <AnswerSummary sentences={page.summary} verified={page.latest} sources={[{ href: '/price-index/', label: 'aiphonecompare price index' }]} note="Sorted by published price, lowest first. Payment never changes the order." />
       <NextSteps source={page.path}
         cards={[

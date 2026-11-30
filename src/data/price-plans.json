@@ -419,7 +419,7 @@
       "note": "AI voice minute = 15 credits"
     },
     "bland-ai": {
-      "basis": "Start: $0.14/min and $0 platform fee; Build: $0.12/min plus $299/mo platform fee; Enterprise custom. Healthcare FAQ also says $0.11 to $0.14 per minute",
+      "basis": "Start: $0.14/min and $0 platform fee; Build: $0.12/min plus $299/mo platform fee; Enterprise custom. Healthcare page says $0.14 a minute on the self-serve Start plan.",
       "from": "$0.14/min",
       "plans": [
         {
@@ -438,7 +438,7 @@
         }
       ],
       "headline": "From $0.14/min, no platform fee",
-      "note": "Healthcare FAQ also says $0.11 to $0.14 per minute"
+      "note": "Healthcare page says $0.14 a minute on the self-serve Start plan."
     },
     "jobber-ai-receptionist": {
       "basis": "Jobber AI Receptionist add-on $99/mo for 100 conversations, then $0.79 each, on Core, Connect, and Grow, on top of a Jobber plan; included on Plus with unlimited conversations",

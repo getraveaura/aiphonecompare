@@ -227,6 +227,27 @@ export function quoteDirectory(vendors, models, input) {
   return { input, priced, missing, assumptions, checked: models.checked };
 }
 
+const VENDOR_LINKS = [
+  ['ElevenLabs', '/vendors/elevenlabs-ai-receptionist/'],
+  ['Bland AI', '/vendors/bland-ai/'],
+  ['NextPhone', '/vendors/nextphone/'],
+  ['OnCrew', '/vendors/oncrew/'],
+  ['Jobber', '/vendors/jobber-ai-receptionist/'],
+  ['Rosie', '/vendors/rosie/'],
+  ['Ruby', '/vendors/ruby/'],
+];
+
+export function linkVendorNames(text) {
+  let html = String(text)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+  for (const [name, href] of VENDOR_LINKS) {
+    html = html.replaceAll(name, `<a href="${href}">${name}</a>`);
+  }
+  return html;
+}
+
 export function quoteSummary(quote) {
   const withYear = quote.priced.filter((row) => row.yearCents != null).length;
   const monthlyOnly = quote.priced.length - withYear;
