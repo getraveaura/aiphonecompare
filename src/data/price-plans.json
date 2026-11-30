@@ -663,6 +663,30 @@
           "price": "$385"
         }
       ]
+    },
+    "after-hours-ai": {
+      "basis": "Starter $19/mo, no minutes included, then $0.50 for every answered minute; Business Starter $49/mo for 100 answered minutes, then $0.35 per extra answered minute; Business Team $149/mo for 400 shared minutes on 3 lines, then $0.30 per extra answered minute",
+      "from": "$19/mo",
+      "plans": [
+        {
+          "name": "Starter",
+          "price": "$19/mo",
+          "includes": "no minutes included",
+          "extra": "then $0.50 for every answered minute"
+        },
+        {
+          "name": "Business Starter",
+          "price": "$49/mo",
+          "includes": "100 answered minutes",
+          "extra": "then $0.35 per extra answered minute"
+        },
+        {
+          "name": "Business Team",
+          "price": "$149/mo",
+          "includes": "400 shared minutes on 3 lines",
+          "extra": "then $0.30 per extra answered minute"
+        }
+      ]
     }
   }
 }

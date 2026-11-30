@@ -118,7 +118,7 @@ const jsonld = {
       <h2>{guideTitle}</h2>
       <ul>{guide.map((g) => <li set:html={g}/>)}</ul>
       {note && <p set:html={note}/>}
-      <p class="good-to-know"><strong>Good to know:</strong> {costGuide && bestGuide && <><a href={costGuide.href}>{costGuide.label}</a> · </>}<a href="/pricing/">All published starting prices</a> · <a href="/call-recording-consent-by-state/">Call recording rules by state</a> (not legal advice)</p>
+      <p class="good-to-know"><strong>Good to know:</strong> {costGuide && bestGuide && <><a href={costGuide.href}>{costGuide.label}</a> · </>}<a href="/pricing/">All published starting prices</a> · {['dental', 'legal', 'medical', 'property'].includes(key) && <><a href="/best/multilingual/">Multilingual and Spanish pricing</a> · </>}<a href="/call-recording-consent-by-state/">Call recording rules by state</a> (not legal advice)</p>
     </section>
     <section>
       <h2 class="section-title">Comparison table</h2>

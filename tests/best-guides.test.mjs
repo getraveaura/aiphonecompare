@@ -26,6 +26,7 @@ test('industry guides have distinct paths and do not claim a ranking', () => {
     '/best/property-management/',
     '/best/auto-repair/',
     '/best/salons/',
+    '/best/multilingual/',
   ]);
   assert.equal(new Set(pages.map((page) => page.path)).size, pages.length);
   for (const page of pages) {

@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import Signup from '../../components/Signup.astro';
+import log from '../../data/price-changes.json';
+import vendors from '../../data/vendors.json';
+import { formatDate } from '../../lib/stories.mjs';
+import { breadcrumbNode } from '../../lib/answers.mjs';
+
+const month = '2026-11';
+const changes = log.changes
+  .filter((change) => String(change.observed || '').startsWith(month))
+  .sort((a, b) => String(b.observed).localeCompare(String(a.observed)) || a.vendorSlug.localeCompare(b.vendorSlug));
+const names = Object.fromEntries(vendors.map((vendor) => [vendor.slug, vendor.name]));
+const title = 'Price changes: November 2026';
+const description = `${changes.length} sourced AI receptionist price changes from November 2026. Each one links to the company page we read.`;
+const pageUrl = new URL('/price-changes/november-2026/', Astro.site).href;
+const site = new URL('/', Astro.site).href;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: title,
+      url: pageUrl,
+      description,
+      isPartOf: { '@id': `${site}#website` },
+      dateModified: changes.map((change) => change.observed).sort().at(-1) || month + '-01',
+    },
+    breadcrumbNode([['Home', site], ['Price changes', new URL('/price-changes/', Astro.site).href], [title, pageUrl]]),
+  ],
+};
+---
+<Base title={title} description={description} jsonld={jsonld} modified={changes.map((change) => change.observed).sort().at(-1) || ''}>
+  <header class="page-intro">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/price-changes/">Price changes</a></li>
+          <li><span aria-current="page">November 2026</span></li>
+        </ol>
+      </nav>
+      <h1>{title}</h1>
+      <p class="lead">{changes.length} sourced changes from November 2026. A change is listed only when we could read it on the company’s own page, or on a dated archive of that page. This is the monthly roundup. It is not a ranking.</p>
+      <p class="index-link">See <a href="/price-changes/">every logged change</a>, or price a call count on the <a href="/cost/calculator/">free calculator</a>.</p>
+    </div>
+  </header>
+  <div class="wrap stack">
+    <ul class="lang-list">
+      {changes.map((change) => {
+        const name = names[change.vendorSlug] || change.vendorSlug;
+        return (
+          <li class="story-card">
+            <p class="story-meta">
+              <a href={`/vendors/${change.vendorSlug}/`}>{name}</a>
+              <time datetime={change.observed}>Observed {formatDate(change.observed)}</time>
+            </p>
+            <h2><a href={`/price-changes/${change.id}/`}>{change.summary}</a></h2>
+            <p><a href={`/price-changes/${change.id}/`}>Read what changed</a></p>
+            <ul class="sources">
+              {change.sources.map((source) => (
+                <li>
+                  <a href={source.url} rel="nofollow noopener">{source.title}</a>
+                  {' '}<span class="missing">({source.publisher}, <time datetime={source.date}>{formatDate(source.date)}</time>)</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        );
+      })}
+    </ul>
+    <Signup />
+    <p class="index-link"><a href="/price-changes/">All price changes</a> · <a href="/cost/calculator/">Compare real prices in the free calculator</a></p>
+  </div>
+</Base>

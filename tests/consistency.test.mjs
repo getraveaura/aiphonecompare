@@ -77,10 +77,10 @@ test('worked calculator totals carry an inline calculation label', () => {
 test('Smith.ai vs Ruby uses each row date and the cheapest plan that fits', () => {
   const page = buildLandings().find((item) => item.path === '/compare/smith-ai-vs-ruby/');
   const text = `${page.dateNote} ${page.answer.join(' ')} ${page.blocks.map((block) => block.caption || '').join(' ')}`;
-  const sentence = 'Prices checked 14–22 November 2026; each row shows its own date.';
+  const sentence = 'Prices checked 20–30 November 2026; each row shows its own date.';
   assert.equal(page.dateNote, sentence);
-  assert.equal(page.modified, '2026-11-22');
-  assert.match(text, /Prices checked 14–22 November 2026; each row shows its own date\./);
+  assert.equal(page.modified, '2026-11-30');
+  assert.match(text, /Prices checked 20–30 November 2026; each row shows its own date\./);
   assert.match(text, /Smith\.ai plans checked 22 November 2026/);
   assert.match(text, /Ruby plans checked 20 November 2026/);
   assert.doesNotMatch(text, /Cost estimates use prices checked 22 November 2026/);
@@ -91,8 +91,8 @@ test('Smith.ai vs Ruby uses each row date and the cheapest plan that fits', () =
   const plans = page.blocks.find((block) => /50, 150, and 300 calls/.test(block.caption || ''));
   assert.match(JSON.stringify(plans.rows), /\$7,875/);
   const checked = page.blocks[0].rows.find((row) => row[0].text === 'Price checked');
-  assert.equal(checked[1].text, '14–22 November 2026');
-  assert.equal(checked[1].datetime, '2026-11-22');
+  assert.equal(checked[1].text, '22–30 November 2026');
+  assert.equal(checked[1].datetime, '2026-11-30');
   assert.equal(checked[2].text, '20 November 2026');
   assert.equal(checked[2].datetime, '2026-11-20');
   const pro150 = plans.rows.find((row) => row[1].text === 'Pro, 150 calls');

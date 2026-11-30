@@ -23,6 +23,13 @@
           "line": "Starter is $109 a month for 150 minutes, then $0.85 a minute, plus a $499 one-time setup fee.",
           "source": "https://agentzap.ai/pricing",
           "sourceLabel": "agentzap.ai/pricing"
+        },
+        {
+          "slug": "after-hours-ai",
+          "what": "A monthly fee, then a charge for every answered minute",
+          "line": "Starter is $19 a month with no minutes included, then $0.50 for every answered minute. The pricing page says there is no setup fee.",
+          "source": "https://afterhai.com/pricing",
+          "sourceLabel": "afterhai.com/pricing"
         }
       ]
     },
