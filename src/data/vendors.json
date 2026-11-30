@@ -749,7 +749,7 @@
     "name": "OnCrew",
     "website": "https://oncrew.ai",
     "referral_url": "https://oncrew.ai/ref/aiphonecompare",
-    "starting_price": "Starter $49/mo with 250 minutes of answered calls, then $0.49/min; Pro $149/mo with 500 minutes, then $0.39/min; Business $349/mo with 1,500 minutes, then $0.29/min",
+    "starting_price": "Starter $49/mo with 250 minutes of answered calls, then $0.49/min; Pro $149/mo with 1,000 minutes, then $0.39/min; Business $349/mo with 1,500 minutes, then $0.29/min",
     "billing_model": "Per answered minute, after the minutes included each month",
     "free_trial": "14-day free trial, no card required",
     "human_handoff": "Pricing page lists live transfers that announce the caller before connecting (Starter includes 4 destinations).",
@@ -767,11 +767,11 @@
       "https://oncrew.ai/answering/property-management",
       "https://oncrew.ai/answering/after-hours-property-management"
     ],
-    "last_checked": "2026-11-16",
+    "last_checked": "2026-11-30",
     "price_check": {
-      "date": "2026-11-16",
+      "date": "2026-11-30",
       "result": "changed",
-      "note": "Read on oncrew.ai/pricing on 22 November 2026. The $349 plan is named Business. Prices and included minutes match the 16 November 2026 check."
+      "note": "Read on oncrew.ai/pricing on 30 November 2026. Pro now includes 1,000 minutes (it was 500). Prices and overage rates are unchanged."
     }
   },
   {
@@ -984,7 +984,7 @@
     "slug": "bland-ai",
     "name": "Bland AI",
     "website": "https://www.bland.ai",
-    "starting_price": "Start: $0.14/min and $0 platform fee; Build: $0.12/min plus $299/mo platform fee; Enterprise custom. Healthcare page says $0.14 a minute on the self-serve Start plan.",
+    "starting_price": "Start: $0.14/min and $0 platform fee; Build: $0.12/min plus $299/mo platform fee; Enterprise custom",
     "billing_model": "Per minute, plus a platform fee on Build",
     "free_trial": "Start plan includes 2 credits and an inbound number, no card required",
     "human_handoff": "Healthcare page says a clinical call is transferred to a human with the context",
@@ -994,7 +994,7 @@
       "plumbing",
       "medical"
     ],
-    "notes": "Healthcare page covers patient scheduling, intake, and follow-up. Pricing and the healthcare FAQ do not print the same per-minute range.",
+    "notes": "Healthcare page covers patient scheduling, intake, and follow-up. The healthcare page says Bland is $0.14 a minute on the self-serve Start plan.",
     "sponsored": false,
     "sources": [
       "https://www.bland.ai/pricing",
@@ -1005,7 +1005,7 @@
     "price_check": {
       "date": "2026-11-30",
       "result": "changed",
-      "note": "Pricing page and healthcare page opened on 30 Nov 2026. Start is still $0.14/min with no platform fee, and Build is still $0.12/min plus $299/mo. The healthcare page now says $0.14 a minute on Start and does not print $0.11."
+      "note": "Read on bland.ai/pricing and bland.ai/industries/healthcare on 30 November 2026. Plan prices are unchanged. The healthcare FAQ now says $0.14 a minute on Start and no longer gives a $0.11 to $0.14 range."
     }
   },
   {

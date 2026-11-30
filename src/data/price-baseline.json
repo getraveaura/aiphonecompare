@@ -180,8 +180,8 @@
     {
       "slug": "oncrew",
       "name": "OnCrew",
-      "starting_price": "Starter $49/mo with 250 minutes of answered calls, then $0.49/min; Pro $149/mo with 500 minutes, then $0.39/min; Business $349/mo with 1,500 minutes, then $0.29/min",
-      "last_checked": "2026-11-16",
+      "starting_price": "Starter $49/mo with 250 minutes of answered calls, then $0.49/min; Pro $149/mo with 1,000 minutes, then $0.39/min; Business $349/mo with 1,500 minutes, then $0.29/min",
+      "last_checked": "2026-11-30",
       "source": "https://oncrew.ai/pricing"
     },
     {
@@ -236,7 +236,7 @@
     {
       "slug": "bland-ai",
       "name": "Bland AI",
-      "starting_price": "Start: $0.14/min and $0 platform fee; Build: $0.12/min plus $299/mo platform fee; Enterprise custom. Healthcare page says $0.14 a minute on the self-serve Start plan.",
+      "starting_price": "Start: $0.14/min and $0 platform fee; Build: $0.12/min plus $299/mo platform fee; Enterprise custom",
       "last_checked": "2026-11-30",
       "source": "https://www.bland.ai/industries/healthcare"
     },
