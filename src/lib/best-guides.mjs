@@ -402,6 +402,59 @@ const GUIDES = [
       { q: 'Are these tools ranked?', a: 'No. Rows are alphabetical. A sponsored listing, if one appears, is labeled. Payment does not change a price.' },
     ],
   },
+  {
+    slug: 'multilingual',
+    path: '/best/multilingual/',
+    accent: 'other',
+    phrase: 'multilingual AI receptionist pricing',
+    h1: 'Multilingual and Spanish AI receptionist pricing',
+    seoTitle: 'Multilingual & Spanish AI prices compared',
+    seoDescription: 'Multilingual and Spanish AI receptionist prices compared. Listed only when the company\'s own site says so, with the price and check date.',
+    kicker: 'Languages',
+    audience: 'callers who need Spanish or another language',
+    description: 'Multilingual and Spanish AI receptionist pricing compared. A company is listed only when its own website says it handles Spanish or more than one language. Each card has the recorded price, the check date, and the sentence we read.',
+    lede: 'This page is for businesses whose callers speak Spanish or another language. It is not a ranked list. Rows are alphabetical, sponsored listings are labeled, and payment does not change a price.',
+    scope: 'A company is listed only when its own website, opened in the week of 30 November 2026, says it handles Spanish or more than one language. The sentence and the page are cited under each name. A starting price is the text already recorded for that company, with the date it was checked.',
+    subsetNote: 'These are the companies whose own websites say they handle Spanish or more than one language.',
+    vendorSlugs: [
+      'abby-connect', 'dental-intelligence', 'dentina', 'dialzara', 'futuro-ai', 'hona-voice-ai',
+      'lexidesk', 'mango-voice-margo', 'my-ai-front-desk', 'phonely', 'rondah-ai', 'rosie',
+      'sameday-ai', 'viva-ai', 'zinng-ai',
+    ],
+    languageClaims: [
+      { slug: 'abby-connect', quote: 'Bilingual support: English and Spanish answering.', sourceUrl: 'https://www.abby.com/pricing/', sourceLabel: 'abby.com/pricing' },
+      { slug: 'dental-intelligence', quote: 'Instant, clear answers in almost any language.', sourceUrl: 'https://www.dentalintel.com/ai-receptionist', sourceLabel: 'dentalintel.com/ai-receptionist' },
+      { slug: 'dentina', quote: 'English + Spanish.', sourceUrl: 'https://dentina.ai/', sourceLabel: 'dentina.ai' },
+      { slug: 'dialzara', quote: '10 languages, including English and Spanish.', sourceUrl: 'https://dialzara.com/pricing', sourceLabel: 'dialzara.com/pricing' },
+      { slug: 'futuro-ai', quote: 'No extra charge for additional languages: all 53 languages are included.', sourceUrl: 'https://www.futurocorp.com/pricing', sourceLabel: 'futurocorp.com/pricing' },
+      { slug: 'hona-voice-ai', quote: 'Voice AI currently detects and supports 31 languages.', sourceUrl: 'https://www.hona.com/hona-voice-ai-pricing', sourceLabel: 'hona.com/hona-voice-ai-pricing' },
+      { slug: 'lexidesk', quote: 'Detects the caller’s language automatically, including Spanish.', sourceUrl: 'https://lexidesk.ai/pricing', sourceLabel: 'lexidesk.ai/pricing' },
+      { slug: 'mango-voice-margo', quote: '13+ languages, on the dental practices page next to Margo.', sourceUrl: 'https://mangovoice.com/dental/practices', sourceLabel: 'mangovoice.com/dental/practices' },
+      { slug: 'my-ai-front-desk', quote: '20+ languages.', sourceUrl: 'https://www.myaifrontdesk.com/pricing', sourceLabel: 'myaifrontdesk.com/pricing' },
+      { slug: 'phonely', quote: '1,000+ voice options across 50+ languages.', sourceUrl: 'https://www.phonely.ai/pricing', sourceLabel: 'phonely.ai/pricing' },
+      { slug: 'rondah-ai', quote: 'Rondah hears English, Spanish or French in the caller’s first words, and answers and books in it.', sourceUrl: 'https://www.rondah.ai/', sourceLabel: 'rondah.ai' },
+      { slug: 'rosie', quote: 'English and Spanish on every call.', sourceUrl: 'https://heyrosie.com/pricing', sourceLabel: 'heyrosie.com/pricing' },
+      { slug: 'sameday-ai', quote: 'English and Spanish.', sourceUrl: 'https://sameday.ai/pricing', sourceLabel: 'sameday.ai/pricing' },
+      { slug: 'viva-ai', quote: '100+ languages.', sourceUrl: 'https://www.getviva.ai/', sourceLabel: 'getviva.ai' },
+      { slug: 'zinng-ai', quote: 'Speaks fluent English, Spanish, and many other languages.', sourceUrl: 'https://zinng.ai', sourceLabel: 'zinng.ai' },
+    ],
+    checks: [
+      { h: 'Place a call in the language you need', p: 'Ask for a live demo in Spanish, or in the other language your callers use. Use a full name and a street address, and see whether the summary your team gets is usable.' },
+      { h: 'Read the sentence on their site', p: 'The quote under each name is copied from that company’s own page. If your language is not in that sentence, ask them before you buy.' },
+      { h: 'Check the bill, not just the language', p: 'A starting price is not the monthly bill. Use the calculator with your own call count where the company publishes enough to estimate one.' },
+    ],
+    storyLinks: [
+      { href: '/industries/dental/', label: 'Dental directory' },
+      { href: '/industries/legal/', label: 'Law firm directory' },
+      { href: '/industries/medical/', label: 'Medical directory' },
+      { href: '/industries/property-management/', label: 'Property management directory' },
+    ],
+    faqs: [
+      { q: 'Which multilingual AI receptionist should I buy?', a: 'This site does not pick a winner. Compare the sourced starting prices, read the language sentence from each company’s own page, and test a call in the language your customers use.' },
+      { q: 'Are these tools ranked?', a: 'No. Rows are alphabetical. A sponsored listing is labeled. Payment does not change a price or the order of the rows.' },
+      { q: 'Why is a company I know missing?', a: 'It is missing when we did not find a sentence on its own website, this week, that says it handles Spanish or more than one language. A claim we only saw on another website is not enough.' },
+    ],
+  },
 ];
 
 export function buildBestGuides(list = vendors) {
@@ -485,9 +538,10 @@ function buildGuide(guide, list) {
   const autoFaqs = guide.audience ? industryFaqs(guide, findings, audience) : [];
   const faqs = [...autoFaqs, ...(guide.extraFaqs || []), ...guide.faqs];
   const checks = [...guide.checks.slice(0, 1), ...(guide.extraChecks || []), ...guide.checks.slice(1)];
-  const description = guide.audience && findings.lowest
-    ? `AI receptionist for ${guide.searchName}: ${findings.listed} with their own ${guide.pageWord} page, from ${findings.lowest.status.display}. Checked ${shortDay(findings.latest)}, plus demo questions and FAQ.`
-    : guide.description;
+  const description = guide.seoDescription
+    || (guide.audience && findings.lowest
+      ? `AI receptionist for ${guide.searchName}: ${findings.listed} with their own ${guide.pageWord} page, from ${findings.lowest.status.display}. Checked ${shortDay(findings.latest)}, plus demo questions and FAQ.`
+      : guide.description);
   const dollars = [
     findingDollars(findings),
     autoFaqs.map((item) => item.a).join(' '),
@@ -508,9 +562,10 @@ function buildGuide(guide, list) {
     summary,
     verified: latest,
     date: latest,
-    title: guide.audience && findings.lowest
-      ? `AI receptionist for ${guide.searchName}: ${findings.listed} compared, from ${findings.lowest.status.display}${latest ? ` (${latest.slice(0, 4)})` : ''}`
-      : `${guide.h1}: sourced prices, no paid ranking${latest ? ` (${latest.slice(0, 4)})` : ''}`,
+    title: guide.seoTitle
+      || (guide.audience && findings.lowest
+        ? `AI receptionist for ${guide.searchName}: ${findings.listed} compared, from ${findings.lowest.status.display}${latest ? ` (${latest.slice(0, 4)})` : ''}`
+        : `${guide.h1}: sourced prices, no paid ranking${latest ? ` (${latest.slice(0, 4)})` : ''}`),
     description,
     faqs,
     checks,
@@ -521,6 +576,16 @@ function buildGuide(guide, list) {
     cite: { title: guide.h1, url: `https://aiphonecompare.com${guide.path}`, date: latest },
     related,
     dollars,
+    languageRows: (guide.languageClaims || []).map((claim) => {
+      const vendor = ordered.find((item) => item.slug === claim.slug);
+      if (!vendor) return null;
+      return {
+        ...claim,
+        name: vendor.name,
+        price: vendor.starting_price || 'Not published',
+        checked: vendor.last_checked || '',
+      };
+    }).filter(Boolean),
     count: ordered.length,
     dfyPath,
     calculatorPath,

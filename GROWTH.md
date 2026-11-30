@@ -314,6 +314,33 @@ Nov 16–22 numbers, Pacific Time. PostHog: 63 pageviews, 63 visitors. Referrers
 
 ---
 
+## Week 5 log (Nov 30 – Dec 6, 2026)
+
+Shipped in this pass (Nov 30, 2026):
+
+- Price re-check of every vendor whose latest price check was older than Nov 15, 2026. 38 listings still printed the same facts, so those check dates moved to 2026-11-30. Futuro AI was also re-opened (its last check was Nov 16) and the same prices and the 53-language line were still there, so that date moved too. One price text changed: Bland AI. Three pages were blocked and left as-is: PickupBell (HTTP 503), Turnkey Dispatch (HTTP 403), AutoLeap (HTTP 403). Arini and NexHealth were left as-is because their own pages did not clearly print the recorded price. Peerlogic's recorded $399 and $699 prices were left unchanged in this pass. JustCall's phone-plan card showed both $29 and $39 per user during a sale, so the published price was unclear.
+- Phonely was already listed. Keragon was already listed. Its pricing page sells workflow runs for a healthcare automation platform, not a standalone AI phone-answering plan, so it was not added again. Two new vendors with prices on their own sites: After Hours AI and CallFlo. After Hours AI, read on afterhai.com/pricing on 30 November 2026: Starter is $19/month with no minutes included, then $0.50 for every answered minute; Business Starter is $49/month for 100 answered minutes, then $0.35 per extra answered minute; Business Team is $149/month for 400 shared minutes on 3 lines, then $0.30 per extra answered minute.
+- `/best/multilingual/`: companies whose own sites say they handle Spanish or more than one language, with the recorded price, check date, and the sentence we read. Linked from `/best/`, the homepage guide list, dental, legal, medical, and property pages, the sitemap, `llms.txt`, and `llms-full.txt`.
+- Calculator title and description now say it is free and compares real prices. Vendor names in the introduction, the assumptions, and the referral note link to their vendor pages.
+- `/best/under-50/` now says "cheapest AI answering service" in the title, heading, introduction, and first question. The homepage links to it.
+- `/price-changes/november-2026/`: the November roundup of sourced price changes, linked from `/price-changes/` and the newsletter signup. The signup form was checked in the build. No email was sent.
+
+Goals this week:
+
+- Get `/best/multilingual/`, `/best/under-50/`, and the November roundup indexed.
+- See whether the calculator title wins clicks on the queries already near position 8.
+- See whether "cheapest AI answering service" moves from position 95.
+
+Testing:
+
+- Do `/best/multilingual/` and `/best/under-50/` get impressions for "compare multilingual ai receptionist pricing plans" and "cheapest ai answering service" within 2–3 weeks (Search Console, by page)?
+- Does `/cost/calculator/` get clicks on the vendor-name queries already near the top of the page (Search Console)?
+- Does the November roundup get opened from the price-changes page and the signup form (PostHog)?
+
+Nov 23–29 numbers, Pacific Time. Search Console: 1 click, 57 impressions, average position 51.9 (was 70.8 the week before). `/cost/calculator/` averaged position 7.9 on 18 impressions, mostly vendor-name queries ("phonely" position 19, and a keragon.com query position 5.8). Homepage queries: "ai receptionist cost" 12 impressions, position 77; "ai receptionist pricing" 5, position 77; "compare multilingual ai receptionist pricing plans" 6, position 65; "answering service pricing comparison" 3, position 29; "cheapest ai answering service" 1, position 95; "dialzara pricing" 1, position 64. PostHog: 44 pageviews, 44 visitors. Google referrals 4, Bing 0, AI assistants 0. Top pages: `/`, `/done-for-you/`, `/vendors/futuro-ai/`, `/vendors/avec-peanut/`, `/industries/legal/`. Stripe charges, emails, vendor replies, indexed pages, and newsletter subscribers were not in this snapshot, so those cells are blank. `direct_homepage_pageviews` is blank because 44 is every visit, not only the homepage.
+
+---
+
 ## 10. Metrics (weekly, in growth/metrics.csv)
 
 - **Search:** indexed pages, impressions and clicks (Search Console).

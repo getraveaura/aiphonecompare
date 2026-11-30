@@ -208,7 +208,7 @@ export function buildBudget(amount, list = VENDORS, plans = PLANS) {
   ];
   const faqs = [
     {
-      q: `What is the cheapest AI receptionist under ${money(amount)} a month?`,
+      q: amount === 50 ? 'What is the cheapest AI answering service?' : `What is the cheapest AI receptionist under ${money(amount)} a month?`,
       a: lowest
         ? `${lowest.vendor.name} publishes the lowest starting plan on this list: ${lowest.status.display}, checked ${formatDate(lowest.vendor.last_checked)}. The cheapest plan is not always the cheapest bill: check how many minutes or calls it includes and what extra use costs.`
         : `No AI receptionist in our directory publishes a starting plan at or under ${cap} on its own website.`,
@@ -243,9 +243,13 @@ export function buildBudget(amount, list = VENDORS, plans = PLANS) {
     lowest,
     latest,
     count: listed.length,
-    h1: `Best AI receptionist under ${money(amount)} a month`,
-    title: `AI receptionists under ${cap}: ${listed.length} with published prices${latest ? ` (${latest.slice(0, 4)})` : ''}`,
-    description: `${listed.length} AI receptionists whose own website lists a starting plan at or under ${cap}, sorted by price${lowest ? `, from ${lowest.status.display}` : ''}. Sources and check dates on every listing. Rankings not for sale.`,
+    h1: amount === 50 ? 'Cheapest AI answering service under $50 a month' : `Best AI receptionist under ${money(amount)} a month`,
+    title: amount === 50
+      ? 'Cheapest AI answering service under $50'
+      : `AI receptionists under ${cap}: ${listed.length} with published prices${latest ? ` (${latest.slice(0, 4)})` : ''}`,
+    description: amount === 50
+      ? `Cheapest AI answering service: ${listed.length} plans at or under ${cap} on the company's own website, lowest first${lowest ? `, from ${lowest.status.display}` : ''}. Check dates on every card.`
+      : `${listed.length} AI receptionists whose own website lists a starting plan at or under ${cap}, sorted by price${lowest ? `, from ${lowest.status.display}` : ''}. Sources and check dates on every listing. Rankings not for sale.`,
     summary,
     faqs,
     others,

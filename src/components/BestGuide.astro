@@ -96,6 +96,25 @@ const jsonld = {
         </ol>
       </section>
     )}
+    {page.languageRows?.length > 0 && (
+      <section aria-labelledby="languages-heading">
+        <h2 id="languages-heading" class="section-title">What each company says about languages</h2>
+        <p>The sentence is from that company’s own website. The price is the one recorded in our directory, with the date we checked it.</p>
+        <ul class="lang-list">
+          {page.languageRows.map((row) => (
+            <li class="story-card">
+              <h3><a href={`/vendors/${row.slug}/`}>{row.name}</a></h3>
+              <p>{row.quote}</p>
+              <p class="story-meta">
+                <a href={row.sourceUrl} rel="nofollow noopener">{row.sourceLabel}</a>
+                {row.checked && <> · checked <time datetime={row.checked}>{formatDate(row.checked)}</time></>}
+              </p>
+              <p><strong>{row.price || 'Not published'}</strong></p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
     {page.vendors.length > 0 ? (
       <section>
         <h2 class="section-title">Sourced starting prices</h2>
