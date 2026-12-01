@@ -341,8 +341,8 @@
     {
       "slug": "callpad",
       "name": "CallPad",
-      "starting_price": "From US$150/mo per location in the US (from £100 in the UK, A$200 in Australia, and C$190 in Canada). Flat rate with all minutes included; the exact plan price depends on the plan and number of calendars and is given as a quote. New accounts get a free month",
-      "last_checked": "2026-11-30",
+      "starting_price": "From US$200/mo per location in the US (from £150 in the UK, A$300 in Australia, C$285 in Canada, NZ$365 in New Zealand, and €185 in the EU/Ireland). Flat rate with all minutes included; the exact plan price depends on the plan and number of calendars and is given as a quote. New accounts get a free month",
+      "last_checked": "2026-12-01",
       "source": "https://www.callpad.ai/pricing"
     },
     {
