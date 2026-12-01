@@ -1389,7 +1389,7 @@
     "slug": "callpad",
     "name": "CallPad",
     "website": "https://www.callpad.ai",
-    "starting_price": "From US$150/mo per location in the US (from £100 in the UK, A$200 in Australia, and C$190 in Canada). Flat rate with all minutes included; the exact plan price depends on the plan and number of calendars and is given as a quote. New accounts get a free month",
+    "starting_price": "From US$200/mo per location in the US (from £150 in the UK, A$300 in Australia, C$285 in Canada, NZ$365 in New Zealand, and €185 in the EU/Ireland). Flat rate with all minutes included; the exact plan price depends on the plan and number of calendars and is given as a quote. New accounts get a free month",
     "billing_model": "Flat monthly per location, all minutes included",
     "free_trial": "New accounts get a free month, per the pricing page. Cancel at any time, with the next invoice after canceling as the final invoice.",
     "human_handoff": "The pricing page says it supports the team, with staff involved when a conversation needs a human touch.",
@@ -1398,15 +1398,15 @@
     "industries": [
       "salon"
     ],
-    "notes": "CallPad is an AI receptionist built for salons and other beauty and wellness businesses. US, UK, Australia, and Canada pricing is published; other regions are not stated on the pricing page.",
+    "notes": "CallPad is an AI receptionist built for salons and other beauty and wellness businesses. US, UK, Australia, Canada, New Zealand, and EU/Ireland pricing is published; other regions are not stated on the pricing page.",
     "sponsored": false,
     "sources": [
       "https://www.callpad.ai/pricing",
       "https://www.callpad.ai/"
     ],
-    "last_checked": "2026-11-30",
+    "last_checked": "2026-12-01",
     "price_check": {
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "result": "confirmed",
       "note": "Starting price read on the vendor's own page."
     }
