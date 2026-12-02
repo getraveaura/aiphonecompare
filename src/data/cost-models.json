@@ -793,7 +793,7 @@
       "name": "Ruby",
       "slug": "ruby",
       "unit": "minute",
-      "checked": "2026-11-20",
+      "checked": "2026-12-02",
       "sources": [
         {
           "href": "https://www.ruby.com/plans-and-pricing/",
@@ -813,98 +813,98 @@
       "caveats": [
         "These figures are for Call Ruby minute bundles. Ruby is a human receptionist service with an optional AI front end.",
         "Ruby’s FAQ says minutes are billed in 60-second steps, rounded up, and include hold time plus time the receptionist spends finishing call details after the caller hangs up. This estimate uses the average length you enter and does not round up, so the bill may be higher.",
-        "Ruby says it charges no setup fees. Extra-minute rates come from a help center article dated 11 December 2025; the public plans page does not list them."
+        "Ruby says it charges no setup fees. Prices and extra-minute rates come from a help center article dated 1 December 2026; the public plans page does not list extra-minute rates, and on 2 December 2026 it still showed the older $250, $395, $720 and $1,725 bundle prices."
       ],
       "plans": [
         {
           "id": "call-ruby-50",
           "name": "Call Ruby 50",
-          "publishedMonthly": 250,
+          "publishedMonthly": 255,
           "included": 50,
-          "overage": 5.4,
+          "overage": 5.55,
           "setupFee": 0,
-          "publishedLabel": "$250/month for 50 minutes, then $5.40/min"
+          "publishedLabel": "$255/month for 50 minutes, then $5.55/min"
         },
         {
           "id": "call-ruby-100",
           "name": "Call Ruby 100",
-          "publishedMonthly": 395,
+          "publishedMonthly": 405,
           "included": 100,
-          "overage": 4.5,
+          "overage": 4.6,
           "setupFee": 0,
-          "publishedLabel": "$395/month for 100 minutes, then $4.50/min"
+          "publishedLabel": "$405/month for 100 minutes, then $4.60/min"
         },
         {
           "id": "call-ruby-200",
           "name": "Call Ruby 200",
-          "publishedMonthly": 720,
+          "publishedMonthly": 740,
           "included": 200,
-          "overage": 4.4,
+          "overage": 4.5,
           "setupFee": 0,
-          "publishedLabel": "$720/month for 200 minutes, then $4.40/min"
+          "publishedLabel": "$740/month for 200 minutes, then $4.50/min"
         },
         {
           "id": "call-ruby-350",
           "name": "Call Ruby 350",
-          "publishedMonthly": 1210,
+          "publishedMonthly": 1245,
           "included": 350,
-          "overage": 4.25,
+          "overage": 4.35,
           "setupFee": 0,
-          "publishedLabel": "$1,210/month for 350 minutes, then $4.25/min"
+          "publishedLabel": "$1,245/month for 350 minutes, then $4.35/min"
         },
         {
           "id": "call-ruby-500",
           "name": "Call Ruby 500",
-          "publishedMonthly": 1725,
+          "publishedMonthly": 1770,
           "included": 500,
-          "overage": 4,
+          "overage": 4.1,
           "setupFee": 0,
-          "publishedLabel": "$1,725/month for 500 minutes, then $4.00/min"
+          "publishedLabel": "$1,770/month for 500 minutes, then $4.10/min"
         },
         {
           "id": "call-ruby-750",
           "name": "Call Ruby 750",
-          "publishedMonthly": 2550,
+          "publishedMonthly": 2625,
           "included": 750,
-          "overage": 3.85,
+          "overage": 3.95,
           "setupFee": 0,
-          "publishedLabel": "$2,550/month for 750 minutes, then $3.85/min"
+          "publishedLabel": "$2,625/month for 750 minutes, then $3.95/min"
         },
         {
           "id": "call-ruby-1000",
           "name": "Call Ruby 1,000",
-          "publishedMonthly": 3350,
+          "publishedMonthly": 3445,
           "included": 1000,
-          "overage": 3.65,
+          "overage": 3.75,
           "setupFee": 0,
-          "publishedLabel": "$3,350/month for 1,000 minutes, then $3.65/min"
+          "publishedLabel": "$3,445/month for 1,000 minutes, then $3.75/min"
         },
         {
           "id": "call-ruby-1500",
           "name": "Call Ruby 1,500",
-          "publishedMonthly": 4945,
+          "publishedMonthly": 5045,
           "included": 1500,
-          "overage": 3.5,
+          "overage": 3.6,
           "setupFee": 0,
-          "publishedLabel": "$4,945/month for 1,500 minutes, then $3.50/min"
+          "publishedLabel": "$5,045/month for 1,500 minutes, then $3.60/min"
         },
         {
           "id": "call-ruby-2000",
           "name": "Call Ruby 2,000",
-          "publishedMonthly": 6400,
+          "publishedMonthly": 6575,
           "included": 2000,
-          "overage": 3.4,
+          "overage": 3.5,
           "setupFee": 0,
-          "publishedLabel": "$6,400/month for 2,000 minutes, then $3.40/min"
+          "publishedLabel": "$6,575/month for 2,000 minutes, then $3.50/min"
         },
         {
           "id": "call-ruby-2500",
           "name": "Call Ruby 2,500",
-          "publishedMonthly": 7875,
+          "publishedMonthly": 8075,
           "included": 2500,
-          "overage": 3.3,
+          "overage": 3.4,
           "setupFee": 0,
-          "publishedLabel": "$7,875/month for 2,500 minutes, then $3.30/min"
+          "publishedLabel": "$8,075/month for 2,500 minutes, then $3.40/min"
         }
       ],
       "productKind": "live",

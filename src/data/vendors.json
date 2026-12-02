@@ -115,7 +115,7 @@
     "slug": "ruby",
     "name": "Ruby",
     "website": "https://www.ruby.com",
-    "starting_price": "Call Ruby 50 $250/mo with 50 minutes, then $5.40/min; Call Ruby 100 $395/mo with 100 minutes, then $4.50/min; Call Ruby 200 $720/mo with 200 minutes, then $4.40/min; Call Ruby 350 $1,210/mo with 350 minutes, then $4.25/min; Call Ruby 500 $1,725/mo with 500 minutes, then $4.00/min; Call Ruby 750 $2,550/mo with 750 minutes, then $3.85/min; Call Ruby 1,000 $3,350/mo with 1,000 minutes, then $3.65/min; Call Ruby 1,500 $4,945/mo with 1,500 minutes, then $3.50/min; Call Ruby 2,000 $6,400/mo with 2,000 minutes, then $3.40/min; Call Ruby 2,500 $7,875/mo with 2,500 minutes, then $3.30/min",
+    "starting_price": "Call Ruby 50 $255/mo with 50 minutes, then $5.55/min; Call Ruby 100 $405/mo with 100 minutes, then $4.60/min; Call Ruby 200 $740/mo with 200 minutes, then $4.50/min; Call Ruby 350 $1,245/mo with 350 minutes, then $4.35/min; Call Ruby 500 $1,770/mo with 500 minutes, then $4.10/min; Call Ruby 750 $2,625/mo with 750 minutes, then $3.95/min; Call Ruby 1,000 $3,445/mo with 1,000 minutes, then $3.75/min; Call Ruby 1,500 $5,045/mo with 1,500 minutes, then $3.60/min; Call Ruby 2,000 $6,575/mo with 2,000 minutes, then $3.50/min; Call Ruby 2,500 $8,075/mo with 2,500 minutes, then $3.40/min",
     "billing_model": "Per minute",
     "free_trial": "",
     "human_handoff": "Human-first (live receptionists)",
@@ -135,11 +135,11 @@
       "https://www.technology.org/2026/08/25/best-ai-receptionist-for-law-firms-8-platforms-compared/",
       "https://www.byvoice.io/blog/best-ai-answering-service-for-plumbers"
     ],
-    "last_checked": "2026-11-20",
+    "last_checked": "2026-12-02",
     "price_check": {
-      "date": "2026-11-20",
-      "result": "confirmed",
-      "note": "Plan names, monthly prices, included minutes and extra-use rates read on rubyhelpcenter.helpjuice.com/billing-plans/am-i-on-the-right-billing-plan (article dated 11 December 2025) on 20 November 2026. The public plans page at ruby.com/plans-and-pricing does not list extra-use rates. The $250/mo starting bundle for 50 minutes is unchanged from our 13 November 2026 check."
+      "date": "2026-12-02",
+      "result": "changed",
+      "note": "Plan names, monthly prices, included minutes and extra-use rates read on rubyhelpcenter.helpjuice.com/billing-plans/am-i-on-the-right-billing-plan (article now dated 1 December 2026) on 2 December 2026. Every bundle price and extra-minute rate went up from the version dated 11 December 2025. The public plans page at ruby.com still showed $250, $395, $720 and $1,725 for the 50, 100, 200 and 500-minute bundles on 2 December 2026, so the two Ruby pages disagree; we list the help center figures because that article carries the full table and the newer date."
     }
   },
   {

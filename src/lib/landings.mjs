@@ -910,8 +910,8 @@ export function buildLandings(data) {
     comparePage({
       models, vendors, pair: 'smith-ai-vs-ruby', slugs: ['smith-ai', 'ruby'],
       h1: 'Smith.ai vs Ruby', phrase: 'smith ai vs ruby',
-      description: 'Smith.ai vs Ruby from sourced starting prices and Smith.ai call plans. Ruby lists minute bundles from $250/mo, with published extra-use rates.',
-      scope: 'Smith.ai and Ruby are both in the directory and in our cost calculator. Ruby’s record is a human receptionist plan with an optional AI front end, and lists Call Ruby minute bundles from $250/mo, with published extra-use rates. Smith.ai’s record is an AI plan with live agents. Ruby’s FAQ says minutes round up and include hold and after-call time, so a Ruby estimate may be lower than the bill.',
+      description: 'Smith.ai vs Ruby from sourced starting prices and Smith.ai call plans. Ruby lists minute bundles from $255/mo, with published extra-use rates.',
+      scope: 'Smith.ai and Ruby are both in the directory and in our cost calculator. Ruby’s record is a human receptionist plan with an optional AI front end, and lists Call Ruby minute bundles from $255/mo, with published extra-use rates. Smith.ai’s record is an AI plan with live agents. Ruby’s FAQ says minutes round up and include hold and after-call time, so a Ruby estimate may be lower than the bill.',
     }),
     comparePage({
       models, vendors, pair: 'bland-ai-vs-elevenlabs', slugs: ['bland-ai', 'elevenlabs-ai-receptionist'],
