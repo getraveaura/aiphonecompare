@@ -38,9 +38,9 @@ test('dental quotes use a complete plan and leave unique-caller and unpublished 
   const ruby = dental.priced.find((row) => row.slug === 'ruby');
   assert.ok(ruby);
   assert.equal(ruby.planName, 'Call Ruby 350');
-  assert.equal(ruby.monthly, '$1,635.00');
-  assert.equal(ruby.year, '$19,620.00');
-  assert.equal(ruby.checked, '2026-11-20');
+  assert.equal(ruby.monthly, '$1,680.00');
+  assert.equal(ruby.year, '$20,160.00');
+  assert.equal(ruby.checked, '2026-12-02');
   assert.equal(ruby.kindLabel, 'Live receptionist');
   assert.equal(ruby.productKind, 'live');
   const plumbing = quoteDirectory(vendors, models, { industry: 'plumbing', calls: 150, minutes: 3, afterHours: null });

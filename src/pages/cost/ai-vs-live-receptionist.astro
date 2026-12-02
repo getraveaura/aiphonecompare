@@ -31,7 +31,7 @@ const ai = [
 const live = [
   { name: 'Abby Connect', href: '/vendors/abby-connect/', at150: '$1,347.75', plan150: 'Professional $599 for 200 min + 250 × $2.995*', at50: '$492', plan50: 'Starter $164 for 50 + 100 × $3.28*', at300: '$2,484', plan300: 'Growth $1,380 for 500 + 400 × $2.76*', oneTime: 'No setup fee', source: 'https://www.abby.com/pricing/', sourceLabel: 'abby.com/pricing' },
   { name: 'Smith.ai live agents', href: '/vendors/smith-ai/', at150: '$1,440', plan150: 'Basic $810 for 90 calls + 60 × $10.50', at50: '$530', plan50: 'Starter $300 for 30 calls + 20 × $11.50', at300: '$2,100', plan300: 'Pro, 300 calls', oneTime: 'No setup fees', source: 'https://smith.ai/pricing/receptionists', sourceLabel: 'smith.ai/pricing/receptionists' },
-  { name: 'Ruby', href: '/vendors/ruby/', at150: '$1,635', plan150: 'Call Ruby 350 $1,210 + 100 × $4.25', at50: '$620', plan50: 'Call Ruby 100 $395 + 50 × $4.50', at300: '$3,127.50', plan300: 'Call Ruby 750 $2,550 + 150 × $3.85', oneTime: 'No setup fees', note: 'May cost more: minutes round up and include hold and after-call time.', source: 'https://www.ruby.com/plans-and-pricing/', sourceLabel: 'ruby.com/plans-and-pricing' },
+  { name: 'Ruby', href: '/vendors/ruby/', at150: '$1,680', plan150: 'Call Ruby 350 $1,245 + 100 × $4.35', at50: '$635', plan50: 'Call Ruby 100 $405 + 50 × $4.60', at300: '$3,217.50', plan300: 'Call Ruby 750 $2,625 + 150 × $3.95', oneTime: 'No setup fees', note: 'May cost more: minutes round up and include hold and after-call time.', source: 'https://www.ruby.com/plans-and-pricing/', sourceLabel: 'ruby.com/plans-and-pricing' },
 ];
 
 const picks = [
@@ -43,10 +43,10 @@ const picks = [
 
 const addsExtra = (plan) => /×|\+ \d/.test(String(plan));
 const faqs = [
-  { q: 'How much does a live virtual receptionist cost per month?', a: 'Starting plans on this page: Ruby $250 for 50 minutes, Abby Connect $164 for 50 Abby Minutes, and Smith.ai live agents $300 for 30 calls. At 150 three-minute calls a month, those three run $1,347.75 to $1,635.' },
-  { q: 'Is an AI receptionist cheaper than a live virtual receptionist?', a: `Yes, by a wide margin. At 150 three-minute calls a month, ready-made AI plans with full public pricing run ${aiRange.prose} (checked ${checkedLabel}, the same range as the cost page, ${aiRange.count} services). Abby Connect, Smith.ai’s live agents and Ruby run $1,347.75 to $1,635, and Ruby can be higher because its minutes include hold time and after-call work. Ruby is a live receptionist and is not in the AI range.` },
+  { q: 'How much does a live virtual receptionist cost per month?', a: 'Starting plans on this page: Ruby $255 for 50 minutes, Abby Connect $164 for 50 Abby Minutes, and Smith.ai live agents $300 for 30 calls. At 150 three-minute calls a month, those three run $1,347.75 to $1,680.' },
+  { q: 'Is an AI receptionist cheaper than a live virtual receptionist?', a: `Yes, by a wide margin. At 150 three-minute calls a month, ready-made AI plans with full public pricing run ${aiRange.prose} (checked ${checkedLabel}, the same range as the cost page, ${aiRange.count} services). Abby Connect, Smith.ai’s live agents and Ruby run $1,347.75 to $1,680, and Ruby can be higher because its minutes include hold time and after-call work. Ruby is a live receptionist and is not in the AI range.` },
   { q: 'What does an AI receptionist cost at 50, 150 and 300 calls a month?', a: `The ready-made range is the one on the cost page, checked ${checkedLabel}. At 150 calls of 3 minutes it is ${aiRange.prose}, from ${aiRange.count} services. The examples further down show Dialzara, Smith.ai’s AI receptionist and AgentZap. A cell marked our calculation adds the company’s printed extra-use rate. Taxes and unpublished fees are not included.` },
-  { q: 'What does a live virtual receptionist cost at 50, 150 and 300 calls?', a: 'At 3-minute calls, the live examples on this page are: 50 calls, $492 (Abby Connect), $530 (Smith.ai live) or $620 (Ruby). 150 calls, $1,347.75, $1,440 or $1,635. 300 calls, $2,100 (Smith.ai live), $2,484 (Abby Connect) or $3,127.50 (Ruby). A cell marked our calculation adds the company’s printed extra-use rate.' },
+  { q: 'What does a live virtual receptionist cost at 50, 150 and 300 calls?', a: 'At 3-minute calls, the live examples on this page are: 50 calls, $492 (Abby Connect), $530 (Smith.ai live) or $635 (Ruby). 150 calls, $1,347.75, $1,440 or $1,680. 300 calls, $2,100 (Smith.ai live), $2,484 (Abby Connect) or $3,217.50 (Ruby). A cell marked our calculation adds the company’s printed extra-use rate.' },
   { q: 'Are there setup fees on either side?', a: 'Of these six examples, only AgentZap prints one: $499 one-time. Dialzara, Smith.ai’s live agents, Ruby and Abby Connect say they charge none. Smith.ai’s AI pricing page doesn’t say, so we list it as not published.' },
 ];
 
@@ -96,7 +96,7 @@ const dock = audit ? [[AUDIT_PATH, 'Get my free check'], ['/cost/calculator/', '
       <div class="vs-hero-grid">
       <div class="vs-hero-copy">
       <h1>AI vs live receptionist: what you’ll really pay each month</h1>
-      <p class="vs-answer">At about 150 calls a month, an <strong>AI receptionist costs {aiRange.dash}</strong>. A <strong>live receptionist costs $1,347.75–$1,635</strong>.</p>
+      <p class="vs-answer">At about 150 calls a month, an <strong>AI receptionist costs {aiRange.dash}</strong>. A <strong>live receptionist costs $1,347.75–$1,680</strong>.</p>
       <p class="vs-intro">The AI range is the cheapest plan that fits for each of the {aiRange.count} ready-made services with full public pricing, the same range as the <a href="/cost/">cost page</a>. Ready-made prices were checked <time datetime={CHECKED}>{checkedLabel}</time>. Ruby is a live receptionist and is not in that range. The live range is Abby Connect, Smith.ai’s live agents, and Ruby.</p>
       <p class="lead">AI answers your routine calls for far less. A person still earns the extra on some calls, and we show you which.</p>
       <div class="cta vs-cta">
@@ -110,7 +110,7 @@ const dock = audit ? [[AUDIT_PATH, 'Get my free check'], ['/cost/calculator/', '
       <aside class="vs-hero-card" aria-label="Monthly cost at 150 calls">
         <p class="vs-hero-card-title">At 150 calls a month</p>
         <div class="vs-hero-row vs-hero-row-ai"><span>AI receptionist</span><strong>{aiRange.dash}<small>/mo</small></strong></div>
-        <div class="vs-hero-row"><span>Live receptionist</span><strong>$1,347.75–$1,635<small>/mo</small></strong></div>
+        <div class="vs-hero-row"><span>Live receptionist</span><strong>$1,347.75–$1,680<small>/mo</small></strong></div>
         <a class="vs-hero-card-link" href="#prices">See all six prices <span aria-hidden="true">↓</span></a>
       </aside>
       </div>
@@ -134,7 +134,7 @@ const dock = audit ? [[AUDIT_PATH, 'Get my free check'], ['/cost/calculator/', '
         </article>
         <article class="vs-side vs-side-live">
           <p class="vs-side-kicker">Live receptionist (a real person)</p>
-          <p class="vs-side-price">$1,347.75–$1,635<span>/mo</span></p>
+          <p class="vs-side-price">$1,347.75–$1,680<span>/mo</span></p>
           <p class="vs-side-sub">at 150 calls a month</p>
           <ul role="list">
             <li>Emergencies and upset callers</li>

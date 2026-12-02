@@ -76,7 +76,7 @@ test('cost FAQ answers are the visible question copy and leave Ruby out of the A
   assert.match(source, /\{item\.a\}/);
   for (const item of faqs) {
     assert.ok(item.words >= 40 && item.words <= 60, `${item.id} ${item.words}`);
-    assert.doesNotMatch(item.a, /\$1,635/);
+    assert.doesNotMatch(item.a, /\$1,635|\$1,680/);
     if (item.id !== 'vs-live') assert.doesNotMatch(item.a, /Ruby/);
   }
 });

@@ -265,6 +265,41 @@
           "publisher": "CallPad (via Internet Archive)"
         }
       ]
+    },
+    {
+      "id": "ruby-call-bundles-dec-2026",
+      "vendorSlug": "ruby",
+      "added": "2026-12-02",
+      "observed": "2026-12-02",
+      "summary": "Ruby raised every Call Ruby receptionist bundle in its help center billing article. The 50-minute bundle went from $250 to $255 a month and the 2,500-minute bundle from $7,875 to $8,075, and every extra-minute rate went up by 10 to 15 cents (the 50-minute bundle from $5.40 to $5.55 a minute). Included minutes did not change. The older figures are in a Wayback Machine capture of the article from 22 November 2026 (article dated 11 December 2025); the new figures are in the article now dated 1 December 2026, which we read and archived on 2 December 2026. Ruby's public plans page at ruby.com still showed $250, $395, $720 and $1,725 for the 50, 100, 200 and 500-minute bundles on 2 December 2026, so the two pages disagree. Ruby does not say whether the new rates apply to new sign-ups, existing customers, or both, or from which billing date.",
+      "before": "Help center article \"Am I on the right billing plan?\" dated 11 December 2025, as captured by the Wayback Machine on 22 November 2026: Call Ruby 50 $250/mo with 50 minutes, then $5.40/min; Call Ruby 100 $395/mo with 100 minutes, then $4.50/min; Call Ruby 200 $720/mo with 200 minutes, then $4.40/min; Call Ruby 350 $1,210/mo with 350 minutes, then $4.25/min; Call Ruby 500 $1,725/mo with 500 minutes, then $4.00/min; Call Ruby 750 $2,550/mo with 750 minutes, then $3.85/min; Call Ruby 1,000 $3,350/mo with 1,000 minutes, then $3.65/min; Call Ruby 1,500 $4,945/mo with 1,500 minutes, then $3.50/min; Call Ruby 2,000 $6,400/mo with 2,000 minutes, then $3.40/min; Call Ruby 2,500 $7,875/mo with 2,500 minutes, then $3.30/min.",
+      "after": "Help center article \"Am I on the right billing plan?\" dated 1 December 2026, read on 2 December 2026: Call Ruby 50 $255/mo with 50 minutes, then $5.55/min; Call Ruby 100 $405/mo with 100 minutes, then $4.60/min; Call Ruby 200 $740/mo with 200 minutes, then $4.50/min; Call Ruby 350 $1,245/mo with 350 minutes, then $4.35/min; Call Ruby 500 $1,770/mo with 500 minutes, then $4.10/min; Call Ruby 750 $2,625/mo with 750 minutes, then $3.95/min; Call Ruby 1,000 $3,445/mo with 1,000 minutes, then $3.75/min; Call Ruby 1,500 $5,045/mo with 1,500 minutes, then $3.60/min; Call Ruby 2,000 $6,575/mo with 2,000 minutes, then $3.50/min; Call Ruby 2,500 $8,075/mo with 2,500 minutes, then $3.40/min.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261122174508/https://rubyhelpcenter.helpjuice.com/billing-plans/am-i-on-the-right-billing-plan",
+          "title": "Ruby help center: Am I on the right billing plan? (Wayback Machine capture, 22 November 2026)",
+          "date": "2026-11-22",
+          "publisher": "Ruby (via Internet Archive)"
+        },
+        {
+          "url": "https://rubyhelpcenter.helpjuice.com/billing-plans/am-i-on-the-right-billing-plan",
+          "title": "Ruby help center: Am I on the right billing plan?",
+          "date": "2026-12-01",
+          "publisher": "Ruby"
+        },
+        {
+          "url": "https://web.archive.org/web/20261202162616/https://rubyhelpcenter.helpjuice.com/billing-plans/am-i-on-the-right-billing-plan",
+          "title": "Ruby help center: Am I on the right billing plan? (Wayback Machine capture, 2 December 2026)",
+          "date": "2026-12-02",
+          "publisher": "Ruby (via Internet Archive)"
+        },
+        {
+          "url": "https://www.ruby.com/pricing/",
+          "title": "Ruby pricing (still showing $250, $395, $720 and $1,725 bundles)",
+          "date": "2026-12-02",
+          "publisher": "Ruby"
+        }
+      ]
     }
   ]
 }

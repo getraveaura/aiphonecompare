@@ -36,7 +36,7 @@ test('worked totals are labeled and Ruby is marked as a live plan', () => {
 test('llms copy drops the old AI range and names the new pages', () => {
   const cost = costLlmsBlurb();
   const best = bestLlmsBlurb();
-  assert.doesNotMatch(cost, /\$1,635|\$199 to \$1,635/);
+  assert.doesNotMatch(cost, /\$1,635|\$1,680|\$199 to \$1,635/);
   assert.match(cost, /\$99 to \$523/);
   assert.match(cost, /Ruby/);
   assert.match(best, /no paid rank/i);
@@ -59,11 +59,11 @@ test('the best-of page uses situations, not a numbered score', () => {
   assert.match(read('src/pages/best/index.astro'), /\/best\/ai-phone-receptionists\//);
   for (const item of bestFaqs()) {
     assert.ok(item.words >= 40 && item.words <= 90, `${item.id} ${item.words}`);
-    assert.doesNotMatch(item.a, /\$1,635/);
+    assert.doesNotMatch(item.a, /\$1,635|\$1,680/);
   }
   const small = bestFaqs().find((item) => item.id === 'small-business');
-  assert.equal(bestRowCheckedSpan(), '13–30 November 2026');
-  assert.match(small.a, /Each row shows the date its price was checked \(13–30 November 2026\)\./);
+  assert.equal(bestRowCheckedSpan(), '13 November 2026 to 2 December 2026');
+  assert.match(small.a, /Each row shows the date its price was checked \(13 November 2026 to 2 December 2026\)\./);
   assert.doesNotMatch(small.a, /Prices were checked/);
   assert.match(page, /BEST_SHORTLIST_SLUGS/);
   assert.equal(BEST_SHORTLIST_SLUGS.length, 18);
