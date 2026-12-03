@@ -369,8 +369,8 @@
     {
       "slug": "callflo",
       "name": "CallFlo",
-      "starting_price": "Starter $39/mo billed annually ($49/mo billed monthly) for 120 minutes, then $0.98/min; VIP $697/mo billed annually ($997/mo billed monthly) for 1,000 minutes, then $0.98/min",
-      "last_checked": "2026-11-30",
+      "starting_price": "CallFlo app: $4.79/week billed yearly ($249.99 once a year, about $20.83/mo) or $7.99/week billed weekly (about $34.62/mo), both with 100 minutes of answered calls a month, billed through the App Store or Google Play; VIP for teams is a custom quote",
+      "last_checked": "2026-12-03",
       "source": "https://www.callflo.ai/pricing"
     }
   ]

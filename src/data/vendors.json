@@ -1494,26 +1494,26 @@
     "slug": "callflo",
     "name": "CallFlo",
     "website": "https://www.callflo.ai",
-    "starting_price": "Starter $39/mo billed annually ($49/mo billed monthly) for 120 minutes, then $0.98/min; VIP $697/mo billed annually ($997/mo billed monthly) for 1,000 minutes, then $0.98/min",
-    "billing_model": "Monthly minutes included, then a per-minute charge",
-    "free_trial": "No free trial is printed. The page says you don't pay unless you're satisfied, and a refund is minus Stripe fees",
-    "human_handoff": "Pricing page says it sends calls to you or your team. Homepage says live transfer for emergencies",
+    "starting_price": "CallFlo app: $4.79/week billed yearly ($249.99 once a year, about $20.83/mo) or $7.99/week billed weekly (about $34.62/mo), both with 100 minutes of answered calls a month, billed through the App Store or Google Play; VIP for teams is a custom quote",
+    "billing_model": "Weekly or yearly app subscription with 100 answered minutes a month; VIP is quoted",
+    "free_trial": "7-day free trial on the yearly plan; the weekly plan has no trial",
+    "human_handoff": "Homepage says urgent calls are transferred straight to you",
     "hipaa_baa": "",
-    "integrations": "VIP says custom integrations, including connecting a CRM. Starter does not name products",
+    "integrations": "VIP says custom integrations with the tools you use. The app plan does not name products",
     "industries": [
       "property"
     ],
-    "notes": "Homepage is an AI receptionist for real estate, and it names property managers, agents and brokerages, and investors. The pricing page is the same AI receptionist.",
+    "notes": "CallFlo is now sold as an AI receptionist app on your own number. The homepage lists many business types, including real estate and property management, and shows a self-storage customer on the VIP plan.",
     "sponsored": false,
     "sources": [
       "https://www.callflo.ai/pricing",
       "https://www.callflo.ai/"
     ],
-    "last_checked": "2026-11-30",
+    "last_checked": "2026-12-03",
     "price_check": {
-      "date": "2026-11-30",
-      "result": "confirmed",
-      "note": "Starter and VIP prices read on callflo.ai/pricing on 30 Nov 2026."
+      "date": "2026-12-03",
+      "result": "changed",
+      "note": "Read on callflo.ai/pricing on 3 December 2026 (Wayback capture 20261203162147). The Starter ($39/$49) and VIP ($697/$997) plans with 120 and 1,000 minutes and $0.98 per extra minute are gone. The page now sells one app at $4.79 a week billed yearly ($249.99 a year) or $7.99 a week billed weekly, both with 100 minutes of answered calls a month, plus a custom-quoted VIP plan. The old plans were on the page at our 2 December 2026 check."
     }
   }
 ]

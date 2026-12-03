@@ -300,6 +300,35 @@
           "publisher": "Ruby"
         }
       ]
+    },
+    {
+      "id": "callflo-app-subscription-dec-2026",
+      "vendorSlug": "callflo",
+      "added": "2026-12-03",
+      "observed": "2026-12-03",
+      "summary": "CallFlo replaced its Starter and VIP minute plans with a single app subscription. Starter was $39 a month billed annually ($49 monthly) for 120 minutes and VIP was $697 a month billed annually ($997 monthly) for 1,000 minutes, both with $0.98 per extra minute. The pricing page now lists the CallFlo app at $4.79 a week billed yearly ($249.99 once a year, about $20.83 a month) or $7.99 a week billed weekly (about $34.62 a month), each with 100 minutes of answered calls a month and billed through the App Store or Google Play, and a VIP plan for teams that is quoted on a call. The page no longer prints a per-minute rate for extra use. The old plans were on the page when we checked on 2 December 2026 and the new ones were there on 3 December 2026, so the change happened between those checks; the exact time is not known. CallFlo does not say whether existing Starter or VIP customers keep their old plans.",
+      "before": "Pricing page as recorded at our 30 November and 2 December 2026 checks: Starter $39/mo billed annually ($49/mo billed monthly) for 120 minutes, then $0.98/min; VIP $697/mo billed annually ($997/mo billed monthly) for 1,000 minutes, then $0.98/min.",
+      "after": "Pricing page checked 3 December 2026: CallFlo app $4.79/week on the yearly plan ($249.99 billed once a year after a 7-day free trial, about $20.83/mo) or $7.99/week on the weekly plan (about $34.62/mo, no trial); both include 100 minutes of answered calls a month and spam calls do not use minutes. VIP for teams: custom, quoted on a call.",
+      "sources": [
+        {
+          "url": "https://www.callflo.ai/pricing",
+          "title": "CallFlo pricing (as recorded 2 December 2026)",
+          "date": "2026-12-02",
+          "publisher": "CallFlo"
+        },
+        {
+          "url": "https://www.callflo.ai/pricing",
+          "title": "CallFlo pricing",
+          "date": "2026-12-03",
+          "publisher": "CallFlo"
+        },
+        {
+          "url": "https://web.archive.org/web/20261203162147/https://www.callflo.ai/pricing",
+          "title": "CallFlo pricing (Wayback Machine capture, 3 December 2026)",
+          "date": "2026-12-03",
+          "publisher": "CallFlo (via Internet Archive)"
+        }
+      ]
     }
   ]
 }
