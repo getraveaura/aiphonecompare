@@ -329,6 +329,29 @@
           "publisher": "CallFlo (via Internet Archive)"
         }
       ]
+    },
+    {
+      "id": "callpad-starting-price-150",
+      "vendorSlug": "callpad",
+      "added": "2026-12-04",
+      "observed": "2026-12-04",
+      "summary": "CallPad lowered its published starting price in every region its pricing page lists, three days after we logged a rise. The US price went from US$200 back to US$150 a month per location. The entry plan is now called Basic instead of Solo. The page now lists US$150, £100, A$200, C$190, NZ$240 and €125 (EU/Ireland), which matches the pre-December prices in every region except New Zealand, which was not listed before. Standard and Pro still say Contact us, Enterprise is still custom, all minutes are still included and new accounts still get a free month. The US$200 prices are in a Wayback Machine capture from 1 December 2026 and were still on the page in our 3 December check; the US$150 prices were on the page when we checked on 4 December 2026, so the change happened between those dates. The exact day is not known. CallPad's page calls these starting prices, not flat rates.",
+      "before": "Pricing page as captured by the Wayback Machine on 1 December 2026 and in our 3 December check: Solo \"From US$200, £150, A$300, C$285, NZ$365 or €185 (EU/Ireland) a month per location\"; Standard and Pro say Contact us; Enterprise custom. All minutes included; new accounts get a free month.",
+      "after": "Pricing page checked 4 December 2026: Basic \"starting at US$150, £100, A$200, C$190, NZ$240 or €125 (EU/Ireland) a month per location\", 1 staff calendar; Standard (up to 10 calendars) and Pro (up to 20) say Contact us; Enterprise custom. All minutes included, no caps; new accounts get a free month. Page title: \"Starting at US$150/mo\".",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261201161921/https://www.callpad.ai/pricing",
+          "title": "CallPad pricing (Wayback Machine capture, 1 December 2026)",
+          "date": "2026-12-01",
+          "publisher": "CallPad (via Internet Archive)"
+        },
+        {
+          "url": "https://www.callpad.ai/pricing",
+          "title": "CallPad pricing",
+          "date": "2026-12-04",
+          "publisher": "CallPad"
+        }
+      ]
     }
   ]
 }
