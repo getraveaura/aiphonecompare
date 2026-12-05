@@ -100,3 +100,8 @@ checkLd('dist');
 if(jsonldErrors.length)throw new Error(`Invalid JSON-LD in ${jsonldErrors.length} block(s):\n${jsonldErrors.join('\n')}`);
 console.log('postbuild: JSON-LD ok,',jsonldBlocks,'blocks');
 console.log('postbuild:',urls.length,'pages');
+const reportUrl=`${SITE}/reports/ai-receptionist-pricing-november-2026/`;
+if(!urls.includes(reportUrl))throw new Error(`${reportUrl} is missing from the sitemap / IndexNow list`);
+const reportLine=`\n## Monthly price report\n- [AI receptionist prices, November 2026](${reportUrl}): verified starting prices and the November 2026 price-change list, counted from the public dataset\n`;
+fs.appendFileSync('dist/llms.txt',reportLine);
+fs.appendFileSync('dist/llms-full.txt',reportLine);
