@@ -190,8 +190,31 @@
     "peerlogic": {
       "basis": "$399 or $699/mo flat",
       "from": "$399/mo",
-      "plans": [],
-      "note": "$399 or $699/mo flat"
+      "plans": [
+        {
+          "name": "Professional",
+          "price": "$399/mo",
+          "includes": "Phone system and call insights. Aimee voice is not on this plan"
+        },
+        {
+          "name": "Premium",
+          "price": "$699/mo",
+          "includes": "Aimee voice, text, and chat"
+        }
+      ],
+      "note": "Enterprise is custom."
+    },
+    "rondah-ai": {
+      "basis": "Single Location $750/mo, month to month, no setup fee; online scheduling +$150/mo; multi-location and DSO custom",
+      "from": "$750/mo",
+      "plans": [
+        {
+          "name": "Single Location",
+          "price": "$750/mo",
+          "includes": "Month to month, no setup fee"
+        }
+      ],
+      "note": "Online scheduling is +$150/mo. Multi-location and DSO pricing is custom."
     },
     "abby-connect": {
       "basis": "Starter $164/mo for 50 Abby Minutes (up to 100 minutes of AI answering); Essential $329/mo for 100 Abby Minutes",

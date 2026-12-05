@@ -11,6 +11,7 @@ import { hostLabel, shortDay } from '../../lib/source-label.mjs';
 import QuickAnswer from '../../components/QuickAnswer.astro';
 import Faq from '../../components/Faq.astro';
 import SetupNextStep from '../../components/SetupNextStep.astro';
+import { PAGE_UPDATED } from '../../lib/seo-files.mjs';
 const quote = quoteDirectory(vendors, models, DEFAULT_INPUT);
 const hire = hireQuote();
 const hireAi = lowestReadyMonthly(quote.priced);
@@ -22,7 +23,7 @@ const calcFaqs = calculatorFaqs(quote);
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebPage', name: 'Free calculator: compare real AI prices', description, url: pageUrl, isPartOf: { '@id': new URL('/#website', Astro.site).href }, ...(quote.checked ? { dateModified: quote.checked } : {}) },
+    { '@type': 'WebPage', name: 'Free calculator: compare real AI prices', description, url: pageUrl, isPartOf: { '@id': new URL('/#website', Astro.site).href }, dateModified: PAGE_UPDATED },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -35,7 +36,7 @@ const jsonld = {
   ],
 };
 ---
-<Base title="Free calculator: compare real AI prices" description={description} jsonld={jsonld} ogImage="/og/cost.png">
+<Base title="Free calculator: compare real AI prices" description={description} jsonld={jsonld} modified={PAGE_UPDATED} ogImage="/og/cost.png">
   <header class="page-intro guide-read">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -48,7 +49,7 @@ const jsonld = {
       <h1>Calculate your monthly AI receptionist bill</h1>
       <QuickAnswer text={calculatorAnswer(quote)} />
       {quote.checked && <p class="byline">Last updated <time datetime={quote.checked}>{formatDate(quote.checked)}</time>.</p>}
-      <p class="lead">Free calculator. Compare real prices and see a monthly bill before you buy. The table starts at 150 calls a month, 3 minutes each. For the AI receptionist pricing guide, start on the <a href="/cost/">cost page</a>. To compare with a person who answers the phone, see the <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost comparison</a>. <a href="/vendors/ruby/">Ruby</a>'s row is a live receptionist plan, not an AI plan. <a href="/vendors/bland-ai/">Bland AI</a> and <a href="/vendors/elevenlabs-ai-receptionist/">ElevenLabs</a> are platforms you build. <a href="/vendors/jobber-ai-receptionist/">Jobber</a> is an add-on.</p>
+      <p class="lead">Free calculator. Compare real prices and see a monthly bill before you buy. The table starts at 150 calls a month, 3 minutes each. For the AI receptionist pricing guide, start on the <a href="/cost/">cost page</a>. To compare with a person who answers the phone, see the <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost comparison</a>. For how companies charge, see the <a href="/cost/billing-models/">answering service cost per month by billing model</a>. <a href="/vendors/ruby/">Ruby</a>'s row is a live receptionist plan, not an AI plan. <a href="/vendors/bland-ai/">Bland AI</a> and <a href="/vendors/elevenlabs-ai-receptionist/">ElevenLabs</a> are platforms you build. <a href="/vendors/jobber-ai-receptionist/">Jobber</a> is an add-on.</p>
       <ul class="trust-chips"><li>Free, no sign-up</li><li>Real prices from each company</li><li>Rankings not for sale</li></ul>
       <p class="tool-line">Already paying for one? <a id="overpaying-link" href="/overpaying/">Compare what you pay with these plans</a>.</p>
       <p class="tool-line">Thinking about a live receptionist instead? See <a href="/cost/ai-vs-live-receptionist/">what live and AI cost at 50, 150 and 300 calls</a>.</p>

@@ -193,11 +193,11 @@
       "https://justcall.io/blog/best-ai-receptionists-dental.html",
       "https://aidentaltools.com/practice-ops/best-ai-dental-receptionist/"
     ],
-    "last_checked": "2026-11-04",
+    "last_checked": "2026-11-30",
     "price_check": {
-      "date": "2026-11-13",
+      "date": "2026-11-30",
       "result": "not-confirmed",
-      "note": "arini.ai prints no price and arini.ai/pricing returned 404 on 13 Nov 2026. The figure stays as reported by Keragon."
+      "note": "arini.ai homepage prints no dollar price, and arini.ai/pricing returned 404 on 30 November 2026. The figure stays as reported by Keragon."
     }
   },
   {
@@ -240,23 +240,23 @@
     "billing_model": "Flat monthly",
     "free_trial": "",
     "human_handoff": "",
-    "hipaa_baa": "HIPAA compliant; confirm BAA (per Keragon)",
-    "integrations": "Dentrix, Dentrix Ascend, Eaglesoft, Open Dental, Denticon, Curve, CareStack",
+    "hipaa_baa": "Pricing page says HIPAA-compliant infrastructure and SOC 2 Certified. A BAA is not stated on that page.",
+    "integrations": "Pricing page says practice-management sync. Named systems from earlier sources: Dentrix, Dentrix Ascend, Eaglesoft, Open Dental, Denticon, Curve, CareStack",
     "industries": [
       "dental"
     ],
-    "notes": "Replaces phone lines; AI 'Aimee'.",
+    "notes": "Professional is $399/mo and does not include the Aimee voice assistant. Premium is $699/mo and includes Aimee voice, text, and chat. Enterprise is custom, with no printed price. Extra voice lines are $35/mo each and extra fax lines are $20/mo each. The page does not print a call cap or an extra-use rate.",
     "sponsored": false,
     "sources": [
-      "https://justcall.io/blog/best-ai-receptionists-dental.html",
+      "https://www.peerlogic.com/pricing-page",
       "https://www.keragon.com/blog/ai-receptionist-dental",
       "https://aidentaltools.com/practice-ops/best-ai-dental-receptionist/"
     ],
-    "last_checked": "2026-11-04",
+    "last_checked": "2026-11-30",
     "price_check": {
-      "date": "2026-11-13",
-      "result": "not-confirmed",
-      "note": "peerlogic.com prints no price and peerlogic.com/pricing returned 404 on 13 Nov 2026. The figure stays as reported by JustCall."
+      "date": "2026-11-30",
+      "result": "confirmed",
+      "note": "Read on peerlogic.com/pricing-page on 30 November 2026. Professional is $399/month and Premium is $699/month. Extra voice lines are $35/mo each and extra fax lines are $20/mo each. Enterprise has no printed price. The earlier JustCall citation is no longer the price source."
     }
   },
   {
@@ -341,26 +341,26 @@
     "slug": "rondah-ai",
     "name": "Rondah AI",
     "website": "https://www.rondah.ai",
-    "starting_price": "Custom quote",
-    "billing_model": "",
+    "starting_price": "Single Location $750/mo, month to month, no setup fee; online scheduling +$150/mo; multi-location and DSO custom",
+    "billing_model": "Flat monthly per location, month to month. Online scheduling is an add-on. Multi-location pricing is custom.",
     "free_trial": "",
     "human_handoff": "Routing/follow-up when a person is needed",
-    "hipaa_baa": "HIPAA compliant with BAAs (per Keragon)",
-    "integrations": "Practice management systems via integration",
+    "hipaa_baa": "HIPAA compliant; BAA signed with every practice; SOC 2",
+    "integrations": "ABELDent, athenahealth, Carestream Dental, Cloud 9, Curve, Denticon, Dentitek, Dentrix, Dolphin, Eaglesoft, Open Dental, Sensei, TDO, Tracker",
     "industries": [
       "dental"
     ],
-    "notes": "DSO-focused offering.",
+    "notes": "Single Location is $750/month, month to month, with no setup fee. Billing starts the day the practice goes live. Online scheduling is +$150/month. Multi-location and DSO pricing is custom. The page says Canadian practices are billed in CAD and does not print a CAD amount. It does not print a call cap or an extra-use rate.",
     "sponsored": false,
     "sources": [
-      "https://www.rondah.ai/",
-      "https://www.keragon.com/blog/ai-receptionist-dental"
+      "https://rondah.ai/pricing",
+      "https://www.rondah.ai/"
     ],
     "last_checked": "2026-11-30",
     "price_check": {
       "date": "2026-11-30",
-      "result": "confirmed",
-      "note": "rondah.ai prints no price and offers a demo; rondah.ai/pricing returned 404."
+      "result": "changed",
+      "note": "Read on rondah.ai/pricing on 30 November 2026. Single Location is $750/month, month to month, with no setup fee. Online scheduling is +$150/month. Multi-location and DSO pricing is custom. The 13 November 2026 check found no price and a 404 on /pricing."
     }
   },
   {

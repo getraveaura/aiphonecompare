@@ -41,7 +41,7 @@
       "slug": "arini",
       "name": "Arini",
       "starting_price": "Reported from ~$249/mo; custom (per Keragon)",
-      "last_checked": "2026-11-04",
+      "last_checked": "2026-11-30",
       "source": "https://www.keragon.com/blog/ai-receptionist-dental"
     },
     {
@@ -55,8 +55,8 @@
       "slug": "peerlogic",
       "name": "Peerlogic",
       "starting_price": "$399 or $699/mo flat",
-      "last_checked": "2026-11-04",
-      "source": "https://justcall.io/blog/best-ai-receptionists-dental.html"
+      "last_checked": "2026-11-30",
+      "source": "https://www.peerlogic.com/pricing-page"
     },
     {
       "slug": "viva-ai",
@@ -82,9 +82,9 @@
     {
       "slug": "rondah-ai",
       "name": "Rondah AI",
-      "starting_price": "Custom quote",
+      "starting_price": "Single Location $750/mo, month to month, no setup fee; online scheduling +$150/mo; multi-location and DSO custom",
       "last_checked": "2026-11-30",
-      "source": "https://www.keragon.com/blog/ai-receptionist-dental"
+      "source": "https://rondah.ai/pricing"
     },
     {
       "slug": "nexhealth",
