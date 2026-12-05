@@ -258,3 +258,42 @@ export function quoteSummary(quote) {
   });
   return `${withYear} ${withYear === 1 ? 'vendor has' : 'vendors have'} a monthly estimate and a published setup fee. ${monthlyOnly} ${monthlyOnly === 1 ? 'has' : 'have'} a monthly estimate, and the setup fee is not published. ${gap}`;
 }
+
+export function readyRows(quote) {
+  return (quote.priced || [])
+    .filter((row) => row.productKind === 'ready')
+    .slice()
+    .sort((a, b) => a.monthlyCents - b.monthlyCents || a.name.localeCompare(b.name));
+}
+
+export function calculatorAnswer(quote) {
+  const ready = readyRows(quote);
+  const date = formatDate(quote.checked);
+  if (!ready.length || !date) return '';
+  const low = ready[0];
+  const high = ready.at(-1);
+  const calls = quote.input.calls;
+  const minutes = quote.input.minutes;
+  const lowText = shownBill(low.monthly, low.worked);
+  if (ready.length === 1) {
+    return `As of ${date}, at ${calls} calls of ${minutes} minutes, the ready-made AI plan with a complete published price is **${lowText}** (${low.name}, ${low.planName}).`;
+  }
+  const highText = shownBill(high.monthly, high.worked);
+  return `As of ${date}, at ${calls} calls of ${minutes} minutes, ready-made AI plans with a complete published price run **${lowText}** (${low.name}, ${low.planName}) to **${highText}** (${high.name}, ${high.planName}).`;
+}
+
+export function calculatorFaqs(quote) {
+  const answer = calculatorAnswer(quote).replace(/\*\*/g, '');
+  const assumptions = quote.assumptions || [];
+  const find = (pattern) => assumptions.find((line) => pattern.test(line)) || '';
+  return [
+    { q: `What will an AI receptionist cost at ${quote.input.calls} calls a month?`, a: answer },
+    { q: 'What does "our calculation" mean on a bill?', a: find(/our calculation/i) },
+    { q: 'Is a missing setup fee treated as zero?', a: find(/setup fee/i) },
+    {
+      q: 'Why is a company missing from the priced table?',
+      a: unpricedBillSentence({ count: quote.missing.length, calls: quote.input.calls, minutes: quote.input.minutes }),
+    },
+    { q: 'Is Ruby included in the AI price range?', a: find(/Ruby is a live/i) },
+  ].filter((item) => item.a);
+}

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { calculatorPath, parseCalculatorQuery, quoteDirectory } from '../src/lib/calculator.mjs';
+import { calculatorAnswer, calculatorFaqs, calculatorPath, parseCalculatorQuery, quoteDirectory } from '../src/lib/calculator.mjs';
 import { HIRE_OVERHEAD, HIRE_WAGE, hireMonthlyCents, hireQuote, overheadMarkupPercent } from '../src/lib/hire.mjs';
 import models from '../src/data/cost-models.json' with { type: 'json' };
 import vendors from '../src/data/vendors.json' with { type: 'json' };
@@ -38,9 +38,9 @@ test('dental quotes use a complete plan and leave unique-caller and unpublished 
   const ruby = dental.priced.find((row) => row.slug === 'ruby');
   assert.ok(ruby);
   assert.equal(ruby.planName, 'Call Ruby 350');
-  assert.equal(ruby.monthly, '$1,635.00');
-  assert.equal(ruby.year, '$19,620.00');
-  assert.equal(ruby.checked, '2026-11-20');
+  assert.equal(ruby.monthly, '$1,680.00');
+  assert.equal(ruby.year, '$20,160.00');
+  assert.equal(ruby.checked, '2026-12-02');
   assert.equal(ruby.kindLabel, 'Live receptionist');
   assert.equal(ruby.productKind, 'live');
   const plumbing = quoteDirectory(vendors, models, { industry: 'plumbing', calls: 150, minutes: 3, afterHours: null });
@@ -117,4 +117,17 @@ test('the priced results table links to the full AI vs live receptionist cost br
     intro,
     /<p class="tool-line">Thinking about a live receptionist instead\? See <a href="\/cost\/ai-vs-live-receptionist\/">what live and AI cost at 50, 150 and 300 calls<\/a>\.<\/p>/,
   );
+});
+
+test('the default calculator answer is dated and uses only priced rows', () => {
+  const quote = quoteDirectory(vendors, models, { industry: 'all', calls: 150, minutes: 3, afterHours: null });
+  const answer = calculatorAnswer(quote).replace(/\*\*/g, '');
+  const faqs = calculatorFaqs(quote);
+  assert.match(answer, /^As of \d{1,2} \w+ 20\d\d, /);
+  assert.match(answer, /150 calls of 3 minutes/);
+  const allowed = quote.priced.map((row) => `${row.monthly} ${row.name}`).join(' ');
+  const dollars = (text) => text.match(/\$\d[\d,]*(?:\.\d+)?/g) || [];
+  for (const amount of dollars(answer)) assert.ok(allowed.includes(amount), amount);
+  assert.ok(faqs.length >= 3 && faqs.length <= 5);
+  assert.equal(faqs[0].a, answer);
 });

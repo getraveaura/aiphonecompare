@@ -1,0 +1,161 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import { formatDate } from '../../lib/stories.mjs';
+import { money } from '../../lib/starting-price.mjs';
+import { articleNode, breadcrumbNode } from '../../lib/answers.mjs';
+import { SELF_BUILD } from '../../lib/quotable.mjs';
+import {
+  REPORT_PATH,
+  REPORT_TITLE,
+  buildPriceReport,
+  reportAnswer,
+  reportCitation,
+  reportDescription,
+  reportFaqs,
+  reportMethodology,
+} from '../../lib/price-report.mjs';
+
+const report = buildPriceReport();
+const title = REPORT_TITLE;
+const description = reportDescription(report);
+const answer = reportAnswer(report);
+const faqs = reportFaqs(report);
+const method = reportMethodology(report);
+const citation = reportCitation(report);
+const pageUrl = new URL(REPORT_PATH, Astro.site).href;
+const site = new URL('/', Astro.site).href;
+const figures = [
+  ['Services tracked', String(report.tracked)],
+  ['With a monthly price', String(report.counted)],
+  ['Median start', report.median != null ? `${money(report.median)}/mo` : ''],
+  ['November changes', String(report.changeCount)],
+].filter(([, value]) => value);
+const dataset = {
+  '@type': 'Dataset',
+  '@id': `${pageUrl}#dataset`,
+  name: title,
+  description,
+  url: pageUrl,
+  creator: { '@id': `${site}#organization` },
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isBasedOn: new URL('/data/vendors.json', Astro.site).href,
+  distribution: [
+    { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: new URL('/data/vendors.json', Astro.site).href },
+    { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL('/data/vendors.csv', Astro.site).href },
+  ],
+};
+if (report.asOf) dataset.dateModified = report.asOf;
+if (report.checkedFrom && report.checkedTo) dataset.temporalCoverage = `${report.checkedFrom}/${report.checkedTo}`;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: title,
+      url: pageUrl,
+      description,
+      isPartOf: { '@id': `${site}#website` },
+      ...(report.asOf ? { dateModified: report.asOf } : {}),
+      mainEntity: { '@id': `${pageUrl}#dataset` },
+    },
+    dataset,
+    articleNode({
+      url: pageUrl,
+      headline: title,
+      description,
+      modified: report.asOf,
+      published: report.checkedFrom || report.asOf,
+      citations: [new URL('/data/vendors.json', Astro.site).href],
+      site,
+    }),
+    breadcrumbNode([
+      ['Home', site],
+      ['Price changes', new URL('/price-changes/', Astro.site).href],
+      [title, pageUrl],
+    ]),
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+<Base title={title} description={description} jsonld={jsonld} modified={report.asOf}>
+  <header class="page-intro">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/price-changes/">Price changes</a></li>
+          <li><span aria-current="page">November 2026</span></li>
+        </ol>
+      </nav>
+      <h1>AI receptionist prices in November 2026</h1>
+      <QuickAnswer text={answer} />
+      {report.asOf && <p class="byline">Last updated <time datetime={report.asOf}>{formatDate(report.asOf)}</time>. Each price below keeps its own check date.</p>}
+      <p class="cite-note" data-cite><strong>How to cite this:</strong> <span class="cite-text">{citation}</span></p>
+    </div>
+  </header>
+  <div class="wrap stack">
+    <section aria-labelledby="figures-h">
+      <h2 id="figures-h" class="section-title">The numbers</h2>
+      <dl class="stats pindex-figures report-figures">
+        {figures.map(([label, value]) => (
+          <div><dt>{label}</dt><dd>{value}</dd></div>
+        ))}
+      </dl>
+      {report.lowest && report.highest && (
+        <p>Counted starting prices run from {report.lowest.status.display} ({report.lowest.vendor.name}) to {report.highest.status.display} ({report.highest.vendor.name}).</p>
+      )}
+    </section>
+
+    <section aria-labelledby="cheapest-h">
+      <h2 id="cheapest-h" class="section-title">Cheapest published starting prices</h2>
+      <p>These are the lowest standalone monthly plans printed on each company’s own website. A low start is not always a low bill once extra minutes or calls are added.</p>
+      <ul class="lang-list">
+        {report.cheapest.map((row) => (
+          <li class="story-card">
+            <p class="story-meta">
+              <a href={`/vendors/${row.vendor.slug}/`}>{row.vendor.name}</a>
+              {row.vendor.last_checked && <time datetime={row.vendor.last_checked}>Checked {formatDate(row.vendor.last_checked)}</time>}
+            </p>
+            <h2>{row.status.display}</h2>
+            {SELF_BUILD.has(row.vendor.slug) && <p>This is a platform you build and run yourself.</p>}
+            <p>{row.vendor.starting_price}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="changes-h">
+      <h2 id="changes-h" class="section-title">Price changes in November 2026</h2>
+      <p>{report.changeCount} logged {report.changeCount === 1 ? 'change' : 'changes'}. This is the same list as the <a href={report.roundupPath}>November 2026 price-changes roundup</a>.</p>
+      <ul class="lang-list">
+        {report.changes.map((change) => (
+          <li class="story-card">
+            <p class="story-meta">
+              <a href={`/vendors/${change.vendorSlug}/`}>{change.name}</a>
+              <time datetime={change.observed}>Observed {formatDate(change.observed)}</time>
+            </p>
+            <h2><a href={`/price-changes/${change.id}/`}>{change.headline}</a></h2>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="method-h">
+      <h2 id="method-h" class="section-title">How these numbers were counted</h2>
+      {method.map((paragraph) => <p>{paragraph}</p>)}
+      <p>The open dataset is <a href="/data/">published here</a> (CSV and JSON, CC BY 4.0). Current prices with sources are in the <a href="/price-index/">price index</a>.</p>
+    </section>
+
+    <Faq items={faqs} />
+    <p class="index-link"><a href="/price-changes/">All price changes</a> · <a href={report.roundupPath}>November 2026 roundup</a> · <a href="/cost/">What a monthly bill looks like</a></p>
+  </div>
+</Base>

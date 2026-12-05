@@ -40,7 +40,7 @@ test('Jobber add-on is not treated as a complete plan with fully published prici
   const list = marketFindingsList(f).join('\n');
   const complete = list.split('\n').find((line) => /fully published pricing/.test(line));
   assert.ok(complete, list);
-  assert.doesNotMatch(complete, /Jobber|\$138\.50|Ruby|\$1,635/);
+  assert.doesNotMatch(complete, /Jobber|\$138\.50|Ruby|\$1,635|\$1,680/);
   assert.match(complete, /\$99 to \$523 a month/);
   assert.match(complete, /Live receptionist plans are not in that range/);
   assert.match(complete, /plan prices checked 22–30 November 2026/);
@@ -48,14 +48,14 @@ test('Jobber add-on is not treated as a complete plan with fully published prici
   assert.match(list, /a Jobber software plan is not included/);
   assert.match(list, /yearly price and setup are not published \(checked 22 November 2026\)/);
   const cost = costAnswer(f);
-  assert.doesNotMatch(cost, /\$138\.50|\$1,635|Ruby/);
+  assert.doesNotMatch(cost, /\$138\.50|\$1,635|\$1,680|Ruby/);
   assert.match(cost, /\$99 to \$523 a month/);
   assert.match(cost, /150 calls of 3 minutes/);
   const costPage = read('src/pages/cost.astro');
   assert.match(costPage, /Ruby is a live receptionist/);
   assert.match(costPage, /href="\/cost\/ai-vs-live-receptionist\/"/);
   const d = costDescription();
-  assert.doesNotMatch(d, /\$138\.50|\$1,635/);
+  assert.doesNotMatch(d, /\$138\.50|\$1,635|\$1,680/);
   assert.ok(d.length <= 160, `${d.length}: ${d}`);
 });
 

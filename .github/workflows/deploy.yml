@@ -81,8 +81,18 @@ jobs:
           # in updating_pages, which left the previous site live.
           timeout: 1800000
 
-      - name: Checkout IndexNow script
+  # Runs only after Pages has deployed. A rejected ping is logged and does not
+  # fail this job or the deploy.
+  indexnow:
+    if: github.event_name != 'pull_request'
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Download IndexNow payload
         uses: actions/download-artifact@v4
@@ -90,4 +100,6 @@ jobs:
           name: indexnow
 
       - name: Ping IndexNow
+        env:
+          INDEXNOW_BEFORE: ${{ github.event.before }}
         run: node scripts/indexnow-ping.mjs

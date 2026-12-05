@@ -176,6 +176,47 @@ export function marketAnswer(f = marketFindings()) {
   return `As of ${date}, **half start at ${money(f.median)}/mo or less** and **${f.under50} start at $50/mo or less**, counting the ${f.counted} services that publish a standard monthly price on their own website.`;
 }
 
+export function directoryAnswer(f = marketFindings()) {
+  const date = formatDate(f.latest);
+  if (!f.lowest || !f.highest || f.median == null) {
+    return `As of ${date}, this directory tracks **${f.listed}** AI phone answering services.`;
+  }
+  return `As of ${date}, this directory tracks **${f.listed}** AI phone answering services. **${f.counted}** publish a standalone monthly starting price on their own website, from **${f.lowest.status.display}** (${f.lowest.vendor.name}) to **${f.highest.status.display}** (${f.highest.vendor.name}). The middle starting price is **${money(f.median)}/mo**.`;
+}
+
+const plain = (text) => String(text).replace(/\*\*/g, '');
+
+export function marketFaqs(f = marketFindings()) {
+  const date = formatDate(f.latest);
+  const items = [
+    {
+      q: 'How much does an AI receptionist cost?',
+      a: plain(costAnswer(f)),
+    },
+    {
+      q: 'What is the middle starting price?',
+      a: `As of ${date}, half of the ${f.counted} services with a standard monthly price on their own website start at ${money(f.median)} a month or less.`,
+    },
+  ];
+  if (f.lowest) {
+    items.push({
+      q: 'What is the cheapest published starting price?',
+      a: `As of ${formatDate(f.lowest.vendor.last_checked)}, ${f.lowest.vendor.name} publishes the lowest counted starting plan: ${f.lowest.status.display}.`,
+    });
+  }
+  items.push({
+    q: 'How many AI receptionists start at $50 a month or less?',
+    a: `As of ${date}, ${f.under50} of the ${f.counted} services with a standard monthly price start at $50 a month or less.`,
+  });
+  if (f.highest && f.lowest) {
+    items.push({
+      q: 'How many services does aiphonecompare track?',
+      a: `As of ${date}, aiphonecompare tracks ${f.listed} AI phone answering services. ${f.counted} publish a standard monthly price on their own website, from ${f.lowest.status.display} (${f.lowest.vendor.name}) to ${f.highest.status.display} (${f.highest.vendor.name}).`,
+    });
+  }
+  return items.slice(0, 5);
+}
+
 export function costAnswer(f = marketFindings()) {
   const date = f.modelsChecked || formatDate(f.latest);
   const range = sbRangeText(f);

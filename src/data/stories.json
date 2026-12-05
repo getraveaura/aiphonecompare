@@ -1351,5 +1351,183 @@
     "told_by": "Told with Flai (the vendor), on a podcast episode Flai sponsors",
     "verified_claims": "Episode page and podcast feed dated 21 November 2026 name Tommy Rayl, operations director at Findlay Automotive Group, and Ari Polakof, CEO of Flai; notes say Flai sponsors the episode, the AI receptionist covers 34 dealerships, customer-pay visits are up 5.7% year over year, and some stores book more than 85% of appointments without a person; in the episode audio Rayl describes the two-store pilot from July or August 2025, the March 2026 rollout decision, 60 to 80% of bookable appointments handled by AI in the pilot, the Uber-ride guardrail, and unanswered transfers. No price is stated.",
     "archive_url": null
+  },
+  {
+    "slug": "hearthstone-animal-clinic-upfirst-greeting",
+    "title": "A Texas vet clinic owner says half his callers hung up during his AI receptionist's first greeting",
+    "added": "2026-12-01",
+    "industries": [
+      "other"
+    ],
+    "business": "Hearthstone Animal Clinic (Cypress, Texas)",
+    "vendorSlug": "upfirst",
+    "vendorName": "Upfirst",
+    "vendorPublished": false,
+    "sourceLabel": "Press",
+    "whatTheyDid": "Dr. Steve Pelton, who owns Hearthstone Animal Clinic, writes that an Upfirst AI receptionist he named Jessica answers the clinic's phone. He wrote the flows for the common calls himself: hours, prices, refill requests, appointment requests, new clients and messages for the team. Medical questions stay with him, and after hours the greeting gives the number for a 24-hour emergency hospital first. There are separate greetings for open hours, weekday evenings, a half-day Wednesday and weekends. He uses Claude, connected to the Upfirst account, to change greetings and review each day's calls, and he picks which suggested fixes go in. He tried building his own phone agent on another platform first and shut it down in September.",
+    "cost": null,
+    "outcome": "Per Dr. Pelton, she takes at least 57 calls a month and handles the repeat calls well. He says his plan covers 57 calls a month, and calls that hang up during the greeting do not count against it. After he shortened the greeting, he says hang-ups went down; he gives no new figure. These are his own numbers.",
+    "catches": [
+      {
+        "id": "callers-hang-up-on-ai",
+        "label": "Some callers hung up once they realised it was AI",
+        "summary": "He says that in October he counted 36 calls over two weeks, and 18 callers hung up during a 13 to 16 second greeting that opened by apologising that the team was busy and made clear they had reached a machine. Rewriting it to lead with what the AI can do, and making it shorter, reduced the hang-ups.",
+        "sources": [
+          {
+            "url": "https://futureproof.vet/learn/ai-receptionist-for-vet-clinic/",
+            "title": "An AI answers my clinic's phone. Here's what that's really like.",
+            "date": "2026-11-24",
+            "publisher": "FutureProof.vet (Dr. Steve Pelton)"
+          }
+        ]
+      },
+      {
+        "id": "patients-need-time-to-adjust",
+        "label": "Some clients need time to get used to it",
+        "summary": "He says a lot of clients, mostly older ones, still don't want to talk to the AI even when it would answer them faster, and he expects that to take time rather than a better greeting.",
+        "sources": [
+          {
+            "url": "https://futureproof.vet/learn/ai-receptionist-for-vet-clinic/",
+            "title": "An AI answers my clinic's phone. Here's what that's really like.",
+            "date": "2026-11-24",
+            "publisher": "FutureProof.vet (Dr. Steve Pelton)"
+          }
+        ]
+      },
+      {
+        "id": "text-only-on-request",
+        "label": "It only texts a caller after they ask",
+        "summary": "He says Upfirst won't send a text until the caller asks for one, so the clinic's Quick Answers page only goes out when a caller says yes.",
+        "sources": [
+          {
+            "url": "https://futureproof.vet/learn/ai-receptionist-for-vet-clinic/",
+            "title": "An AI answers my clinic's phone. Here's what that's really like.",
+            "date": "2026-11-24",
+            "publisher": "FutureProof.vet (Dr. Steve Pelton)"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://futureproof.vet/learn/ai-receptionist-for-vet-clinic/",
+        "title": "An AI answers my clinic's phone. Here's what that's really like.",
+        "date": "2026-11-24",
+        "publisher": "FutureProof.vet (Dr. Steve Pelton)",
+        "archive_url": "https://web.archive.org/web/20261201162155/https://futureproof.vet/learn/ai-receptionist-for-vet-clinic/"
+      }
+    ],
+    "evidence": "independent",
+    "source_type": "press",
+    "source_publisher": "FutureProof.vet (Dr. Steve Pelton)",
+    "told_by": "Told by Dr. Steve Pelton (the clinic's owner) on his own site",
+    "verified_claims": "Post by Dr. Steve Pelton, DVM, owner of Hearthstone Animal Clinic in Cypress, Texas since 2007, published 24 November 2026: Upfirst AI receptionist named Jessica; at least 57 calls a month; plan covers 57 calls a month; in October, 18 of 36 callers over two weeks hung up during a 13 to 16 second greeting; after-hours greeting gives the 24-hour ER number first; Claude reviews calls and edits greetings; earlier self-built agent shut down in September. No price is stated.",
+    "archive_url": "https://web.archive.org/web/20261201162155/https://futureproof.vet/learn/ai-receptionist-for-vet-clinic/"
+  },
+  {
+    "slug": "pain-specialists-of-america-alice",
+    "title": "A Texas pain clinic group says patients accepted its AI phone agent, Alice",
+    "added": "2026-12-04",
+    "industries": [
+      "medical"
+    ],
+    "business": "Pain Specialists of America",
+    "vendorSlug": null,
+    "vendorName": null,
+    "vendorPublished": false,
+    "sourceLabel": "Press",
+    "whatTheyDid": "Pain Specialists of America, a physician group with clinics and surgery centers across Central Texas, put a voice agent named Alice on its call center after a four-month pilot. CEO Doug Badertscher says it was built with a development company in Dallas (not named) to work inside the group's own clinical systems; the group's website says Alice works in its MEDENT EMR and speaks English and Spanish. Alice books and reschedules appointments, orders prescription refills, and works out which clinic a caller needs. Callers can ask for a person at any time, and hard calls, such as a patient who cannot read an insurance card or a hearing-impaired caller, go to staff. Every AI tool goes through central IT, and the group listens to live calls at random to catch a bot that drifts.",
+    "cost": null,
+    "outcome": "Badertscher told CX Current that Alice takes about 14,000 calls a month and that patients rate it 10 out of 10; the article does not say how that rating was measured. He says the share of callers asking for a person went from about half in month one to about 5%. CX Current says the group trimmed staffing costs and cut hold times, with no figures given. These are the CEO's own figures.",
+    "catches": [
+      {
+        "id": "patients-need-time-to-adjust",
+        "label": "Patients needed time to get used to it",
+        "summary": "The CEO says about half of callers chose to speak to a person in the first month; that fell to about 5% later, with an average patient age over 55.",
+        "sources": [
+          {
+            "url": "https://www.cxcurrent.com/news/pain-specialists-america-contact-center-ai-bot-success-doug-badertscher",
+            "title": "Tight Scoping And A Human Exit Earn Patient Trust In Healthcare AI Rollouts",
+            "date": "2026-12-02",
+            "publisher": "CX Current"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.cxcurrent.com/news/pain-specialists-america-contact-center-ai-bot-success-doug-badertscher",
+        "title": "Tight Scoping And A Human Exit Earn Patient Trust In Healthcare AI Rollouts",
+        "date": "2026-12-02",
+        "publisher": "CX Current",
+        "archive_url": null
+      },
+      {
+        "url": "https://www.thestateofai.com/news/ai-reliability-healthcare-pain-specialists-america-doug-badertscher",
+        "title": "In Regulated Healthcare, Spec-First Builds And A Firm Harness Make Systems Dependable By Design",
+        "date": "2026-12-02",
+        "publisher": "State of AI",
+        "archive_url": null
+      },
+      {
+        "url": "https://www.psadocs.com/patient-access-ai-phone-assistant/",
+        "title": "Meet Alice: Improving Patient Access with Our New AI Phone Assistant",
+        "date": "2026-06-29",
+        "publisher": "Pain Specialists of America",
+        "archive_url": null
+      }
+    ],
+    "evidence": "independent",
+    "source_type": "press",
+    "source_publisher": "CX Current",
+    "told_by": "Reported by CX Current (a site powered by Cresta, a contact-center AI company; the article does not say Cresta built Alice) and State of AI, from interviews with CEO Doug Badertscher",
+    "archive_url": null,
+    "verified_claims": "CX Current (Dec 2, 2026): Pain Specialists of America, CEO Doug Badertscher, clinics and surgery centers across Central Texas from Waco to San Antonio, 20,000+ patients a month, four-month pilot, voice agent Alice, about 14,000 calls a month, patients rate it 10 out of 10, about 50-50 asking for a person in month one and 95-5 now, average patient age over 55, central IT gating, random live-call monitoring. State of AI (Dec 2, 2026): built with an unnamed Dallas development company. PSA page (Jun 29, 2026): MEDENT EMR, English and Spanish. No price stated. Wayback was offline (HTTP 503) on Dec 4, so no saved copy is listed."
+  },
+  {
+    "slug": "el-jannah-aircall-elly",
+    "title": "A family-owned chicken chain says its AI voice agent helped it answer about 3.5 times as many calls",
+    "added": "2026-12-04",
+    "industries": [
+      "other"
+    ],
+    "business": "El Jannah",
+    "vendorSlug": null,
+    "vendorName": "Aircall",
+    "vendorPublished": true,
+    "sourceLabel": "Vendor case study",
+    "whatTheyDid": "El Jannah, a family-owned Lebanese charcoal chicken restaurant group in Australia that grew from seven to 70 locations, already used Aircall with Salesforce. It tested an Aircall AI Voice Agent, named Elly, on a separate line and after hours first, then went live on 15 May 2026. Elly answers questions about store hours, menu and catering, passes harder calls to the support team, gathers order details before a transfer, and after hours takes the caller's details and opens a case for the next business day. Its Salesforce partner, Xenai Digital, helped make Salesforce the source of Elly's answers. A second version went live in August.",
+    "cost": null,
+    "outcome": "Aircall's case study compares May to July 2025 with May to July 2026: inbound calls rose from 15,767 to 33,924, calls answered from 7,095 to 24,994, AI Voice Agents handled 17,990 calls (72% of answered calls), and average wait fell from 54 to 31 seconds. The service support manager says the share of calls going to live agents fell from 28% to 18% after the second version. These are figures published by the vendor.",
+    "catches": [
+      {
+        "id": "callers-repeat-after-transfer",
+        "label": "Callers had to repeat themselves after a transfer",
+        "summary": "Staff noticed customers repeating information after Elly transferred them, and the business worked with Aircall to change what the AI collected and passed on.",
+        "sources": [
+          {
+            "url": "https://aircall.io/customer-stories/el-jannah/",
+            "title": "From call backs to more customers heard on first contact: How El Jannah scaled customer support with Aircall AI Voice Agents",
+            "date": "2026-12-03",
+            "publisher": "Aircall"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://aircall.io/customer-stories/el-jannah/",
+        "title": "From call backs to more customers heard on first contact: How El Jannah scaled customer support with Aircall AI Voice Agents",
+        "date": "2026-12-03",
+        "publisher": "Aircall",
+        "archive_url": null
+      }
+    ],
+    "evidence": "vendor-told",
+    "source_type": "vendor-case-study",
+    "source_publisher": "Aircall",
+    "told_by": "Told by Aircall (the vendor), with quotes from El Jannah service support manager Love Pascual",
+    "archive_url": null,
+    "verified_claims": "Aircall customer story first published Dec 3, 2026 (page data): El Jannah, Granville NSW origin, 7 to 70 locations, Aircall since 2023, Elly live 15 May 2026, Xenai Digital, May-Jul 2025 vs May-Jul 2026 inbound calls 15,767 to 33,924 (115%), answered 7,095 to 24,994, 17,990 AI-handled (72% of answered), wait 54 to 31 seconds, live-agent share 28% to 18% after the August version, callers repeating information after transfers. No price stated. Wayback was offline (HTTP 503) on Dec 4, so no saved copy is listed."
   }
 ]

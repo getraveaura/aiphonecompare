@@ -4,21 +4,29 @@ import { offlineLabel } from '../../lib/site-status.mjs';
 import PlainIntro from '../../components/PlainIntro.astro';
 import Base from '../../layouts/Base.astro';
 import VendorMark from '../../components/VendorMark.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import Faq from '../../components/Faq.astro';
 import data from '../../data/vendors.json';
 import { latestChecked } from '../../lib/schema.mjs';
 import { isSponsored } from '../../lib/spotlight.mjs';
 import AuditCta from '../../components/AuditCta.astro';
 import PricePlans from '../../components/PricePlans.astro';
+import { directoryAnswer, marketFaqs, marketFindings } from '../../lib/quotable.mjs';
+import { formatDate } from '../../lib/stories.mjs';
 const vendors = [...data].sort((a, b) => a.name.localeCompare(b.name));
-const description = 'Directory of the AI receptionist vendors we track. Starting prices are sourced. Sponsored spots are labeled.';
+const market = marketFindings();
+const answer = directoryAnswer(market);
+const faqs = marketFaqs(market);
+const description = `Directory of ${vendors.length} AI receptionist vendors. ${market.counted} publish a monthly starting price. Sponsored spots are labeled.`;
 const latest = latestChecked(vendors);
+const pageUrl = new URL('/vendors/', Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'WebPage',
       name: 'AI receptionist vendors',
-      url: new URL('/vendors/', Astro.site).href,
+      url: pageUrl,
       description,
       isPartOf: { '@id': new URL('/#website', Astro.site).href },
       ...(latest ? { dateModified: latest } : {}),
@@ -34,14 +42,24 @@ const jsonld = {
         url: new URL(`/vendors/${vendor.slug}/`, Astro.site).href,
       })),
     },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
   ],
 };
 ---
-<Base title="AI receptionist vendors" description={description} jsonld={jsonld}>
+<Base title="AI receptionist vendors" description={description} jsonld={jsonld} modified={latest}>
   <header class="page-intro">
     <div class="wrap">
       <h1>Every AI phone answering service we compare</h1>
-      <p class="lead">This is the full list of AI receptionists (AI phone answering services) we track, A to Z. Each starting price links to where we found it. Ads are labeled Sponsored. For a shortlist by situation, see <a href="/best/ai-phone-receptionists/">best AI phone receptionists</a>. For a monthly bill, see <a href="/cost/">what it costs</a>.</p>
+      <QuickAnswer text={answer} />
+      {latest && <p class="byline">Last updated <time datetime={latest}>{formatDate(latest)}</time>.</p>}
+      <p class="lead">Each starting price links to where we found it. Ads are labeled Sponsored. For a shortlist by situation, see <a href="/best/ai-phone-receptionists/">best AI phone receptionists</a>. For a monthly bill, see <a href="/cost/">what it costs</a>.</p>
       <PlainIntro />
     </div>
   </header>
@@ -63,5 +81,6 @@ const jsonld = {
       <GridCta count={vendors.length} href="/match/" title="Find my best match" text="Not sure which one? Pick your industry, call volume and must-haves." />
     </ul>
     <AuditCta />
+    <Faq items={faqs} />
   </div>
 </Base>

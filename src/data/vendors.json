@@ -115,7 +115,7 @@
     "slug": "ruby",
     "name": "Ruby",
     "website": "https://www.ruby.com",
-    "starting_price": "Call Ruby 50 $250/mo with 50 minutes, then $5.40/min; Call Ruby 100 $395/mo with 100 minutes, then $4.50/min; Call Ruby 200 $720/mo with 200 minutes, then $4.40/min; Call Ruby 350 $1,210/mo with 350 minutes, then $4.25/min; Call Ruby 500 $1,725/mo with 500 minutes, then $4.00/min; Call Ruby 750 $2,550/mo with 750 minutes, then $3.85/min; Call Ruby 1,000 $3,350/mo with 1,000 minutes, then $3.65/min; Call Ruby 1,500 $4,945/mo with 1,500 minutes, then $3.50/min; Call Ruby 2,000 $6,400/mo with 2,000 minutes, then $3.40/min; Call Ruby 2,500 $7,875/mo with 2,500 minutes, then $3.30/min",
+    "starting_price": "Call Ruby 50 $255/mo with 50 minutes, then $5.55/min; Call Ruby 100 $405/mo with 100 minutes, then $4.60/min; Call Ruby 200 $740/mo with 200 minutes, then $4.50/min; Call Ruby 350 $1,245/mo with 350 minutes, then $4.35/min; Call Ruby 500 $1,770/mo with 500 minutes, then $4.10/min; Call Ruby 750 $2,625/mo with 750 minutes, then $3.95/min; Call Ruby 1,000 $3,445/mo with 1,000 minutes, then $3.75/min; Call Ruby 1,500 $5,045/mo with 1,500 minutes, then $3.60/min; Call Ruby 2,000 $6,575/mo with 2,000 minutes, then $3.50/min; Call Ruby 2,500 $8,075/mo with 2,500 minutes, then $3.40/min",
     "billing_model": "Per minute",
     "free_trial": "",
     "human_handoff": "Human-first (live receptionists)",
@@ -135,11 +135,11 @@
       "https://www.technology.org/2026/08/25/best-ai-receptionist-for-law-firms-8-platforms-compared/",
       "https://www.byvoice.io/blog/best-ai-answering-service-for-plumbers"
     ],
-    "last_checked": "2026-11-20",
+    "last_checked": "2026-12-02",
     "price_check": {
-      "date": "2026-11-20",
-      "result": "confirmed",
-      "note": "Plan names, monthly prices, included minutes and extra-use rates read on rubyhelpcenter.helpjuice.com/billing-plans/am-i-on-the-right-billing-plan (article dated 11 December 2025) on 20 November 2026. The public plans page at ruby.com/plans-and-pricing does not list extra-use rates. The $250/mo starting bundle for 50 minutes is unchanged from our 13 November 2026 check."
+      "date": "2026-12-02",
+      "result": "changed",
+      "note": "Plan names, monthly prices, included minutes and extra-use rates read on rubyhelpcenter.helpjuice.com/billing-plans/am-i-on-the-right-billing-plan (article now dated 1 December 2026) on 2 December 2026. Every bundle price and extra-minute rate went up from the version dated 11 December 2025. The public plans page at ruby.com still showed $250, $395, $720 and $1,725 for the 50, 100, 200 and 500-minute bundles on 2 December 2026, so the two Ruby pages disagree; we list the help center figures because that article carries the full table and the newer date."
     }
   },
   {
@@ -1389,7 +1389,7 @@
     "slug": "callpad",
     "name": "CallPad",
     "website": "https://www.callpad.ai",
-    "starting_price": "From US$150/mo per location in the US (from £100 in the UK, A$200 in Australia, and C$190 in Canada). Flat rate with all minutes included; the exact plan price depends on the plan and number of calendars and is given as a quote. New accounts get a free month",
+    "starting_price": "From US$150/mo per location in the US for the Basic plan (from £100 in the UK, A$200 in Australia, C$190 in Canada, NZ$240 in New Zealand, and €125 in the EU/Ireland). Starting prices with all minutes included; Standard and Pro are quoted, and the exact price depends on the plan and number of calendars. New accounts get a free month",
     "billing_model": "Flat monthly per location, all minutes included",
     "free_trial": "New accounts get a free month, per the pricing page. Cancel at any time, with the next invoice after canceling as the final invoice.",
     "human_handoff": "The pricing page says it supports the team, with staff involved when a conversation needs a human touch.",
@@ -1398,15 +1398,15 @@
     "industries": [
       "salon"
     ],
-    "notes": "CallPad is an AI receptionist built for salons and other beauty and wellness businesses. US, UK, Australia, and Canada pricing is published; other regions are not stated on the pricing page.",
+    "notes": "CallPad is an AI receptionist built for salons and other beauty and wellness businesses. US, UK, Australia, Canada, New Zealand, and EU/Ireland pricing is published; other regions are not stated on the pricing page.",
     "sponsored": false,
     "sources": [
       "https://www.callpad.ai/pricing",
       "https://www.callpad.ai/"
     ],
-    "last_checked": "2026-11-30",
+    "last_checked": "2026-12-04",
     "price_check": {
-      "date": "2026-11-30",
+      "date": "2026-12-04",
       "result": "confirmed",
       "note": "Starting price read on the vendor's own page."
     }
@@ -1494,26 +1494,26 @@
     "slug": "callflo",
     "name": "CallFlo",
     "website": "https://www.callflo.ai",
-    "starting_price": "Starter $39/mo billed annually ($49/mo billed monthly) for 120 minutes, then $0.98/min; VIP $697/mo billed annually ($997/mo billed monthly) for 1,000 minutes, then $0.98/min",
-    "billing_model": "Monthly minutes included, then a per-minute charge",
-    "free_trial": "No free trial is printed. The page says you don't pay unless you're satisfied, and a refund is minus Stripe fees",
-    "human_handoff": "Pricing page says it sends calls to you or your team. Homepage says live transfer for emergencies",
+    "starting_price": "CallFlo app: $4.79/week billed yearly ($249.99 once a year, about $20.83/mo) or $7.99/week billed weekly (about $34.62/mo), both with 100 minutes of answered calls a month, billed through the App Store or Google Play; VIP for teams is a custom quote",
+    "billing_model": "Weekly or yearly app subscription with 100 answered minutes a month; VIP is quoted",
+    "free_trial": "7-day free trial on the yearly plan; the weekly plan has no trial",
+    "human_handoff": "Homepage says urgent calls are transferred straight to you",
     "hipaa_baa": "",
-    "integrations": "VIP says custom integrations, including connecting a CRM. Starter does not name products",
+    "integrations": "VIP says custom integrations with the tools you use. The app plan does not name products",
     "industries": [
       "property"
     ],
-    "notes": "Homepage is an AI receptionist for real estate, and it names property managers, agents and brokerages, and investors. The pricing page is the same AI receptionist.",
+    "notes": "CallFlo is now sold as an AI receptionist app on your own number. The homepage lists many business types, including real estate and property management, and shows a self-storage customer on the VIP plan.",
     "sponsored": false,
     "sources": [
       "https://www.callflo.ai/pricing",
       "https://www.callflo.ai/"
     ],
-    "last_checked": "2026-11-30",
+    "last_checked": "2026-12-03",
     "price_check": {
-      "date": "2026-11-30",
-      "result": "confirmed",
-      "note": "Starter and VIP prices read on callflo.ai/pricing on 30 Nov 2026."
+      "date": "2026-12-03",
+      "result": "changed",
+      "note": "Read on callflo.ai/pricing on 3 December 2026 (Wayback capture 20261203162147). The Starter ($39/$49) and VIP ($697/$997) plans with 120 and 1,000 minutes and $0.98 per extra minute are gone. The page now sells one app at $4.79 a week billed yearly ($249.99 a year) or $7.99 a week billed weekly, both with 100 minutes of answered calls a month, plus a custom-quoted VIP plan. The old plans were on the page at our 2 December 2026 check."
     }
   }
 ]

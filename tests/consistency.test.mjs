@@ -52,7 +52,7 @@ test('the unpriced count is computed once and reused', () => {
 });
 
 test('llms.txt last verified follows the newest cost-model check', () => {
-  assert.equal(latestVerifiedDate(vendors, models), '2026-11-30');
+  assert.equal(latestVerifiedDate(vendors, models), '2026-12-04');
   assert.equal(latestVerifiedDate(vendors, models) >= '2026-11-20', true);
   const postbuild = read('postbuild.mjs');
   assert.match(postbuild, /latestVerifiedDate\(vendors, costModels\)/);
@@ -65,8 +65,8 @@ test('worked calculator totals carry an inline calculation label', () => {
   const ruby = quote.priced.find((row) => row.slug === 'ruby');
   const smith = quote.priced.find((row) => row.slug === 'smith-ai');
   assert.equal(ruby.worked, true);
-  assert.equal(ruby.monthly, '$1,635.00');
-  assert.equal(shownBill(ruby.monthly, ruby.worked), '$1,635.00 (our calculation)');
+  assert.equal(ruby.monthly, '$1,680.00');
+  assert.equal(shownBill(ruby.monthly, ruby.worked), '$1,680.00 (our calculation)');
   assert.equal(smith.worked, false);
   assert.equal(shownBill(smith.monthly, smith.worked), smith.monthly);
   assert.match(read('src/pages/cost/calculator.astro'), /shownBill\(row\.monthly, row\.worked\)/);
@@ -77,31 +77,31 @@ test('worked calculator totals carry an inline calculation label', () => {
 test('Smith.ai vs Ruby uses each row date and the cheapest plan that fits', () => {
   const page = buildLandings().find((item) => item.path === '/compare/smith-ai-vs-ruby/');
   const text = `${page.dateNote} ${page.answer.join(' ')} ${page.blocks.map((block) => block.caption || '').join(' ')}`;
-  const sentence = 'Prices checked 20–30 November 2026; each row shows its own date.';
+  const sentence = 'Prices checked 22 November 2026 to 2 December 2026; each row shows its own date.';
   assert.equal(page.dateNote, sentence);
-  assert.equal(page.modified, '2026-11-30');
-  assert.match(text, /Prices checked 20–30 November 2026; each row shows its own date\./);
+  assert.equal(page.modified, '2026-12-02');
+  assert.match(text, /Prices checked 22 November 2026 to 2 December 2026; each row shows its own date\./);
   assert.match(text, /Smith\.ai plans checked 22 November 2026/);
-  assert.match(text, /Ruby plans checked 20 November 2026/);
+  assert.match(text, /Ruby plans checked 2 December 2026/);
   assert.doesNotMatch(text, /Cost estimates use prices checked 22 November 2026/);
   assert.doesNotMatch(text, /Price checked 14 November 2026/);
   assert.doesNotMatch(text, /Last checked Smith\.ai, 14 November 2026/);
-  assert.match(page.answer.join(' '), /the cheapest plan that fits is \$270\.00 for Smith\.ai Pro, 150 calls and \$1,635\.00 for Ruby Call Ruby 350/);
-  assert.doesNotMatch(page.answer.join(' '), /\$7,875\.00 for Ruby/);
+  assert.match(page.answer.join(' '), /the cheapest plan that fits is \$270\.00 for Smith\.ai Pro, 150 calls and \$1,680\.00 for Ruby Call Ruby 350/);
+  assert.doesNotMatch(page.answer.join(' '), /\$8,075\.00 for Ruby/);
   const plans = page.blocks.find((block) => /50, 150, and 300 calls/.test(block.caption || ''));
-  assert.match(JSON.stringify(plans.rows), /\$7,875/);
+  assert.match(JSON.stringify(plans.rows), /\$8,075/);
   const checked = page.blocks[0].rows.find((row) => row[0].text === 'Price checked');
   assert.equal(checked[1].text, '22–30 November 2026');
   assert.equal(checked[1].datetime, '2026-11-30');
-  assert.equal(checked[2].text, '20 November 2026');
-  assert.equal(checked[2].datetime, '2026-11-20');
+  assert.equal(checked[2].text, '2 December 2026');
+  assert.equal(checked[2].datetime, '2026-12-02');
   const pro150 = plans.rows.find((row) => row[1].text === 'Pro, 150 calls');
   const ruby350 = plans.rows.find((row) => row[1].text === 'Call Ruby 350');
   const ruby2500 = plans.rows.find((row) => row[1].text === 'Call Ruby 2,500');
   assert.equal(pro150[3].text, '$270.00');
-  assert.equal(ruby350[3].text, '$1,635.00 (our calculation)');
-  assert.equal(ruby350[2].text, '$1,210.00');
-  assert.equal(ruby2500[4].text, '$7,875.00');
+  assert.equal(ruby350[3].text, '$1,680.00 (our calculation)');
+  assert.equal(ruby350[2].text, '$1,245.00');
+  assert.equal(ruby2500[4].text, '$8,075.00');
   assert.match(read('src/components/Landing.astro'), /page\.modified/);
   assert.match(read('src/components/Landing.astro'), /dateLine=\{dateLine\}/);
   assert.match(read('src/layouts/Base.astro'), /article:modified_time/);

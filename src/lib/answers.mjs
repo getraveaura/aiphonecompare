@@ -35,10 +35,11 @@ export function sourceLinks(urls, max = 3) {
 // Vendor page: 2–3 sentences from the vendor record and its logged changes.
 export function vendorSummary(v, changes = []) {
   const out = [];
+  const dated = v.last_checked ? `As of ${formatDate(v.last_checked)}, ` : '';
   if (has(v.starting_price)) {
-    out.push(`${v.name}'s published starting price is ${trimEnd(v.starting_price)}${has(v.billing_model) ? ` (billing: ${trimEnd(v.billing_model).replace(/^./, (c) => c.toLowerCase())})` : ''}.`);
+    out.push(`${dated}${v.name}'s published starting price is ${trimEnd(v.starting_price)}${has(v.billing_model) ? ` (billing: ${trimEnd(v.billing_model).replace(/^./, (c) => c.toLowerCase())})` : ''}.`);
   } else {
-    out.push(`No starting price is verified for ${v.name} in this directory${has(v.billing_model) ? `; its billing is recorded as ${trimEnd(v.billing_model).replace(/^./, (c) => c.toLowerCase())}` : ''}.`);
+    out.push(`${dated}No starting price is verified for ${v.name} in this directory${has(v.billing_model) ? `; its billing is recorded as ${trimEnd(v.billing_model).replace(/^./, (c) => c.toLowerCase())}` : ''}.`);
   }
   const parts = [];
   parts.push(has(v.free_trial) ? `free trial: ${trimEnd(v.free_trial)}` : 'free trial: not verified');
@@ -52,6 +53,35 @@ export function vendorSummary(v, changes = []) {
     out.push(`Listed on aiphonecompare for ${list(v.industries.map((k) => INDUSTRY_LABEL[k] || k))}.`);
   }
   return out;
+}
+
+// 3–5 questions for a vendor page. Every clause is copied from that vendor
+// record or its logged price changes.
+export function vendorFaqs(v, changes = []) {
+  const date = v.last_checked ? formatDate(v.last_checked) : '';
+  const asOf = date ? ` As of ${date}.` : '';
+  const items = [];
+  if (has(v.starting_price)) {
+    items.push({ q: `What does ${v.name} cost?`, a: `${v.name}'s published starting price is ${trimEnd(v.starting_price)}.${asOf}` });
+  } else {
+    items.push({ q: `What does ${v.name} cost?`, a: `No starting price is verified for ${v.name} in this directory.${asOf}` });
+  }
+  if (has(v.billing_model)) {
+    items.push({ q: `How does ${v.name} bill?`, a: `${v.name}'s recorded billing is ${trimEnd(v.billing_model).replace(/^./, (c) => c.toLowerCase())}.${asOf}` });
+  }
+  items.push({
+    q: `Does ${v.name} offer a free trial?`,
+    a: has(v.free_trial) ? `${v.name} lists this: ${trimEnd(v.free_trial)}.${asOf}` : `No free trial is verified for ${v.name}.${asOf}`,
+  });
+  items.push({
+    q: `Can a person take over a ${v.name} call?`,
+    a: has(v.human_handoff) ? `${v.name} records human handoff as ${trimEnd(v.human_handoff)}.${asOf}` : `How a call reaches a person is not verified for ${v.name}.${asOf}`,
+  });
+  const mine = (changes || []).filter((c) => c.vendorSlug === v.slug).sort((a, b) => String(b.observed).localeCompare(String(a.observed)));
+  if (mine.length) {
+    items.push({ q: `Has ${v.name}'s price changed?`, a: `A price change was logged ${formatDate(mine[0].observed)}: ${firstSentence(mine[0].summary)}` });
+  }
+  return items.slice(0, 5);
 }
 
 // Industry page: listing count, lowest written monthly amount, BAA/handoff count.

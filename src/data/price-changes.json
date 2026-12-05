@@ -253,6 +253,122 @@
           "publisher": "Bland AI"
         }
       ]
+    },
+    {
+      "id": "callpad-starting-price-200",
+      "vendorSlug": "callpad",
+      "added": "2026-12-01",
+      "observed": "2026-12-01",
+      "summary": "CallPad raised its published starting price in every region its pricing page lists. It went from US$150 to US$200 a month per location in the US, £100 to £150 in the UK, A$200 to A$300 in Australia, C$190 to C$285 in Canada, and €125 to €185 in the EU, and the page now also lists NZ$365 for New Zealand. Standard and Pro no longer print a starting price; only Solo does. All minutes are still included and new accounts still get a free month. The old prices are in a Wayback Machine capture from 22 November 2026, and the new ones were on the page when we checked on 1 December 2026, so the change happened between those dates; the exact day is not known. The page title still says \"From US$150/mo\".",
+      "before": "Pricing page as captured by the Wayback Machine on 22 November 2026: Solo, Standard and Pro each \"From US$150, £100, A$200, C$190 or €125 per location per month\". FAQ: starts from US$150 a month in the US, £100 in the UK, A$200 in Australia, C$190 in Canada and €125 in the EU. All minutes included; new accounts get a free month.",
+      "after": "Pricing page checked 1 December 2026: Solo \"From US$200, £150, A$300, C$285, NZ$365 or €185 (EU/Ireland) a month per location\"; Standard and Pro say Contact us; Enterprise custom. FAQ: starts from US$200 a month in the US, £150 in the UK, A$300 in Australia, C$285 in Canada, NZ$365 in New Zealand and €185 in the EU/Ireland. All minutes included; new accounts get a free month.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261122175016/https://www.callpad.ai/pricing",
+          "title": "CallPad pricing (Wayback Machine capture, 22 November 2026)",
+          "date": "2026-11-22",
+          "publisher": "CallPad (via Internet Archive)"
+        },
+        {
+          "url": "https://www.callpad.ai/pricing",
+          "title": "CallPad pricing",
+          "date": "2026-12-01",
+          "publisher": "CallPad"
+        },
+        {
+          "url": "https://web.archive.org/web/20261201161921/https://www.callpad.ai/pricing",
+          "title": "CallPad pricing (Wayback Machine capture, 1 December 2026)",
+          "date": "2026-12-01",
+          "publisher": "CallPad (via Internet Archive)"
+        }
+      ]
+    },
+    {
+      "id": "ruby-call-bundles-dec-2026",
+      "vendorSlug": "ruby",
+      "added": "2026-12-02",
+      "observed": "2026-12-02",
+      "summary": "Ruby raised every Call Ruby receptionist bundle in its help center billing article. The 50-minute bundle went from $250 to $255 a month and the 2,500-minute bundle from $7,875 to $8,075, and every extra-minute rate went up by 10 to 15 cents (the 50-minute bundle from $5.40 to $5.55 a minute). Included minutes did not change. The older figures are in a Wayback Machine capture of the article from 22 November 2026 (article dated 11 December 2025); the new figures are in the article now dated 1 December 2026, which we read and archived on 2 December 2026. Ruby's public plans page at ruby.com still showed $250, $395, $720 and $1,725 for the 50, 100, 200 and 500-minute bundles on 2 December 2026, so the two pages disagree. Ruby does not say whether the new rates apply to new sign-ups, existing customers, or both, or from which billing date.",
+      "before": "Help center article \"Am I on the right billing plan?\" dated 11 December 2025, as captured by the Wayback Machine on 22 November 2026: Call Ruby 50 $250/mo with 50 minutes, then $5.40/min; Call Ruby 100 $395/mo with 100 minutes, then $4.50/min; Call Ruby 200 $720/mo with 200 minutes, then $4.40/min; Call Ruby 350 $1,210/mo with 350 minutes, then $4.25/min; Call Ruby 500 $1,725/mo with 500 minutes, then $4.00/min; Call Ruby 750 $2,550/mo with 750 minutes, then $3.85/min; Call Ruby 1,000 $3,350/mo with 1,000 minutes, then $3.65/min; Call Ruby 1,500 $4,945/mo with 1,500 minutes, then $3.50/min; Call Ruby 2,000 $6,400/mo with 2,000 minutes, then $3.40/min; Call Ruby 2,500 $7,875/mo with 2,500 minutes, then $3.30/min.",
+      "after": "Help center article \"Am I on the right billing plan?\" dated 1 December 2026, read on 2 December 2026: Call Ruby 50 $255/mo with 50 minutes, then $5.55/min; Call Ruby 100 $405/mo with 100 minutes, then $4.60/min; Call Ruby 200 $740/mo with 200 minutes, then $4.50/min; Call Ruby 350 $1,245/mo with 350 minutes, then $4.35/min; Call Ruby 500 $1,770/mo with 500 minutes, then $4.10/min; Call Ruby 750 $2,625/mo with 750 minutes, then $3.95/min; Call Ruby 1,000 $3,445/mo with 1,000 minutes, then $3.75/min; Call Ruby 1,500 $5,045/mo with 1,500 minutes, then $3.60/min; Call Ruby 2,000 $6,575/mo with 2,000 minutes, then $3.50/min; Call Ruby 2,500 $8,075/mo with 2,500 minutes, then $3.40/min.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261122174508/https://rubyhelpcenter.helpjuice.com/billing-plans/am-i-on-the-right-billing-plan",
+          "title": "Ruby help center: Am I on the right billing plan? (Wayback Machine capture, 22 November 2026)",
+          "date": "2026-11-22",
+          "publisher": "Ruby (via Internet Archive)"
+        },
+        {
+          "url": "https://rubyhelpcenter.helpjuice.com/billing-plans/am-i-on-the-right-billing-plan",
+          "title": "Ruby help center: Am I on the right billing plan?",
+          "date": "2026-12-01",
+          "publisher": "Ruby"
+        },
+        {
+          "url": "https://web.archive.org/web/20261202162616/https://rubyhelpcenter.helpjuice.com/billing-plans/am-i-on-the-right-billing-plan",
+          "title": "Ruby help center: Am I on the right billing plan? (Wayback Machine capture, 2 December 2026)",
+          "date": "2026-12-02",
+          "publisher": "Ruby (via Internet Archive)"
+        },
+        {
+          "url": "https://www.ruby.com/pricing/",
+          "title": "Ruby pricing (still showing $250, $395, $720 and $1,725 bundles)",
+          "date": "2026-12-02",
+          "publisher": "Ruby"
+        }
+      ]
+    },
+    {
+      "id": "callflo-app-subscription-dec-2026",
+      "vendorSlug": "callflo",
+      "added": "2026-12-03",
+      "observed": "2026-12-03",
+      "summary": "CallFlo replaced its Starter and VIP minute plans with a single app subscription. Starter was $39 a month billed annually ($49 monthly) for 120 minutes and VIP was $697 a month billed annually ($997 monthly) for 1,000 minutes, both with $0.98 per extra minute. The pricing page now lists the CallFlo app at $4.79 a week billed yearly ($249.99 once a year, about $20.83 a month) or $7.99 a week billed weekly (about $34.62 a month), each with 100 minutes of answered calls a month and billed through the App Store or Google Play, and a VIP plan for teams that is quoted on a call. The page no longer prints a per-minute rate for extra use. The old plans were on the page when we checked on 2 December 2026 and the new ones were there on 3 December 2026, so the change happened between those checks; the exact time is not known. CallFlo does not say whether existing Starter or VIP customers keep their old plans.",
+      "before": "Pricing page as recorded at our 30 November and 2 December 2026 checks: Starter $39/mo billed annually ($49/mo billed monthly) for 120 minutes, then $0.98/min; VIP $697/mo billed annually ($997/mo billed monthly) for 1,000 minutes, then $0.98/min.",
+      "after": "Pricing page checked 3 December 2026: CallFlo app $4.79/week on the yearly plan ($249.99 billed once a year after a 7-day free trial, about $20.83/mo) or $7.99/week on the weekly plan (about $34.62/mo, no trial); both include 100 minutes of answered calls a month and spam calls do not use minutes. VIP for teams: custom, quoted on a call.",
+      "sources": [
+        {
+          "url": "https://www.callflo.ai/pricing",
+          "title": "CallFlo pricing (as recorded 2 December 2026)",
+          "date": "2026-12-02",
+          "publisher": "CallFlo"
+        },
+        {
+          "url": "https://www.callflo.ai/pricing",
+          "title": "CallFlo pricing",
+          "date": "2026-12-03",
+          "publisher": "CallFlo"
+        },
+        {
+          "url": "https://web.archive.org/web/20261203162147/https://www.callflo.ai/pricing",
+          "title": "CallFlo pricing (Wayback Machine capture, 3 December 2026)",
+          "date": "2026-12-03",
+          "publisher": "CallFlo (via Internet Archive)"
+        }
+      ]
+    },
+    {
+      "id": "callpad-starting-price-150",
+      "vendorSlug": "callpad",
+      "added": "2026-12-04",
+      "observed": "2026-12-04",
+      "summary": "CallPad lowered its published starting price in every region its pricing page lists, three days after we logged a rise. The US price went from US$200 back to US$150 a month per location. The entry plan is now called Basic instead of Solo. The page now lists US$150, £100, A$200, C$190, NZ$240 and €125 (EU/Ireland), which matches the pre-December prices in every region except New Zealand, which was not listed before. Standard and Pro still say Contact us, Enterprise is still custom, all minutes are still included and new accounts still get a free month. The US$200 prices are in a Wayback Machine capture from 1 December 2026 and were still on the page in our 3 December check; the US$150 prices were on the page when we checked on 4 December 2026, so the change happened between those dates. The exact day is not known. CallPad's page calls these starting prices, not flat rates.",
+      "before": "Pricing page as captured by the Wayback Machine on 1 December 2026 and in our 3 December check: Solo \"From US$200, £150, A$300, C$285, NZ$365 or €185 (EU/Ireland) a month per location\"; Standard and Pro say Contact us; Enterprise custom. All minutes included; new accounts get a free month.",
+      "after": "Pricing page checked 4 December 2026: Basic \"starting at US$150, £100, A$200, C$190, NZ$240 or €125 (EU/Ireland) a month per location\", 1 staff calendar; Standard (up to 10 calendars) and Pro (up to 20) say Contact us; Enterprise custom. All minutes included, no caps; new accounts get a free month. Page title: \"Starting at US$150/mo\".",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261201161921/https://www.callpad.ai/pricing",
+          "title": "CallPad pricing (Wayback Machine capture, 1 December 2026)",
+          "date": "2026-12-01",
+          "publisher": "CallPad (via Internet Archive)"
+        },
+        {
+          "url": "https://www.callpad.ai/pricing",
+          "title": "CallPad pricing",
+          "date": "2026-12-04",
+          "publisher": "CallPad"
+        }
+      ]
     }
   ]
 }

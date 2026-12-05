@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { vendorSummary, industrySummary, compareSummary, productNode, articleNode, sourceLinks } from '../src/lib/answers.mjs';
+import { vendorSummary, vendorFaqs, industrySummary, compareSummary, productNode, articleNode, sourceLinks } from '../src/lib/answers.mjs';
 import { buildLandings, costHubSummary } from '../src/lib/landings.mjs';
 
 const vendors = JSON.parse(fs.readFileSync('src/data/vendors.json', 'utf8'));
@@ -17,6 +17,22 @@ test('every vendor summary is 2–3 sentences and its dollar amounts come from t
     const own = JSON.stringify(v) + JSON.stringify(log.changes.filter((c) => c.vendorSlug === v.slug));
     for (const amount of dollars(s.join(' '))) assert.ok(own.includes(amount), `${v.slug}: ${amount} not in its data`);
   }
+});
+
+test('vendor FAQs are 3 to 5 questions and only use that vendor’s prices', () => {
+  for (const v of vendors) {
+    const faqs = vendorFaqs(v, log.changes);
+    assert.ok(faqs.length >= 3 && faqs.length <= 5, v.slug);
+    const own = JSON.stringify(v) + JSON.stringify(log.changes.filter((c) => c.vendorSlug === v.slug));
+    for (const amount of dollars(faqs.map((item) => item.a).join(' '))) {
+      assert.ok(own.includes(amount), `${v.slug}: ${amount}`);
+    }
+    if (v.last_checked) assert.match(faqs[0].a, /As of /);
+  }
+  const smith = vendors.find((v) => v.slug === 'smith-ai');
+  const ruby = vendors.find((v) => v.slug === 'ruby');
+  assert.match(vendorFaqs(smith, log.changes)[0].a, /\$150\/mo/);
+  assert.match(vendorFaqs(ruby, log.changes)[0].a, /\$255\/mo/);
 });
 
 test('missing fields are said to be unverified, not filled in', () => {

@@ -2,12 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import models from '../../data/cost-models.json';
 import vendors from '../../data/vendors.json';
-import { DEFAULT_INPUT, INDUSTRY_OPTIONS, linkVendorNames, quoteDirectory, quoteSummary, shownBill } from '../../lib/calculator.mjs';
+import { DEFAULT_INPUT, INDUSTRY_OPTIONS, calculatorAnswer, calculatorFaqs, linkVendorNames, quoteDirectory, quoteSummary, shownBill } from '../../lib/calculator.mjs';
 import { HIRE_OVERHEAD, HIRE_WAGE, hireQuote, hireSavingsCents, lowestReadyMonthly } from '../../lib/hire.mjs';
 import { formatUsd } from '../../lib/cost.mjs';
 import { formatDate } from '../../lib/stories.mjs';
 import { outboundLink, REFERRAL_NOTE } from '../../lib/outbound.mjs';
 import { hostLabel, shortDay } from '../../lib/source-label.mjs';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import Faq from '../../components/Faq.astro';
 import SetupNextStep from '../../components/SetupNextStep.astro';
 import { PAGE_UPDATED } from '../../lib/seo-files.mjs';
 const quote = quoteDirectory(vendors, models, DEFAULT_INPUT);
@@ -17,6 +19,7 @@ const hireGap = hireAi ? hireSavingsCents(hire.monthlyCents, hireAi.monthlyCents
 const wageTimesYear = (HIRE_WAGE.medianHourly * HIRE_WAGE.fullTimeHours).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 const description = 'Free calculator. Compare real AI receptionist prices from each company and see a monthly bill before you buy. No sign-up.';
 const pageUrl = new URL('/cost/calculator/', Astro.site).href;
+const calcFaqs = calculatorFaqs(quote);
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -29,6 +32,7 @@ const jsonld = {
         { '@type': 'ListItem', position: 3, name: 'Calculator', item: pageUrl },
       ],
     },
+    { '@type': 'FAQPage', mainEntity: calcFaqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
   ],
 };
 ---
@@ -43,6 +47,8 @@ const jsonld = {
         </ol>
       </nav>
       <h1>Calculate your monthly AI receptionist bill</h1>
+      <QuickAnswer text={calculatorAnswer(quote)} />
+      {quote.checked && <p class="byline">Last updated <time datetime={quote.checked}>{formatDate(quote.checked)}</time>.</p>}
       <p class="lead">Free calculator. Compare real prices and see a monthly bill before you buy. The table starts at 150 calls a month, 3 minutes each. For the AI receptionist pricing guide, start on the <a href="/cost/">cost page</a>. To compare with a person who answers the phone, see the <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost comparison</a>. For how companies charge, see the <a href="/cost/billing-models/">answering service cost per month by billing model</a>. <a href="/vendors/ruby/">Ruby</a>'s row is a live receptionist plan, not an AI plan. <a href="/vendors/bland-ai/">Bland AI</a> and <a href="/vendors/elevenlabs-ai-receptionist/">ElevenLabs</a> are platforms you build. <a href="/vendors/jobber-ai-receptionist/">Jobber</a> is an add-on.</p>
       <ul class="trust-chips"><li>Free, no sign-up</li><li>Real prices from each company</li><li>Rankings not for sale</li></ul>
       <p class="tool-line">Already paying for one? <a id="overpaying-link" href="/overpaying/">Compare what you pay with these plans</a>.</p>
@@ -194,6 +200,7 @@ const jsonld = {
       </table>
     </div>
     <p>Sourced figures about missed calls, with no typical cost invented, are on <a href="/cost/missed-call/">cost of a missed call</a>.</p>
+    <Faq items={calcFaqs} />
     <SetupNextStep source="cost_calculator" />
     <p>Plan-by-plan formulas, without picking one plan per vendor, are on the <a href="/cost/">cost method</a>.</p>
   </div>
