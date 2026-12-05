@@ -24,12 +24,12 @@ test('landing pages have distinct paths, titles, and search phrases', () => {
 
 test('Smith.ai at 50 calls matches the cost engine and uses the printed 150-call total', () => {
   const smith = models.providers.find((provider) => provider.slug === 'smith-ai');
-  const free = smith.plans.find((plan) => plan.id === 'free');
+  const basic = smith.plans.find((plan) => plan.id === 'basic');
   const band = smith.plans.find((plan) => plan.id === 'pro-150');
-  const estimate = estimatePlan({ ...free, unit: 'call' }, { calls: 50, durationMinutes: 3 });
+  const estimate = estimatePlan({ ...basic, unit: 'call' }, { calls: 50, durationMinutes: 3 });
   const page = pages.find((item) => item.path === '/cost/smith-ai/');
   const table = page.blocks.find((block) => block.type === 'table');
-  const row = table.rows.find((cells) => cells[1].text === 'Free');
+  const row = table.rows.find((cells) => cells[1].text === 'Basic');
   const money = formatUsd(estimate.scenarioCents);
   assert.ok(estimate.overageUnits > 0);
   assert.equal(row[2].text, `${money} (our calculation)`);

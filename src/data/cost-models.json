@@ -986,24 +986,24 @@
           "label": "smith.ai/pricing/ai-receptionist"
         }
       ],
-      "booking": "AI Scheduling (Calendly and more) is listed on the Free plan. Pro and Enterprise include everything in Free.",
+      "booking": "AI Scheduling (Calendly and more) is listed on the Basic plan. Pro and Custom include everything in Basic.",
       "transfer": "The FAQ says a call can be transferred to a live receptionist. The add-on price for that transfer is not on this pricing page, so it is not added.",
       "caveats": [
         "Billed per call, not per minute. The length you enter does not change these rows.",
         "Known spam numbers are filtered before answer and do not count. You can also remove up to 10% of calls as spam. This estimate does not subtract spam.",
         "The Pro card prints monthly totals of $150 for 75 calls, $270 for 150 calls, and $500 for 300 calls. Extra-call rates are printed beside those bands. A total that adds extra calls is our calculation from those printed rates.",
         "Cancelling needs 30 days' notice. The plan is month to month.",
-        "A setup fee is not printed on this pricing page. It is not treated as $0."
+        "The product page says no setup fees are included on every plan. The pricing page lists dedicated onboarding setup from $270/month on Pro. This calculator does not add a setup fee, and it does not treat setup as $0."
       ],
       "plans": [
         {
-          "id": "free",
-          "name": "Free",
-          "publishedMonthly": 0,
+          "id": "basic",
+          "name": "Basic",
+          "publishedMonthly": 50,
           "included": 25,
           "overage": 3,
           "setupFee": null,
-          "publishedLabel": "$0/month for 25 calls, then $3.00 per call"
+          "publishedLabel": "$50/month for 25 calls, then $3.00 per call"
         },
         {
           "id": "pro-75",
@@ -1044,7 +1044,7 @@
       ],
       "productKind": "ready",
       "bestFor": "Bills by the call",
-      "checked": "2026-11-22"
+      "checked": "2026-12-05"
     },
     {
       "id": "turnkey-dispatch",

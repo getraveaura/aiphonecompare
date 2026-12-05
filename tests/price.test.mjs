@@ -20,7 +20,7 @@ test('Viva AI sorts on its $349/mo base plan, not the $150 per-provider add-on',
 });
 
 test('other lowest monthly amounts are unchanged by the add-on rule', () => {
-  const expected = { 'smith-ai': 150, goodcall: 79, 'abby-connect': 164, oncrew: 49, upfirst: 20, agentzap: 109, 'elevenlabs-ai-receptionist': 0, serviceagent: 0 };
+  const expected = { 'smith-ai': 50, goodcall: 79, 'abby-connect': 164, oncrew: 49, upfirst: 20, agentzap: 109, 'elevenlabs-ai-receptionist': 0, serviceagent: 0 };
   for (const [slug, n] of Object.entries(expected)) {
     assert.equal(lowestMonthly(vendors.find((v) => v.slug === slug).starting_price), n, slug);
   }

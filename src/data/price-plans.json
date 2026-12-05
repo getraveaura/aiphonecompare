@@ -2,24 +2,24 @@
   "note": "Structured view of each vendor's starting_price text in vendors.json. 'basis' must equal that text exactly; if the text changes, update or remove the entry. Vendors not listed here are shown as the original text, split at semicolons.",
   "vendors": {
     "smith-ai": {
-      "basis": "Free AI plan (25 calls); AI paid from $150/mo; live agents from $300/mo",
-      "from": "$150/mo",
+      "basis": "AI Basic $50/mo for 25 calls, then $3.00/call; AI Pro from $150/mo; live agents from $300/mo",
+      "from": "$50/mo",
       "plans": [
         {
-          "name": "Free AI plan",
-          "price": "Free",
-          "includes": "25 calls"
+          "name": "AI Basic",
+          "price": "$50/mo",
+          "includes": "25 calls",
+          "extra": "then $3.00/call"
         },
         {
-          "name": "AI paid plan",
+          "name": "AI Pro",
           "price": "from $150/mo"
         },
         {
           "name": "Live agents",
           "price": "from $300/mo"
         }
-      ],
-      "headline": "Free plan · paid from $150/mo"
+      ]
     },
     "goodcall": {
       "basis": "Starter $79/mo for 100 unique customers, then 79¢ each; Growth $129/mo; Scale $299/mo",
