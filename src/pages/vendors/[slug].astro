@@ -19,7 +19,8 @@ import { linksForVendor } from '../../lib/landings.mjs';
 import { hasAlternativesPage, alternativesPath } from '../../lib/alternatives.mjs';
 import { vendorOffer } from '../../lib/schema.mjs';
 import { outboundLink, REFERRAL_NOTE } from '../../lib/outbound.mjs';
-import { vendorSummary, sourceLinks, articleNode, productNode, breadcrumbNode } from '../../lib/answers.mjs';
+import { vendorSummary, vendorFaqs, sourceLinks, articleNode, productNode, breadcrumbNode } from '../../lib/answers.mjs';
+import Faq from '../../components/Faq.astro';
 import DemoCall from '../../components/DemoCall.astro';
 import { demoCallFor, pageModified } from '../../lib/demo-calls.mjs';
 export function getStaticPaths(){ return data.map((v) => ({ params: { slug: v.slug }, props: { v } })); }
@@ -52,6 +53,7 @@ const catchSet = catchGroups(stories, { vendorSlug: v.slug });
 const priceChanges = priceLog.changes.filter((change) => change.vendorSlug === v.slug);
 const guides = linksForVendor(v.slug);
 const summary = vendorSummary(v, priceLog.changes);
+const faqs = vendorFaqs(v, priceLog.changes);
 const summarySources = sourceLinks(v.sources, 3);
 // Title and meta for these four pages lead with pricing. Dollar amounts appear
 // only when the same figure is already on this page and on the vendor's own
@@ -102,6 +104,7 @@ const jsonld = {
     webPage,
     articleNode({ url: pageUrl, headline: pageTitle, description, modified, citations: v.sources, site }),
     breadcrumbNode([['Home', site], ['Vendors', new URL('/vendors/', Astro.site).href], [v.name, pageUrl]]),
+    { '@type': 'FAQPage', mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
     ...(product ? [product] : []),
   ],
 };
@@ -178,6 +181,7 @@ const jsonld = {
     )}
     <SetupNextStep source={`vendor_${v.slug}`} />
     <Catches groups={catchSet} />
+    <Faq items={faqs} />
     <Checklist catches={vendorCatches} />
     <section>
       <h2 class="section-title">Sources</h2>

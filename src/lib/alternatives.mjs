@@ -201,9 +201,13 @@ export function buildBudget(amount, list = VENDORS, plans = PLANS) {
   const lowest = listed[0] || null;
   const latest = latestChecked(listed.map((r) => r.vendor));
   const cap = `${money(amount)}/mo`;
+  const checked = lowest?.vendor.last_checked ? formatDate(lowest.vendor.last_checked) : (latest ? formatDate(latest) : '');
+  const answer = lowest
+    ? `As of ${checked}, the cheapest AI answering service with a published monthly plan at or under ${cap} is **${lowest.status.display}** (${lowest.vendor.name}). **${listed.length}** services publish a starting plan in that range on their own website.`
+    : `As of ${checked}, no service in this directory publishes a monthly starting plan at or under ${cap} on its own website.`;
   const summary = [
-    `${listed.length} AI receptionists publish a starting plan at or under ${cap} on their own website.`,
-    ...(lowest ? [`The lowest monthly amount written in these listings is ${lowest.status.display}, for ${lowest.vendor.name}.`] : []),
+    ...(lowest ? [`Lowest published start: ${lowest.status.display} (${lowest.vendor.name}), checked ${formatDate(lowest.vendor.last_checked)}.`] : []),
+    `${listed.length} services publish a starting plan at or under ${cap} on their own website.`,
     ...(addons.length ? [`${plural(addons.length, 'more add-on')} at or under ${cap} ${addons.length === 1 ? 'needs' : 'need'} another paid plan from the same company.`] : []),
   ];
   const faqs = [
@@ -251,6 +255,7 @@ export function buildBudget(amount, list = VENDORS, plans = PLANS) {
       ? `Cheapest AI answering service: ${listed.length} plans at or under ${cap} on the company's own website, lowest first${lowest ? `, from ${lowest.status.display}` : ''}. Check dates on every card.`
       : `${listed.length} AI receptionists whose own website lists a starting plan at or under ${cap}, sorted by price${lowest ? `, from ${lowest.status.display}` : ''}. Sources and check dates on every listing. Rankings not for sale.`,
     summary,
+    answer,
     faqs,
     others,
     rule: [

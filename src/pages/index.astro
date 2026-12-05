@@ -17,8 +17,10 @@ import { priceChangeHeadline } from '../lib/price-changes.mjs';
 import { getLandings } from '../lib/landings.mjs';
 import { getBestGuides } from '../lib/best-guides.mjs';
 import QuickAnswer from '../components/QuickAnswer.astro';
+import Faq from '../components/Faq.astro';
 import KeyFindings from '../components/KeyFindings.astro';
-import { marketFindings, marketAnswer, marketFindingsList } from '../lib/quotable.mjs';
+import { marketFindings, marketAnswer, marketFindingsList, marketFaqs } from '../lib/quotable.mjs';
+import { REPORT_PATH } from '../lib/price-report.mjs';
 import { money } from '../lib/starting-price.mjs';
 const market = marketFindings();
 const c = (k) => data.filter((v) => v.industries.includes(k)).length;
@@ -48,20 +50,22 @@ const lastUpdated = data.map((vendor) => vendor.last_checked).filter(Boolean).so
 const guides = [...getBestGuides(), ...getLandings()];
 const guideGroups = [
   { title: 'Best for your business', items: guides.filter((g) => g.path.startsWith('/best/')), all: { href: '/best/', label: 'All industry guides' } },
-  { title: 'What it really costs', items: [{ path: '/cost/ai-vs-live-receptionist/', h1: 'AI vs live receptionist cost' }, ...guides.filter((g) => !g.path.startsWith('/best/') && !g.path.startsWith('/compare/'))], all: { href: '/cost/', label: 'All cost guides' } },
+  { title: 'What it really costs', items: [{ path: '/cost/ai-vs-live-receptionist/', h1: 'AI vs live receptionist cost' }, { path: REPORT_PATH, h1: 'November 2026 price report' }, ...guides.filter((g) => !g.path.startsWith('/best/') && !g.path.startsWith('/compare/'))], all: { href: '/cost/', label: 'All cost guides' } },
   { title: 'Side-by-side comparisons', items: guides.filter((g) => g.path.startsWith('/compare/')), all: { href: '/vendors/', label: 'All services' } },
 ].filter((g) => g.items.length);
+const homeFaqs = marketFaqs(market);
 const homeUrl = new URL('/', Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebPage', '@id': `${homeUrl}#webpage`, name: 'Compare AI phone answering services for small businesses', url: homeUrl, isPartOf: { '@id': `${homeUrl}#website` }, dateModified: lastUpdated },
     { '@type': 'ItemList', name: 'AI receptionists', dateModified: lastUpdated, itemListElement: data.map((v, i) => ({ '@type': 'ListItem', position: i + 1, name: v.name, url: new URL(`/vendors/${v.slug}/`, Astro.site).href })) },
+    { '@type': 'FAQPage', mainEntity: homeFaqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
   ],
 };
 const shortDate = (iso) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 ---
-<Base title="Compare AI phone answering services, with real prices" description={`Compare ${data.length} AI phone answering services for small businesses. Half start at ${money(market.median)}/mo or less. Prices come from each company's own website.`} jsonld={jsonld}>
+<Base title="Compare AI answering services, real prices" description={`Compare ${data.length} AI phone answering services for small businesses. Half start at ${money(market.median)}/mo or less. Prices come from each company's own website.`} jsonld={jsonld}>
   <section class="hero hero-home">
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -112,7 +116,7 @@ const shortDate = (iso) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', mo
         findings={[...marketFindingsList(market, { includeBills: false }), 'Worked monthly bills at 50, 150, and 300 calls are on the cost page.']}
         verified={market.latest}
         sources={[{ href: '/price-index/', label: 'aiphonecompare price index' }, { href: '/cost/', label: 'monthly cost guide' }]}
-        cite={{ title: 'Compare AI phone answering services, with real prices', url: 'https://aiphonecompare.com/', date: market.latest }}
+        cite={{ title: 'Compare AI answering services, real prices', url: 'https://aiphonecompare.com/', date: market.latest }}
       />
     </div>
   </section>
@@ -166,7 +170,12 @@ const shortDate = (iso) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', mo
           </li>
         ))}
       </ul>
-      <p class="index-link"><a href="/price-changes/">See every logged price change</a>, grouped by week. <a href="/price-changes/feed.xml">Subscribe by RSS</a>.</p>
+      <p class="index-link"><a href="/price-changes/">See every logged price change</a>, grouped by week. The <a href={REPORT_PATH}>November 2026 price report</a> is the summary you can cite. <a href="/price-changes/feed.xml">Subscribe by RSS</a>.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <Faq items={homeFaqs} />
     </div>
   </section>
   <section class="band" aria-labelledby="guides-heading">

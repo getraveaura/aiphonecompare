@@ -725,8 +725,10 @@ function missedCallPage({ stories }) {
       cell('Review analysis (Hire Bloom)'),
     ],
   ];
+  const asOfDate = selected.map((story) => sourceDate(story)).filter(Boolean).sort().at(-1) || '';
+  const asOf = asOfDate ? formatDate(asOfDate) : '';
   const answer = [
-    'This page does not publish a typical cost of a missed call. The figures below are only what the sourced stories on this site already state.',
+    `${asOf ? `As of ${asOf}, ` : ''}this page does not publish a typical cost of a missed call. Stories already on this site state $299 a month (a vendor podcast about Carolina Pines), about $300 a month (an LA dental write-up), and £199 a month then £1.20 per call, averaging £212 a month (a Kent heating firm).`,
     'To estimate revenue lost at your own shop, enter four numbers on the missed-call calculator. That calculator uses no industry averages.',
     'Vendor-published case studies and a vendor podcast are labeled in the source column. Where a source states no price, the cell says "Not stated". Pound figures are left in pounds; they are not converted to dollars.',
   ];
@@ -768,7 +770,7 @@ function missedCallPage({ stories }) {
     topic: 'missed-call',
     path: '/cost/missed-call/',
     phrase: 'cost of a missed call',
-    title: 'Cost of a missed call, from sourced stories',
+    title: 'Missed-call cost, from real stories',
     h1: 'Cost of a missed call, from sourced stories',
     description: 'Sourced missed-call stories, with the figures each source states. No typical cost is invented. Use the calculator with your own numbers.',
     date: selected.map((story) => sourceDate(story)).filter(Boolean).sort().at(-1) || '',

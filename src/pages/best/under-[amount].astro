@@ -6,10 +6,12 @@ import AnswerSummary from '../../components/AnswerSummary.astro';
 import NextSteps from '../../components/NextSteps.astro';
 import AltCards from '../../components/AltCards.astro';
 import Faq from '../../components/Faq.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
 import AuditCta from '../../components/AuditCta.astro';
 import SetupNextStep from '../../components/SetupNextStep.astro';
 import { BUDGETS, buildBudget, getAlternatives, ALTERNATIVES_INDEX } from '../../lib/alternatives.mjs';
 import { articleNode, breadcrumbNode } from '../../lib/answers.mjs';
+import { formatDate } from '../../lib/stories.mjs';
 import { comparisonGraph } from '../../lib/schema.mjs';
 import models from '../../data/cost-models.json';
 import { DFY_PATH } from '../../lib/offers.mjs';
@@ -44,6 +46,8 @@ const jsonld = {
       </nav>
       <p class="industry-kicker">By budget</p>
       <h1>{page.h1}</h1>
+      <QuickAnswer text={page.answer} />
+      {page.latest && <p class="byline">Newest check on this list <time datetime={page.latest}>{formatDate(page.latest)}</time>.</p>}
       <PlainIntro source={page.path} text={page.amount === 50
         ? 'The cheapest AI answering service on this list is the one with the lowest monthly plan printed on the company’s own website. A low start is not always a low bill.'
         : `AI phone answering services whose own website lists a plan at or under ${page.cap}, cheapest first.`} />
