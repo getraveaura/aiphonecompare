@@ -429,6 +429,12 @@
 .trust-chips li { position: relative; padding-left: 1.15rem; margin: 0; }
 .trust-chips li::before { content: "✓"; position: absolute; left: 0; color: var(--pine); font-weight: 600; }
 @media (max-width: 560px) { .plain-intro-cta .btn { flex: 1 1 100%; justify-content: center; } }
+.page-intro.guide-read .cta .btn,
+.guide-copy .cta .btn { flex: 1 1 0; justify-content: center; }
+@media (max-width: 640px) {
+  .page-intro.guide-read .cta .btn,
+  .guide-copy .cta .btn { flex: 1 1 100%; }
+}
 
 .plain-glossary { margin: 0 0 1.5rem; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; max-width: 52rem; }
 .plain-glossary summary { cursor: pointer; font-weight: 600; color: var(--pine); }
