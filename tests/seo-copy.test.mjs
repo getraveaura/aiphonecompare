@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import data from '../src/data/vendors.json' with { type: 'json' };
-import { costAnswer, marketFindings } from '../src/lib/quotable.mjs';
+import { costAnswer, marketFindings, sbRangeText } from '../src/lib/quotable.mjs';
 import { money } from '../src/lib/starting-price.mjs';
 
 const read = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -12,8 +12,8 @@ test('Keragon, Arini, Peerlogic and Rondah titles and metas lead with pricing', 
   const src = read('src/pages/vendors/[slug].astro');
   const pages = [
     {
-      title: 'Keragon Pricing (2026): Plans & Reviews',
-      description: "Keragon pricing starts at $99 a month on a yearly plan, or $149 a month paid monthly, on Keragon's pricing page. See plans, reviews and alternatives.",
+      title: 'Keragon pricing: $99/mo or $149/mo',
+      description: "Keragon pricing is $99/mo billed annually, or $149/mo billed monthly, on Keragon's pricing page. See plans, reviews and alternatives.",
     },
     {
       title: 'Arini Pricing (2026): Plans & Reviews',
@@ -33,10 +33,14 @@ test('Keragon, Arini, Peerlogic and Rondah titles and metas lead with pricing', 
     assert.ok(src.includes(page.description), page.description);
     assert.ok((page.title + BRAND).length <= 60, `${page.title + BRAND} is ${(page.title + BRAND).length}`);
     assert.ok(page.description.length <= 155, `${page.description.length}: ${page.description}`);
-    assert.match(page.title, /Pricing/);
+    assert.match(page.title, /pricing/i);
     assert.match(page.description, /pricing/);
     assert.match(page.description, /reviews and alternatives|reviews and dental alternatives/);
   }
+  assert.match(pages[0].title, /^Keragon pricing/);
+  assert.match(pages[0].description, /^Keragon pricing/);
+  assert.match(pages[0].description, /\$99\/mo/);
+  assert.match(pages[0].description, /\$149\/mo/);
   assert.doesNotMatch(pages[1].description, /\$/);
   assert.match(pages[3].description, /\$750/);
   assert.doesNotMatch(pages[3].description, /Custom quote/);
@@ -55,10 +59,30 @@ test('the cost page title, heading and opening answer name cost and pricing', ()
   assert.match(answer, /150 calls of 3 minutes/);
 });
 
-test('the calculator links in the page body to the live-receptionist comparison', () => {
+test('the calculator title, heading and meta match receptionist cost queries', () => {
   const page = read('src/pages/cost/calculator.astro');
+  const title = page.match(/const pageTitle = '([^']+)'/)[1];
+  const heading = page.match(/const heading = '([^']+)'/)[1];
+  const description = page.match(/const description = '([^']+)'/)[1];
+  assert.equal(title, 'AI receptionist cost calculator');
+  assert.equal(heading, 'AI receptionist cost and pricing');
+  assert.match(description, /AI receptionist pricing/);
+  assert.match(description, /AI answering service cost/);
+  assert.match(description, /AI receptionist cost/);
+  assert.ok((title + BRAND).length <= 60, `${title + BRAND} is ${(title + BRAND).length}`);
+  assert.ok(description.length <= 155, `${description.length}: ${description}`);
+  assert.match(page, /<h1>\{heading\}<\/h1>/);
+  assert.match(page, /title=\{pageTitle\}/);
   const lead = page.slice(page.indexOf('<p class="lead">'), page.indexOf('</p>', page.indexOf('<p class="lead">')));
+  assert.match(lead, /How much does an AI receptionist cost\?/);
+  assert.match(lead, /<a href="\/cost\/">cost page<\/a>/);
   assert.match(lead, /<a href="\/cost\/ai-vs-live-receptionist\/">AI vs live receptionist cost comparison<\/a>/);
+  assert.match(lead, /<a href="\/cost\/billing-models\/">answering service cost per month by billing model<\/a>/);
+  assert.match(lead, /\{costRange\}/);
+  assert.match(lead, /\{liveRange\}/);
+  assert.equal(sbRangeText(marketFindings()), '$99 to $523 a month');
+  assert.match(page, /const liveRange = '\$1,347\.75 to \$1,680'/);
+  assert.match(read('src/pages/cost/ai-vs-live-receptionist.astro'), /\$1,347\.75–\$1,680/);
 });
 
 test('the homepage cost blurb links to /cost/ and the title, heading and meta do not target that query', () => {
