@@ -249,7 +249,7 @@ const jsonld = {
       <p class="lead">We compare AI phone receptionists for small businesses. On Saturday night, 5 December 2026, we called the public demo lines we could verify on each company's own website.</p>
       <p class="lead">Each call was a test for aiphonecompare.com. We said so when we were asked. We used the same five checks on every line: book a time, mention something urgent, ask a price, ask for a person, and try a little Spanish.</p>
       <p class="lead">This is not a lab study, and it is not a ranking you should buy from alone.</p>
-      <ul>
+      <ul class="questions">
         {limits.map((item) => <li>{item}</li>)}
       </ul>
     </div>
@@ -264,7 +264,7 @@ const jsonld = {
       <p>Two calls did not finish. <a href="#oncrew">OnCrew</a> hung up before we had a transcript. <a href="#after-hours-ai">After Hours AI</a> went silent for about 58 minutes after saying it was checking on a time, then hung up. A real caller would not have waited that long.</p>
     </section>
 
-    <section id="calls" aria-labelledby="calls-heading">
+    <section class="wide" id="calls" aria-labelledby="calls-heading">
       <h2 id="calls-heading">The calls, one card each</h2>
       <p class="price-cards-caption" id="calls-caption">Saturday night, 5 December 2026. Times are Pacific. Not a ranking.</p>
       <ul class="link-chips" aria-label="Jump to a call">
@@ -273,7 +273,7 @@ const jsonld = {
           return <li><a href={`#${row.id}`}>{row.name}</a></li>;
         })}
       </ul>
-      <ul class="lang-list" role="list" aria-labelledby="calls-caption">
+      <ul class="lang-list cols-2" role="list" aria-labelledby="calls-caption">
         {calls.map((call) => {
           const row = bySlug[call.slug];
           return (
