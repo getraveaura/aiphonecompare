@@ -201,8 +201,8 @@
     {
       "slug": "upfirst",
       "name": "Upfirst",
-      "starting_price": "Starter $24.95/mo billed monthly for 30 calls ($20/mo billed annually)",
-      "last_checked": "2026-11-30",
+      "starting_price": "Starter $24.95/mo billed monthly for 30 calls ($20/mo billed annually), then $1.50 per extra call",
+      "last_checked": "2026-12-05",
       "source": "https://upfirst.ai/pricing"
     },
     {

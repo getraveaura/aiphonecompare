@@ -23,10 +23,12 @@ import { vendorSummary, vendorFaqs, sourceLinks, articleNode, productNode, bread
 import Faq from '../../components/Faq.astro';
 import DemoCall from '../../components/DemoCall.astro';
 import { demoCallFor, pageModified } from '../../lib/demo-calls.mjs';
+import { demoCallTestFor } from '../../lib/demo-call-test.mjs';
 import { multilingualSlugs } from '../../lib/multilingual.mjs';
 export function getStaticPaths(){ return data.map((v) => ({ params: { slug: v.slug }, props: { v } })); }
 const { v } = Astro.props;
 const call = demoCallFor(v.slug);
+const laterCall = demoCallTestFor(v.slug);
 const modified = pageModified(v.last_checked, call?.date);
 const shortUrl = (href) => { try { const u = new URL(href); return `${u.hostname.replace(/^www\./, '')}${u.pathname === '/' ? '' : u.pathname.replace(/\/$/, '')}`; } catch { return href; } };
 const industryLabel = { dental: 'Dental', legal: 'Legal', plumbing: 'Plumbing', medical: 'Medical', chiropractic: 'Chiropractic', property: 'Property management', auto: 'Auto repair', salon: 'Salons', therapy: 'Therapy', general: 'General' };
@@ -170,6 +172,9 @@ const jsonld = {
       </p>
     )}
     <DemoCall slug={v.slug} name={v.name} />
+    {laterCall && (
+      <p>On Saturday night, 5 December 2026, we called this public line and wrote down what happened. <a href={`/demo-call-test/#${laterCall.id}`}>Read that call</a>.</p>
+    )}
     <section aria-labelledby="price-changes-heading">
       <h2 id="price-changes-heading" class="section-title">Price changes</h2>
       {priceChanges.length ? priceChanges.map((change) => (

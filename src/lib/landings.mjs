@@ -973,7 +973,7 @@ export function buildLandings(data) {
       models, vendors, pair: 'dialzara-vs-upfirst', slugs: ['dialzara', 'upfirst'],
       h1: 'Dialzara vs Upfirst', phrase: 'dialzara vs upfirst',
       description: 'Dialzara vs Upfirst from sourced starting prices and published plans at 50, 150, and 300 calls.',
-      scope: 'Dialzara and Upfirst are both in the directory and in our cost calculator. Dialzara records plans from $29/mo for 60 minutes. Upfirst records Starter at $24.95/mo billed monthly for 30 calls ($20/mo billed annually). Dialzara bills by the minute. Upfirst bills by the call. A total that adds printed extra use is our calculation from those rates.',
+      scope: 'Dialzara and Upfirst are both in the directory and in our cost calculator. Dialzara records plans from $29/mo for 60 minutes. Upfirst records Starter at $24.95/mo billed monthly for 30 calls ($20/mo billed annually), then $1.50 per extra call. Dialzara bills by the minute. Upfirst bills by the call. A total that adds printed extra use is our calculation from those rates.',
     }),
     hiddenFeesPage({ models, stories }),
     worthPage({ stories }),

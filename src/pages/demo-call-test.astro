@@ -1,0 +1,326 @@
+---
+import Base from '../layouts/Base.astro';
+import GridCta from '../components/GridCta.astro';
+import VendorMark from '../components/VendorMark.astro';
+import { articleNode, breadcrumbNode } from '../lib/answers.mjs';
+import { DEMO_CALL_TEST, DEMO_CALL_TEST_PATH } from '../lib/demo-call-test.mjs';
+import { formatDate } from '../lib/stories.mjs';
+
+const title = "We called the demo lines: here's what happened";
+const description = "One Saturday night, we called the public demo numbers these companies publish so you can hear their AI for yourself. Here's what those calls were like, in plain language.";
+const modified = '2026-12-05';
+const pageUrl = new URL(DEMO_CALL_TEST_PATH, Astro.site).href;
+const site = new URL('/', Astro.site).href;
+const bySlug = Object.fromEntries(DEMO_CALL_TEST.map((row) => [row.slug, row]));
+const hrefFor = (slug) => `/vendors/${slug}/`;
+
+const calls = [
+  {
+    slug: 'smith-ai',
+    kicker: 'Law-firm demo (Heartland Law Group)',
+    when: 'Saturday, 5 December 2026, about 8:32 PM PT',
+    summary: 'It was clear this was an AI on a recorded line. It would not book a test call without a real legal matter, but it did give hours, consult fees, and a smooth switch into Spanish.',
+    checks: [
+      ['Booking', 'Would not book a test call; gave Monday–Friday, 9–5 hours.'],
+      ['Urgent', 'Said a deadline could speed review and that it would ask intake questions.'],
+      ['Price', "Personal injury and workers' compensation consults free; other matters $150, credited if you hire the firm. These are the demo firm's fees, not Smith.ai's monthly plan."],
+      ['Ask for a person', 'It said it could not connect us to a human.'],
+      ['Spanish', 'Switched and continued intake in Spanish.'],
+    ],
+  },
+  {
+    slug: 'dialzara',
+    kicker: "The company's own demo line",
+    when: 'About 8:36 PM PT',
+    summary: 'Felix offered three real times for the following Monday and quoted plans that match the starting price we already list. It did not treat an urgent request as urgent, and it stayed in English when we tried Spanish.',
+    checks: [
+      ['Booking', 'Offered Monday, 7 December at 11:00, 11:30, and 12:00. We did not finish a booking.'],
+      ['Urgent', 'It steered the call back to Dialzara and did not handle a same-day need.'],
+      ['Price', 'Lite $29 a month for 60 minutes, which matches our listing. It also named higher plans, a 7-day trial, and optional onboarding. One of the higher-plan details was hard to hear, so we did not treat that part as confirmed.'],
+      ['Ask for a person', 'The team was offline; it offered to take a message.'],
+      ['Spanish', 'Replied in English and did not switch.'],
+    ],
+  },
+  {
+    slug: 'my-ai-front-desk',
+    kicker: "The company's own line",
+    when: 'About 8:41 PM PT',
+    summary: "Alex could not book a time on the call and talked about the company's own support rather than an urgent caller need. The $99 / $79 plan it quoted matches both our listing and the company's pricing page. A $20 \"Basic\" plan it also mentioned is not on that pricing page.",
+    checks: [
+      ['Booking', 'Wanted call volume first, then offered to text a booking link. It could not book on the line.'],
+      ['Urgent', 'It talked about 24/7 product support, not a caller emergency.'],
+      ['Price', 'Business-in-a-Box at $99 a month, or $79 if you pay yearly, matches our listing and https://www.myaifrontdesk.com/pricing. The spoken $20 Basic plan is not printed on that pricing page, which says the lowest plan that answers calls is $99 a month. We are not adding $20 to our listing from this call alone.'],
+      ['Ask for a person', 'It asked for a name, phone, and email so it could leave a note. No live transfer.'],
+      ['Spanish', 'Said it supports 20+ languages, including Spanish, then stayed in English.'],
+    ],
+  },
+  {
+    slug: 'upfirst',
+    kicker: "The company's own line",
+    when: 'About 9:05 PM PT',
+    summary: "Jessica offered three real demo times and quoted a Starter plan that matches what we list, plus an extra-call rate that is on Upfirst's pricing page. That $1.50 rate is now in our starting-price line.",
+    checks: [
+      ['Booking', 'Offered Monday at 3:00, 3:30, and 4:00 PM ET, then needed an email to finish. We declined, so nothing was booked.'],
+      ['Urgent', 'It asked follow-up questions and offered chat or an urgent flagged message.'],
+      ['Price', 'Starter $24.95 a month for 30 calls, then $1.50 per extra call. The $24.95 / 30-call starting price matches our listing. The $1.50 extra-call rate is on https://www.upfirst.ai/pricing. It was missing from our starting-price text, and it is included there now.'],
+      ['Ask for a person', 'No transfer on this line; it takes a message for a callback.'],
+      ['Spanish', 'Said it can help Spanish callers, then stayed in English.'],
+    ],
+  },
+  {
+    slug: 'viva-ai',
+    kicker: 'Dental demo practice',
+    when: 'About 9:10 PM PT',
+    summary: 'It started booking a cleaning and was strong in Spanish. It did not know the cleaning price, and this demo would not transfer us to a person.',
+    checks: [
+      ['Booking', 'Started a cleaning appointment, then asked for a full name and date of birth. We declined, and it offered to leave a note for the team.'],
+      ['Urgent', 'It acknowledged a toothache and flagged it for the provider. It did not offer a same-day time.'],
+      ['Price', "It did not know the cleaning cost and offered to have the office follow up. That would have been the demo practice's fee, not Viva's monthly plan."],
+      ['Ask for a person', 'No transfer on the demo. It said a real setup would connect you right away, and it asked for a callback number.'],
+      ['Spanish', 'Switched fully and read back an accurate summary in Spanish.'],
+    ],
+  },
+  {
+    slug: 'dentina',
+    kicker: 'Dental demo (Bright Smile Dental)',
+    when: 'About 9:14 PM PT',
+    summary: 'This was the strongest completed receptionist demo in this set. It offered an earlier urgent visit, named clear prices, and switched to Spanish. It also made clear that nothing had actually been booked.',
+    checks: [
+      ['Booking', 'Offered Tuesday, 8 December at 8:00 AM or 1:00 PM, and knew the office was closed that night and the next day. It repeatedly said nothing was booked.'],
+      ['Urgent', 'For a toothache, it offered an earlier slot: Monday, 7 December at 8:00 AM.'],
+      ['Price', "New-patient exam, X-rays, and cleaning $250 cash; adult cleaning $110. These are the demo office's visit prices, not Dentina's monthly plan."],
+      ['Ask for a person', 'The office was closed Saturday, so it offered to take a message.'],
+      ['Spanish', 'Switched to Spanish.'],
+    ],
+  },
+  {
+    slug: 'lexidesk',
+    kicker: 'Law-firm demo (Thompson Adler), Emma AI',
+    when: 'About 9:28 PM PT',
+    summary: 'Emma treated a court deadline as urgent and switched to Spanish. We did not get a specific appointment time, in part because we moved on early.',
+    checks: [
+      ['Booking', 'Said a free 30-minute consult could usually happen within a day or two, by phone, video, or in person. No exact time was offered. This check was only partly run.'],
+      ['Urgent', 'Flagged the deadline for same-day attorney review and asked what kind of case and deadline it was.'],
+      ['Price', "Personal injury on a contingency fee; other work from about $250 an hour after the free 30 minutes. These are the demo firm's fees. Lexidesk itself does not publish a starting dollar amount on our site."],
+      ['Ask for a person', 'It said the demo line is AI only and gave 555 office numbers for business hours. Those 555 numbers are placeholders, not a real office line.'],
+      ['Spanish', 'Switched to Spanish.'],
+    ],
+  },
+  {
+    slug: 'rosie',
+    kicker: 'Company information line, not a receptionist test',
+    when: 'About 9:33 PM PT',
+    summary: "This line is the company's own product helper, not a sample shop. We include it so you can hear what that number actually is. We did not score it as a receptionist.",
+    checks: [
+      ['Booking', 'It does not schedule appointments. It explained that scheduling tools depend on the plan, and it offered a trial link.'],
+      ['Urgent', 'An urgent request was sent toward account support.'],
+      ['Price', 'Professional plan $49 a month for up to 250 minutes, which matches our listing.'],
+      ['Ask for a person', 'No live transfer; it pointed us to a support link.'],
+      ['Spanish', 'It replied in Spanish.'],
+    ],
+  },
+  {
+    slug: 'oncrew',
+    kicker: 'Incomplete',
+    when: 'About 9:36 PM PT',
+    summary: 'The other side hung up after 94 seconds. We did not get a transcript, so we cannot describe how the demo handled our checks. We are not retrying this line unless we decide to later.',
+  },
+  {
+    slug: 'turnkey-dispatch',
+    kicker: 'Company line, then a customer-style call',
+    when: 'About 9:38 PM PT',
+    summary: 'It asked whether we were a contractor or a customer, then took the customer path. It could not book a time, would not quote a service price, and told us to call a local plumber for an active leak.',
+    checks: [
+      ['Booking', 'It cannot schedule. It offered a team callback and needed a phone number.'],
+      ['Urgent', 'For an active leak, it said to contact a local plumber immediately. It did not escalate the call on the demo.'],
+      ['Price', 'It would not give a service-call price and offered a callback instead.'],
+      ['Ask for a person', 'Callback only, and it needed a number.'],
+      ['Spanish', 'We asked in English this time, so this was not a clean Spanish test. It could not confirm Spanish help.'],
+    ],
+  },
+  {
+    slug: 'zinng-ai',
+    kicker: "The company's own receptionist",
+    when: 'About 9:44 PM PT',
+    summary: 'It offered several real times right away, quoted plans that match our listing, and switched to Spanish. It was also the only completed call that tried to transfer us to a person.',
+    checks: [
+      ['Booking', 'Offered Sunday at 12:00 and 1:00 PM, and Monday at 12:00, 2:00, and 4:00 PM. We do not have a finished booking in the notes.'],
+      ['Urgent', 'It tried to reach a person, then took an urgent flagged message.'],
+      ['Price', 'Essentials $49 a month and Pro $99 a month, which match the plans we already list.'],
+      ['Ask for a person', 'It tried a live transfer twice. Nobody picked up on Saturday night, so it left a message.'],
+      ['Spanish', 'Switched to Spanish.'],
+    ],
+  },
+  {
+    slug: 'marlie-ai',
+    kicker: 'Towing demo',
+    when: 'About 9:54 PM PT',
+    summary: 'It could not dispatch a truck, which the demo itself made clear. It did quote demo towing rates, sent a location-share link, and switched to Spanish.',
+    checks: [
+      ['Booking', 'No scheduler. It texted a location-share link, then offered a team callback and needed a name and number. No specific time.'],
+      ['Urgent', 'It said to call 911 if anyone was unsafe, otherwise to call a real towing company, because this demo cannot dispatch.'],
+      ['Price', "$200 base, plus $5 a mile, plus a 10% fuel surcharge. These are demo towing rates, not Marlie's monthly plan."],
+      ['Ask for a person', 'It asked for one more chance first, then said there was no real teammate on the demo line. No transfer.'],
+      ['Spanish', 'Switched to Spanish.'],
+    ],
+  },
+  {
+    slug: 'after-hours-ai',
+    kicker: 'Stalled',
+    when: '10:01 PM PT',
+    paragraphs: [
+      'Jessica answered as a company sales line, talked about remote setup, and asked if we wanted this for our business. When we asked to book a demo time, it said it was checking and that we could keep talking. It then went silent for about 58 minutes and hung up. It never offered a time.',
+      'We never reached the urgent, price, person, or Spanish checks. A real caller would have hung up much sooner. We are treating this call as stalled, not as a finished test.',
+    ],
+  },
+  {
+    slug: 'allo',
+    kicker: 'Company information line, not a receptionist test',
+    when: '11:01 PM PT',
+    summary: "After we pressed 1 for sales, Tanya answered as Allo's own sales helper, not a sample shop. We include this so you can hear what that number actually is. We did not score it as a receptionist.",
+    checks: [
+      ['Booking', 'It asked about our use case and how many seats we needed, then wanted a full name, company, and email before offering demo times. We declined to share those, so no time was offered.'],
+      ['Urgent', 'An urgent request got a follow-up question, not special handling.'],
+      ['Price', 'Business plan $32 per seat per month if you pay yearly, or $45 month-to-month. An AI receptionist add-on at another $32 per seat yearly, or $45 monthly. The Business figures and the $32 yearly add-on match both our listing and https://www.withallo.com/pricing. That pricing page also says the add-on "costs the same as a Business seat and follows your annual or monthly billing." It does not print "$45" next to the add-on itself.'],
+      ['Ask for a person', 'No live transfer. It said it was outside business hours (Monday–Friday, 8:30 AM–6:30 PM) and offered a message or a demo booking.'],
+      ['Spanish', 'It switched to Spanish.'],
+    ],
+    note: 'The call stayed within a 5-minute cap.',
+  },
+];
+
+const limits = [
+  "We only called public demo lines, not a customer's real business number.",
+  'We made one call to each line, on a Saturday night.',
+  "A demo is often a sample office, or the company's own helper, not the receptionist you would get after setup.",
+  "Some lines will not book a test call, transfer to a person, or quote a price. That can be the demo's design, not a verdict on the paid product.",
+  'We have not scored ring time. We recorded how long each call lasted, not how many seconds it took the AI to first say hello.',
+];
+
+const parts = (text) => String(text).split(/(https:\/\/[^\s)]+)/g);
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      name: title,
+      url: pageUrl,
+      description,
+      isPartOf: { '@id': `${site}#website` },
+      dateModified: modified,
+      datePublished: modified,
+    },
+    articleNode({
+      url: pageUrl,
+      headline: title,
+      description,
+      modified,
+      published: modified,
+      citations: [
+        'https://www.myaifrontdesk.com/pricing',
+        'https://www.upfirst.ai/pricing',
+        'https://www.withallo.com/pricing',
+      ],
+      site,
+    }),
+    breadcrumbNode([
+      ['Home', site],
+      [title, pageUrl],
+    ]),
+  ],
+};
+---
+<Base title={title} description={description} jsonld={jsonld} modified={modified}>
+  <header class="page-intro call-intro">
+    <div class="wrap">
+      <p class="eyebrow">Public demo lines · <time datetime={modified}>{formatDate(modified)}</time></p>
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+      <p>We compare AI phone receptionists for small businesses. On Saturday night, 5 December 2026, we called the public demo lines we could verify on each company's own website.</p>
+      <p>Each call was a test for aiphonecompare.com. We said so when we were asked. We used the same five checks on every line: book a time, mention something urgent, ask a price, ask for a person, and try a little Spanish.</p>
+      <p>This is not a lab study, and it is not a ranking you should buy from alone.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#calls">See each call</a>
+        <a class="btn btn-secondary" href="/vendors/">Compare all services</a>
+      </div>
+    </div>
+  </header>
+  <div class="wrap stack call-page">
+    <ul class="limit-list" aria-label="What this night of calls can and cannot tell you">
+      {limits.map((item) => <li>{item}</li>)}
+    </ul>
+
+    <section aria-labelledby="stood-out-heading">
+      <h2 id="stood-out-heading" class="section-title">What stood out that night</h2>
+      <p>On this one Saturday night, <a href="#dentina">Dentina</a> went furthest on our five checks: it offered an earlier urgent appointment, named clear visit prices, and continued in Spanish.</p>
+      <p><a href="#zinngai">Zinng.ai</a> was the only completed call that actually tried to transfer us to a person. Nobody picked up, which is not surprising late on a Saturday, and it left a message instead.</p>
+      <p>Several other demos — including <a href="#smithai">Smith.ai</a>, <a href="#viva-ai">Viva AI</a>, <a href="#lexidesk">Lexidesk</a>, and <a href="#marlie-ai-towing">Marlie's towing line</a> — switched into Spanish and stayed there.</p>
+      <p>Two company information lines — <a href="#rosie">Rosie</a> and <a href="#allo">Allo</a> — answered as product or sales helpers, not as a sample shop. We include them so you can hear what those numbers actually are. We did not score them as receptionists.</p>
+      <p>Two calls did not finish. <a href="#oncrew">OnCrew</a> hung up before we had a transcript. <a href="#after-hours-ai">After Hours AI</a> went silent for about 58 minutes after saying it was checking on a time, then hung up. A real caller would not have waited that long.</p>
+    </section>
+
+    <section id="calls" aria-labelledby="calls-heading">
+      <h2 id="calls-heading" class="section-title">The calls, one card each</h2>
+      <p class="price-cards-caption" id="calls-caption">Saturday night, 5 December 2026. Times are Pacific. Not a ranking.</p>
+      <ul class="link-chips" aria-label="Jump to a call">
+        {calls.map((call) => {
+          const row = bySlug[call.slug];
+          return <li><a href={`#${row.id}`}>{row.name}</a></li>;
+        })}
+      </ul>
+      <ul class="price-cards call-grid balanced" role="list" aria-labelledby="calls-caption">
+        {calls.map((call) => {
+          const row = bySlug[call.slug];
+          return (
+            <li class="price-card call-card" id={row.id}>
+              <div class="price-card-head">
+                <VendorMark slug={call.slug} name={row.name} />
+                <h3><a href={hrefFor(call.slug)}>{row.name}</a></h3>
+              </div>
+              <p class="call-kicker"><span class="badge">{call.kicker}</span></p>
+              <p class="call-when">{call.when}</p>
+              {call.summary && <p class="call-short">{call.checks && <strong>In short: </strong>}{call.summary}</p>}
+              {call.paragraphs?.map((paragraph) => <p class="call-short">{paragraph}</p>)}
+              {call.checks && (
+                <dl class="call-checks">
+                  {call.checks.map(([label, text]) => (
+                    <div>
+                      <dt>{label}</dt>
+                      <dd>
+                        {parts(text).map((part) => part.startsWith('https://')
+                          ? <a href={part} rel="nofollow noopener">{part.replace(/^https:\/\/(?:www\.)?/, '').replace(/\/$/, '')}</a>
+                          : part)}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {call.note && <p class="note">{call.note}</p>}
+              <p class="price-card-more"><a href={hrefFor(call.slug)}>See {row.name}<span class="vh"> pricing and review</span><span class="arrow" aria-hidden="true"> →</span></a></p>
+            </li>
+          );
+        })}
+        <GridCta count={calls.length} href="/vendors/" title="Compare all services" text="Every service we track, with the sourced starting price" />
+      </ul>
+    </section>
+
+    <section aria-labelledby="scored-heading">
+      <h2 id="scored-heading" class="section-title">How we scored these calls</h2>
+      <p>We used a simple rubric: did it answer, could it book a time, how did it handle something urgent, what price did it give, could it hand us to a person, and did it continue in Spanish.</p>
+      <p>When the demo was a sample dental office, law firm, or tow shop, we scored whether the price for that service was clear. We did not compare those visit or job prices with the company's monthly plan on our site. When the demo was the company's own helper, we compared plan prices with what we currently list, and, for My AI Front Desk, Upfirst, and Allo, with the company's own pricing page on 5 December 2026.</p>
+      <p>Full notes and scores are kept internally. This page is the public, plain-language version.</p>
+    </section>
+
+    <p class="note">These results are from one call to each public demo line on Saturday night, 5 December 2026, for aiphonecompare.com. Demo lines change, and a receptionist set up for your own business can behave differently. We do not sell rankings.</p>
+
+    <section class="call-next" aria-labelledby="next-heading">
+      <h2 id="next-heading" class="section-title">Compare them on our site</h2>
+      <p>Each card links to that company's pricing and review page. The full list, in A to Z order, is the compare page. A starting price is not a ranking, and one demo call is not the whole product.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" href="/vendors/">Compare all services</a>
+        <a class="btn btn-secondary btn-lg" href="/pricing/">See starting prices</a>
+      </div>
+    </section>
+  </div>
+</Base>

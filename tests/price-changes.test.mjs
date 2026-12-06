@@ -11,7 +11,7 @@ import { renderPriceFeed } from '../src/lib/feed.mjs';
 const log = JSON.parse(fs.readFileSync('src/data/price-changes.json', 'utf8'));
 
 test('headlines are the first sentence of each logged summary, nothing added', () => {
-  assert.equal(log.changes.length, 16);
+  assert.equal(log.changes.length, 17);
   for (const change of log.changes) {
     const headline = priceChangeHeadline(change);
     assert.equal(headline, firstSentence(change.summary));
@@ -34,6 +34,7 @@ test('logged changes are grouped by week, with the first four in 9–15 November
   assert.equal(weeks[0].isThisWeek, false);
   assert.deepEqual(weeks[0].changes.map((c) => c.id), [
     'smith-ai-basic-plan-50',
+    'upfirst-extra-call-rate',
     'callpad-starting-price-150',
     'callflo-app-subscription-dec-2026',
     'ruby-call-bundles-dec-2026',
