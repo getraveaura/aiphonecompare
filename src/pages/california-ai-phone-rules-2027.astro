@@ -1,0 +1,318 @@
+---
+import Base from '../layouts/Base.astro';
+import { articleNode, breadcrumbNode } from '../lib/answers.mjs';
+
+const title = "California's 2027 AI phone rules: what small businesses should know";
+const description = "California's new 2027 customer-service AI law is aimed at companies with more than $500 million in national revenue. Here's what that means if you use an AI receptionist, and what already applies in health and law. This is not legal advice.";
+const published = '2026-12-06';
+const path = '/california-ai-phone-rules-2027/';
+const pageUrl = new URL(path, Astro.site).href;
+const site = new URL('/', Astro.site).href;
+const ext = (href) => href;
+
+const faqs = [
+  {
+    q: 'Does AB 1609 apply to my small business?',
+    a: 'Only if the business is a private company with more than $500 million in gross annual revenue nationally that serves California customers, as that chapter defines those terms. Most small local businesses are outside that definition. This is not a determination about your company.',
+  },
+  {
+    q: 'Do I have to tell callers they are speaking with AI?',
+    a: 'Under AB 1609, a covered large business may not present a customer-service chatbot as a human, and it must give a clear disclosure in the same medium if a reasonable person would likely think the bot is a person. Smaller businesses are not under that chapter, but it is still a clear, caller-friendly practice. Health entities already covered by the 2025 rule have a more specific audio-disclaimer duty for generative-AI communications about a patient’s health. The 2019 online-bot law is about websites and apps, not ordinary inbound phone lines.',
+  },
+  {
+    q: 'Do I have to offer a live transfer?',
+    a: 'AB 1609 requires covered large businesses, during regular business hours, to give a simple way to request a person and to make a good-faith effort to connect within 15 minutes or to set a specific time within one business day. It does not say every after-hours call must reach a live person immediately. In our tests, no line completed a live transfer; several offered a message or callback; only Zinng actually tried to put us through.',
+  },
+  {
+    q: 'Does this cover voice and phone, or only text chatbots?',
+    a: 'AB 1609 expressly includes telephonic platforms and verbal requests. The 2025 health rule covers verbal and audio communications. SB 574 defines generative AI to include audio. The 2019 bot-disclosure law is limited to online accounts.',
+  },
+  {
+    q: 'I run a dental or medical office. What is different for me?',
+    a: 'There may already be a 2025 rule about generative-AI messages that discuss a patient’s health, and 2027 rules about clinical judgment, licensed clinical functions, and privacy for certain health chatbots. Coverage depends on whether the office is one of the entities those statutes name. Please ask a health-care lawyer. We can tell you what the statutes say and what we heard on dental demo lines; we cannot tell you how they apply to your license or your office structure.',
+  },
+  {
+    q: 'I run a law firm. Can I still use an AI receptionist?',
+    a: 'SB 574 does not ban assistive tools. It says an attorney may not delegate the practice of law to generative AI, and it sets conditions on confidentiality, verification, and court-filing disclosure. An AI receptionist that books a consult or takes a message is a different use than an AI that advises a client. Ask your counsel, and ask any vendor who can see intake information how that information is protected.',
+  },
+  {
+    q: 'When do the new 2027 laws take effect?',
+    a: '1 January 2027, for AB 1609, AB 1979, and SB 574, based on the official chaptered bills and California’s default January 1 effective-date rule. The health-communication disclaimer rule has been in effect since 1 January 2025. The online bot-disclosure law has been operative since 1 July 2019.',
+  },
+  {
+    q: 'Is this legal advice?',
+    a: 'No. It is general information, with links to the official bill text and to our published call results, so you can read the same sources we did.',
+  },
+];
+
+const compareRows = [
+  ['Online bots, SB 1001', '1 July 2019', 'Any person using an automated online account', 'No. It is about websites and apps', 'Do not use a bot to hide that it is a bot in order to deceive someone into a purchase, or to influence a vote. Saying it is a bot is a defense.'],
+  ['Health messages, AB 3030', '1 January 2025', 'A health facility, clinic, physician’s office, or physician group office', 'Yes, for audio about a patient’s health', 'A disclaimer, and a way to reach a person, unless a licensed or certified provider has already reviewed the message. Booking and billing alone are administrative.'],
+  ['Large-company service, AB 1609', '1 January 2027', 'A private business with more than $500 million in national gross annual revenue, serving a California customer', 'Yes. Phone platforms and spoken requests are named', 'Do not pretend the assistant is a person. Disclose when a reasonable person would be misled. Offer a simple way to ask for a person during business hours.'],
+  ['Clinical AI, AB 1979', '1 January 2027', 'The same health offices as the 2025 rule. No revenue line', 'It can include a voice tool used for clinical work', 'A licensed provider keeps independent judgment. AI may not independently do, or direct unlicensed staff to do, work that requires a license.'],
+  ['Health-chatbot privacy, AB 1979', '1 January 2027', 'A business that offers a health-care chatbot to a consumer for managing information, or for diagnosis, treatment, or managing a condition', 'A natural-language assistant can include audio', 'For California’s medical-privacy law only, that business is treated like a health-care provider.'],
+  ['Lawyers, SB 574', '1 January 2027', 'Attorneys. Court filings and arbitrators have related rules. No firm-size line', 'Generative AI is defined to include audio', 'Do not hand the practice of law to generative AI. Limit who can see confidential inputs. Check the output. Disclose AI use on court filings.'],
+];
+
+const heard = [
+  { href: '/demo-call-test/#smithai', name: 'Smith.ai', kicker: 'Said it was AI', text: 'It answered as the demo law firm’s AI receptionist and said it was AI on a recorded line. It would not connect us to a person.' },
+  { href: '/demo-call-test/#allo', name: 'Allo', kicker: 'Answered as AI', text: 'It answered as AI Tanya. There was no transfer. It was outside weekday business hours and offered a message or a demo booking.' },
+  { href: '/demo-call-test/#lexidesk', name: 'Lexidesk', kicker: 'Said the line is AI-only', text: 'When we asked for a person, it said the demo line is AI only and would not transfer us. The office numbers it gave are placeholders, not a real office line.' },
+  { href: '/demo-call-test/#zinngai', name: 'Zinng.ai', kicker: 'Tried a transfer', text: 'It tried a live transfer twice. Nobody picked up on Saturday night, so it left a message. That is not a completed transfer. It was the only line that tried.' },
+];
+
+const official = [
+  ['AB 1609, customer-service chatbots', 'https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1609'],
+  ['AB 1609 bill status', 'https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202520260AB1609'],
+  ['AB 1979, clinical AI and health-chatbot privacy', 'https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1979'],
+  ['SB 574, attorneys and generative AI', 'https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB574'],
+  ['SB 574 bill status', 'https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202520260SB574'],
+  ['SB 1001, online bots', 'https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=201720180SB1001'],
+  ['Business and Professions Code §§ 17940–17943', 'https://www.leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?article=&chapter=6.&division=7.&lawCode=BPC&part=3.&title='],
+  ['Health and Safety Code § 1339.75', 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=1339.75.'],
+  ['Health and Safety Code § 1200 (clinic)', 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=1200.'],
+  ['Health and Safety Code § 1206', 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=1206.'],
+  ['Civil Code § 56.36 (medical-privacy penalties)', 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=56.36'],
+  ['California Constitution, Article IV, section 8', 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?article=IV&lawCode=CONS&sectionNum=SEC.+8.'],
+];
+
+const commentary = [
+  ['KTLA, 5 December 2026', 'https://ktla.com/news/california/new-california-law-targets-ai-chatbots-in-customer-service-requires-access-to-humans/'],
+  ['SFist, 1 December 2026', 'https://sfist.com/2026/12/01/new-california-laws-taking-effect-in-2027-target-ai-social-media-ice-and-more/'],
+  ['Assemblymember Zbur press release, 29 September 2026', 'https://zbur.asmdc.org/press-releases/20260929-californians-gain-right-human-customer-service-under-new-zbur-law'],
+  ['The San Francisco Standard, 15 October 2026', 'https://sfstandard.com/2026/10/15/anthropic-customer-service-human/'],
+  ['Ars Technica, 4 December 2026', 'https://arstechnica.com/tech-policy/2026/12/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent/'],
+  ['Hunton on AB 1609, 17 November 2026', 'https://www.hunton.com/hunton-retail-law-resource/californias-new-chatbot-law-requires-human-customer-service-access'],
+  ['Fox Rothschild on AB 1609, 30 September 2026', 'https://dataprivacy.foxrothschild.com/2026/09/articles/general-privacy-data-security-news-developments/5118/'],
+  ['Hunton on AB 1979, 29 October 2026', 'https://www.hunton.com/privacy-and-cybersecurity-law-blog/california-law-extends-cmia-protections-to-health-care-chatbots-and-enacts-new-guardrails-on-ai-use-in-clinical-care'],
+  ['Legal 500 on AB 1979, 25 November 2026', 'https://www.legal500.com/intelligence/united-states/food-drugs-healthcare-life-sciences/california-enacts-new-safeguards-for-clinical-ai-and-health-care-chatbot-privacy'],
+  ['Akin on SB 574, 30 September 2026', 'https://www.akingump.com/en/insights/ai-law-and-regulation-tracker/california-enacts-rules-for-attorney-and-arbitrator-use-of-generative-ai-sb-574'],
+  ['Medical Board of California, generative-AI notices', 'https://www.mbc.ca.gov/Resources/Medical-Resources/GenAI-Notification.aspx'],
+];
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: title,
+      url: pageUrl,
+      description,
+      isPartOf: { '@id': `${site}#website` },
+      datePublished: published,
+      dateModified: published,
+    },
+    articleNode({
+      url: pageUrl,
+      headline: title,
+      description,
+      modified: published,
+      published,
+      citations: official.map(([, href]) => href),
+      site,
+    }),
+    breadcrumbNode([
+      ['Home', site],
+      ['California AI rules', pageUrl],
+    ]),
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+<Base title={title} description={description} jsonld={jsonld} modified={published}>
+  <header class="page-intro guide-read">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><span aria-current="page">California AI rules</span></li>
+        </ol>
+      </nav>
+      <h1>{title}</h1>
+      <p class="lead">California is adding new AI rules in 2027. The headline customer-service law is about large companies. Smaller offices are not automatically under that law, but health and law practices already have, or will have, their own rules.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" href="/demo-call-test/">See what we heard <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary btn-lg" href="/vendors/">Compare all services</a>
+      </div>
+      <p class="byline">Updated <time datetime={published}>6 December 2026</time>. This is not legal advice.</p>
+      <p class="lead">We checked the official bill text, and we compared it with <a href="/demo-call-test/">what happened when we called 14 AI receptionist lines</a>. This page is general information. Talk with your own lawyer about your situation.</p>
+    </div>
+  </header>
+  <div class="wrap stack guide-copy">
+    <section aria-labelledby="not-advice">
+      <h2 id="not-advice">This page is not legal advice</h2>
+      <p>We quote statutes and describe our test calls. We are not your attorney. Laws can be amended, and how they apply depends on the facts. If the official text does not say it, we do not say it either.</p>
+    </section>
+
+    <section aria-labelledby="short-version">
+      <h2 id="short-version">The short version</h2>
+      <ul class="questions">
+        <li>California does not ban AI phone receptionists.</li>
+        <li>The new 2027 “get me a person” law (AB 1609) applies to private businesses with more than $500 million in gross annual revenue nationally, when they serve California customers. Most small businesses are outside that line.</li>
+        <li>Even so, telling callers they are speaking with AI, and giving a clear way to reach a person during business hours, is the standard that law sets for large companies, and it is a fair thing to expect from a vendor.</li>
+        <li>Medical and dental offices may already have a 2025 rule about generative-AI messages that discuss a patient’s health, plus 2027 limits on using AI to do licensed clinical work and new privacy rules for certain health chatbots. Those rules use a specific list of covered offices and clinics. They do not automatically cover every private practice.</li>
+        <li>Law firms will have 2027 rules about not handing the practice of law to generative AI, and about keeping client information in systems the attorney has restricted.</li>
+        <li>In our December 2026 test of 14 vendor lines, none completed a live transfer. One line, Zinng, tried twice.</li>
+      </ul>
+      <h3>How these rules compare</h3>
+      <div class="tablewrap" tabindex="0">
+        <table class="compare">
+          <caption>Each row is a plain reading of the official text. It is not a ruling about your office.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Law</th>
+              <th scope="col">Starts</th>
+              <th scope="col">Who</th>
+              <th scope="col">Phone calls?</th>
+              <th scope="col">The main point</th>
+            </tr>
+          </thead>
+          <tbody>
+            {compareRows.map((row) => (
+              <tr>
+                <th scope="row" data-label="Law">{row[0]}</th>
+                <td data-label="Starts">{row[1]}</td>
+                <td data-label="Who">{row[2]}</td>
+                <td data-label="Phone calls?">{row[3]}</td>
+                <td data-label="The main point">{row[4]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="ab-1609">
+      <h2 id="ab-1609">The large-company customer-service law (AB 1609)</h2>
+      <p>AB 1609 takes effect on 1 January 2027. It was approved on 28 September 2026. The official bill text uses the chapter title “Customer Service Chatbots.” An author’s press release uses a different name. We follow the bill text. <a href={ext('https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1609')} rel="nofollow noopener">Read AB 1609</a>.</p>
+      <p>It applies to a “large private business”: more than $500 million in gross annual revenue nationally, serving a customer. A customer, for this law, is a person living in California, using that person’s account address. A local dental office, law firm, plumber, or towing company is not in that group unless the business itself is over that revenue line.</p>
+      <p>The duty sits on the large business that serves the California customer. It does not automatically sit on the company that sells the AI receptionist. A vendor can be covered when its own California customers call its own customer service, if the vendor is over the revenue line.</p>
+      <p>For a covered business, the statute says:</p>
+      <ul class="questions">
+        <li>Do not present the assistant as a human.</li>
+        <li>If a reasonable person would likely think they are talking to a person, give a clear disclosure in the same medium as the conversation. On a phone call, that means on the call. It is not written as an always-on script for every interaction.</li>
+        <li>During regular business hours, offer a simple way to ask for a person, including by a spoken request. Regular business hours are the hours the business usually staffs customer service, described as a 10-hour day over five days, or 8 hours a day over seven days, not ordinary closed days or holidays.</li>
+        <li>Make a good-faith effort either to connect the caller to a person within 15 minutes, or to set a specific time within one business day for a person to call or connect.</li>
+        <li>After a person is reached, make a good-faith effort to keep any single hold under 15 minutes, and total waiting under one hour.</li>
+        <li>If the business already offers phone support and also sells online, post that phone number clearly on its website.</li>
+      </ul>
+      <p>A separate one-hour callback option exists only for a business already covered by a Board of Pharmacy regulation. It is not a one-hour rule for every company.</p>
+      <p>The chapter does not require the business to start a phone channel it did not already offer as of 1 January 2027. A request left by email, a web form, or voicemail is not held to the 15-minute connection rule.</p>
+      <p>A public prosecutor may enforce the chapter. The civil penalty is not more than $5,000 for a first violation and $10,000 for each later violation. The chapter does not create a private right of action. The text we reviewed does not define “public prosecutor,” so we do not fill that in.</p>
+      <p>High-level exemptions include certain phone and water utilities already under state utility rules, internal or business-to-business lines, listed hospital communications, credit bureaus, and outages or emergencies outside the business’s reasonable control.</p>
+      <p>A local shop under the revenue line is not who this chapter is written for. The law also does not ban AI customer service. For most readers here, it is a useful design target: say that the caller is speaking with AI, and give a clear way to reach a person during business hours.</p>
+    </section>
+
+    <section aria-labelledby="phone-or-chat">
+      <h2 id="phone-or-chat">Does this cover phone AI, or only website chatbots?</h2>
+      <p>AB 1609 covers the phone, not only typed chat. It names telephonic customer-service platforms and verbal requests. If a disclosure is required, it has to be in the same medium as the conversation.</p>
+      <p>The older 2019 bot law, SB 1001, is different. It is about an automated online account on a public website or app. An ordinary inbound phone receptionist is not that kind of account. <a href={ext('https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=201720180SB1001')} rel="nofollow noopener">Read SB 1001</a>.</p>
+    </section>
+
+    <section aria-labelledby="smaller">
+      <h2 id="smaller">What already applies to smaller businesses</h2>
+      <p>SB 1001 has been operative since 1 July 2019. It has no revenue threshold. It makes it unlawful to use a bot to communicate online with someone in California, with the intent to mislead them about its artificial identity, in order to deceive them into a purchase or to influence a vote. Disclosing that it is a bot is a defense. The disclosure has to be clear and conspicuous.</p>
+      <p>That statute does not set a dollar penalty in the chapter itself, and it does not impose the duty on web hosts or internet service providers. Do not read it as a rule for your inbound phone agent. A website or app chatbot can be a different question.</p>
+      <p>Even when a law does not require it, a clear “I’m an AI assistant” greeting, and a way to leave a message or request a callback, helps callers and avoids confusion.</p>
+    </section>
+
+    <section aria-labelledby="health">
+      <h2 id="health">If you work in a medical or dental office</h2>
+      <p>News stories sometimes fold two different rules into the 2027 health bill. The patient-notice rule is already in effect. AB 1979, starting in 2027, adds different rules. <a href={ext('https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1979')} rel="nofollow noopener">Read AB 1979</a>.</p>
+      <h3>Already in effect: 1 January 2025</h3>
+      <p>Health and Safety Code § 1339.75, from AB 3030, applies to a health facility, clinic, physician’s office, or office of a group practice that uses generative AI to generate written or verbal communications about a patient’s clinical information. <a href={ext('https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=1339.75.')} rel="nofollow noopener">Read § 1339.75</a>.</p>
+      <p>Those communications need both a disclaimer that generative AI generated them, and clear instructions for reaching a human health-care provider, employee, or other appropriate person. For audio, the disclaimer is given at the start and at the end. If a licensed or certified health-care provider has read and reviewed the communication, that requirement does not apply.</p>
+      <p>“Patient clinical information” means information relating to the health status of a patient. It does not include administrative matters, including appointment scheduling, billing, or other clerical or business matters. A call that only books, cancels, or reschedules, or that handles billing, is described as administrative. A call about a toothache, symptoms, or other health status may be information about health status. We do not decide which side a particular call falls on.</p>
+      <p>The statute lists those offices and clinics. It does not separately name a dentist’s office. A “clinic” under a related definition can include a place that provides dental services, and another section says the clinic-licensing chapter does not apply to an office a licensed practitioner uses for their own profession. Whether a typical private dental office is a covered clinic is not something we can resolve. Ask your own counsel. We do not say that every dental practice is covered, or that none is.</p>
+      <p>There is no revenue threshold. The section points enforcement to the facility or clinic licensing process, or, for a physician, to the Medical Board of California or the Osteopathic Medical Board. It does not itself state a dollar penalty. The Medical Board has a short summary of the notice rule on its site, linked below.</p>
+      <h3>Starting 1 January 2027</h3>
+      <p>AB 1979 uses the same list of health facilities, clinics, physician’s offices, and physician group offices. It has no revenue line. Those offices must take reasonable steps so a licensed provider keeps independent professional judgment when care is informed by a clinical decision-support system. They may not use AI to independently perform, or to direct unlicensed staff to perform, a clinical function that the law requires a licensed person to perform. Supervised trainees are not barred.</p>
+      <p>Appointment management is carved out of “clinical decision support”: booking, canceling, rescheduling, reminders, patient education and pre-visit materials, and payment processing, when doing those tasks does not require a professional license. Automated messages that do not apply professional judgment, such as record updates, reminders, or helping a patient find information they asked for, are also outside the section. If a system starts independently deciding diagnosis or treatment, the limits are in play. We do not classify any product on this site as a clinical decision-support system.</p>
+      <p>A physician’s violation is for the Medical Board or the Osteopathic Medical Board. If the conduct is unlicensed practice, the licensing board may seek an injunction. The section does not set its own dollar penalty.</p>
+      <p>Separately, AB 1979 amends California’s medical-privacy law. A business that offers a health-care chatbot to a consumer, so the person can manage their information or for diagnosis, treatment, or management of a medical condition, is treated as a health-care provider for that privacy law only. It must keep the same confidentiality standards, and it is subject to the penalties already in Civil Code § 56.36. Those penalties differ for a negligent release and a knowing one, and for a licensed professional and another business. We do not collapse them into one maximum. <a href={ext('https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=56.36')} rel="nofollow noopener">Read § 56.36</a>.</p>
+      <p>That privacy duty is aimed at a business offering the chatbot to a consumer. It is a closer fit for a consumer health-chatbot company than for a small practice that uses a vendor to answer the office phone. Whether a particular receptionist vendor “offers a health-care chatbot to a consumer” depends on how it is marketed and what information it uses. There is no revenue threshold. We do not decide it for any vendor.</p>
+    </section>
+
+    <section aria-labelledby="law-practice">
+      <h2 id="law-practice">If you work in a law practice</h2>
+      <p>SB 574 takes effect on 1 January 2027. It was approved on 30 September 2026. There is no firm-size or revenue threshold. <a href={ext('https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB574')} rel="nofollow noopener">Read SB 574</a>.</p>
+      <p>An attorney may not delegate the practice of law to generative AI. Assistive use is allowed with conditions:</p>
+      <ul class="questions">
+        <li>Do not put confidential, personal identifying, or other nonpublic information into a generative-AI system unless access is limited to the attorney and people the attorney has authorized under a duty to protect that confidentiality.</li>
+        <li>Take reasonable steps to verify the output, including case and statute citations, and to correct errors or invented material before it is used.</li>
+        <li>Tell the court when generative AI is used in a document filed with the court. Consider whether to disclose it when it is used to create content provided to the public.</li>
+        <li>A paper filed in court may not contain a citation the responsible attorney has not personally verified, including a citation that came from generative AI.</li>
+      </ul>
+      <p>Generative AI is defined to include audio, as well as text, images, and video. Personal identifying information includes, among other things, dates of birth, addresses, phone numbers, medical information, and financial information.</p>
+      <p>The statute does not mention phone receptionists by name. An assistant that takes a message, books a consult, or collects intake facts is not automatically “the practice of law.” An assistant that gives legal advice would raise that issue. We do not draw that line for any vendor. The confidentiality condition does matter when a vendor could see, store, or train on intake details.</p>
+      <p>The new attorney section does not set a new dollar penalty. It sits with other attorney duties in the State Bar Act. Citation problems in court filings go through the existing sanctions process in the civil procedure code, after notice and a chance to correct. There is no small-firm exemption in the text we reviewed, and the law does not ban every use of generative AI.</p>
+      <p>A receptionist can still help with hours, scheduling, and messages. The caution is legal advice, and client confidentiality on the vendor’s system.</p>
+    </section>
+
+    <section class="wide" id="what-we-heard" aria-labelledby="what-we-heard-heading">
+      <h2 id="what-we-heard-heading">What we heard when we called 14 AI receptionist lines</h2>
+      <p>These notes are from one call to each public demo line on Saturday night, 5 December 2026. The full write-up is on <a href="/demo-call-test/">what happened when we called the demo lines</a>. The 2027 laws were not in effect that night. Nothing here is a finding that a vendor violated a law.</p>
+      <ul class="questions">
+        <li>None of the 14 lines completed a live transfer.</li>
+        <li>Only Zinng tried a live transfer, and it tried twice. Nobody picked up.</li>
+        <li>Our notes document an AI-identity disclosure for Smith.ai, Allo, and Lexidesk. For most other lines, the notes do not say whether a disclosure was given, so we do not guess.</li>
+        <li>Several lines offered a message or a callback instead of a live person, including when the office or team was closed.</li>
+        <li>OnCrew’s call did not produce a transcript, so it is incomplete. After Hours AI stalled before we could test a handoff.</li>
+      </ul>
+      <ul class="lang-list cols-2" role="list">
+        {heard.map((item) => (
+          <li class="story-card">
+            <p class="story-meta"><span class="badge-source">{item.kicker}</span></p>
+            <h3><a href={item.href}>{item.name}</a></h3>
+            <p>{item.text}</p>
+            <p class="price-card-more"><a href={item.href}>Read that call<span class="arrow" aria-hidden="true"> →</span></a></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="ask-vendor">
+      <h2 id="ask-vendor">Questions worth asking a vendor</h2>
+      <p>This is a practical checklist, not a legal test.</p>
+      <ul class="questions">
+        <li>Will the agent say, in the first moments of the call, that it is AI and that the call may be recorded?</li>
+        <li>During our business hours, can a caller ask for a person with a simple phrase, and what happens next: a live transfer, a scheduled callback, or a message?</li>
+        <li>After hours, how are urgent calls flagged, and how quickly does a person follow up?</li>
+        <li>For health offices: can we add start-and-end audio disclaimers, and a clear path to a human, for calls that go beyond booking?</li>
+        <li>For law offices: who can see intake audio and notes, is access limited to our firm, and will the vendor use that information to train a general model?</li>
+        <li>Can we try the same checks we describe on <a href="/demo-call-test/">the results page</a>?</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+      {faqs.map((item) => (
+        <section class="faq-item">
+          <h3>{item.q}</h3>
+          <p>{item.a}</p>
+        </section>
+      ))}
+    </section>
+
+    <section aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources</h2>
+      <p>Please read the official text. News articles and law-firm notes are context. They are not a substitute for the statute.</p>
+      <h3>Official bill and code text</h3>
+      <ul class="sources">
+        {official.map(([label, href]) => <li><a href={href} rel="nofollow noopener">{label}</a></li>)}
+      </ul>
+      <h3>News and commentary</h3>
+      <ul class="sources">
+        {commentary.map(([label, href]) => <li><a href={href} rel="nofollow noopener">{label}</a></li>)}
+      </ul>
+      <p>Our call notes are the public page <a href="/demo-call-test/">We called the demo lines</a>, from Saturday night, 5 December 2026.</p>
+    </section>
+  </div>
+</Base>
