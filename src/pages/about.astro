@@ -37,6 +37,7 @@ const jsonld = {
     <h2 id="demo-line-tests">How we test demo lines</h2>
     <p>On <time datetime={demo.method.date}>{formatDate(demo.method.date)}</time>, {demo.method.window}, {demo.method.placedBy} called {demo.calls.length} vendors' public demo lines. Each call checked four things in one conversation: {demo.method.tested.slice(0, -1).join(', ')}, and {demo.method.tested.at(-1)}. We did not test {demo.method.notTested.join('; ')}.</p>
     <p>{demo.method.note} Write-ups are on each company's page: {demo.calls.map((c, i) => <><a href={`/vendors/${c.slug}/#we-called-them`}>{c.name}</a>{i < demo.calls.length - 1 ? (i === demo.calls.length - 2 ? ' and ' : ', ') : ''}</>)}.</p>
+    <p>A later round, on Saturday night, <time datetime="2026-12-05">{formatDate('2026-12-05')}</time>, called the public demo lines we could verify. One call each. We said so when we were asked. <a href="/demo-call-test/">We called the demo lines: here's what happened</a>.</p>
     <h2>Corrections</h2>
     <p>Vendors can ask us to confirm or correct their listing. We update it once we can verify the change against a public source.</p>
     <h2>For vendors</h2>

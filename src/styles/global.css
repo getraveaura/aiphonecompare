@@ -1733,3 +1733,47 @@ html { scroll-padding-top: 96px; }
 .demo-call-quirk { margin-top: 12px; border-left: 4px solid var(--pine); }
 .demo-call .note { margin-top: 12px; font-size: 0.9rem; }
 @media (max-width: 800px) { .demo-call-checks { grid-template-columns: 1fr; } }
+
+/* Public write-up of the 5 December 2026 demo-line calls */
+.call-intro h1 { max-width: 16em; margin-bottom: 0.35rem; }
+.call-intro .wrap > p { max-width: 42rem; }
+.call-intro .wrap > p + p,
+.call-intro .cta { margin-top: 1rem; }
+.call-intro .cta,
+.call-next .cta { max-width: 42rem; }
+.call-page > section > p,
+.call-page > .note { max-width: 42rem; }
+.call-page section p + p { margin-top: 0.95rem; }
+.limit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.limit-list li {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+@media (min-width: 720px) { .limit-list { grid-template-columns: 1fr 1fr; } }
+.limit-list li:last-child { grid-column: 1 / -1; }
+.call-page .link-chips { margin: 0 0 14px; }
+.call-card { scroll-margin-top: 96px; }
+.call-kicker { margin: 0; }
+.call-kicker .badge { margin-left: 0; max-width: 100%; white-space: normal; line-height: 1.35; }
+.call-when { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.call-short { margin: 0; padding: 10px 12px; background: var(--checked-bg); border-radius: 10px; }
+.call-intro .cta .btn,
+.call-next .cta .btn { flex: 1 1 12rem; }
+.call-checks { margin: 0; display: grid; gap: 10px; }
+.call-checks div { display: grid; gap: 2px; }
+.call-checks dt {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pine-deep);
+}
+.call-checks dd { margin: 0; }
+.call-checks a { overflow-wrap: anywhere; }
+.call-next .cta { margin-top: 0.25rem; }

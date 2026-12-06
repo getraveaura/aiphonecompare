@@ -360,14 +360,14 @@
       ]
     },
     "upfirst": {
-      "basis": "Starter $24.95/mo billed monthly for 30 calls ($20/mo billed annually)",
+      "basis": "Starter $24.95/mo billed monthly for 30 calls ($20/mo billed annually), then $1.50 per extra call",
       "from": "$20/mo",
       "plans": [
         {
           "name": "Starter",
           "price": "$24.95/mo",
           "includes": "30 calls, billed monthly",
-          "extra": "$20/mo billed annually"
+          "extra": "$20/mo billed annually, then $1.50 per extra call"
         }
       ]
     },
