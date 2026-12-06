@@ -3,9 +3,9 @@
     "slug": "smith-ai",
     "name": "Smith.ai",
     "website": "https://smith.ai",
-    "starting_price": "Free AI plan (25 calls); AI paid from $150/mo; live agents from $300/mo",
+    "starting_price": "AI Basic $50/mo for 25 calls, then $3.00/call; AI Pro from $150/mo; live agents from $300/mo",
     "billing_model": "Per call",
-    "free_trial": "25 free calls",
+    "free_trial": "30-day money-back guarantee",
     "human_handoff": "Yes (live agents)",
     "hipaa_baa": "Public pages name no BAA (per Keragon); states it is not HIPAA-compliant (per LegalTexas)",
     "integrations": "Clio, MyCase, Lawmatics, CallRail, Salesforce, Calendly, Zapier; ServiceTitan/Jobber built in on the live-agent plan",
@@ -17,10 +17,12 @@
       "property",
       "auto"
     ],
-    "notes": "AI plus 500+ legally trained live agents. Has its own industry pages for chiropractic practices, property management companies, and car dealers and repair shops. A salon industry page was not found at the usual Smith.ai industry URL.",
+    "notes": "AI plus 500+ legally trained live agents. AI plans include English and Spanish fluency on every plan. Live receptionist plans list a Dedicated Spanish line at $1.00 per call. Has its own industry pages for chiropractic practices, property management companies, and car dealers and repair shops. A salon industry page was not found at the usual Smith.ai industry URL.",
     "sponsored": false,
     "sources": [
       "https://smith.ai/pricing/ai-receptionist",
+      "https://smith.ai/ai-receptionist",
+      "https://smith.ai/features/bilingual-answering-service",
       "https://smith.ai/pricing/receptionists",
       "https://smith.ai/blog/top-9-best-ai-answering-services-for-law-firms-and-agencies",
       "https://justcall.io/blog/best-ai-receptionists-dental.html",
@@ -30,11 +32,11 @@
       "https://smith.ai/industries/property-management-answering-service",
       "https://smith.ai/industries/car-dealers-repair-shops-answering-service"
     ],
-    "last_checked": "2026-11-30",
+    "last_checked": "2026-12-05",
     "price_check": {
-      "date": "2026-11-30",
-      "result": "confirmed",
-      "note": "Starting price read on the vendor's own page."
+      "date": "2026-12-05",
+      "result": "changed",
+      "note": "AI Basic is $50/mo for 25 calls, then $3.00/call, on smith.ai/pricing/ai-receptionist and smith.ai/ai-receptionist. The 30 November 2026 record of a free 25-call plan is no longer on those pages. Pro still prints $150, $270, and $500 monthly bands. Live plans still start at $300/mo."
     }
   },
   {
@@ -360,7 +362,7 @@
     "price_check": {
       "date": "2026-11-30",
       "result": "changed",
-      "note": "Read on rondah.ai/pricing on 30 November 2026. Single Location is $750/month, month to month, with no setup fee. Online scheduling is +$150/month. Multi-location and DSO pricing is custom. The 13 November 2026 check found no price and a 404 on /pricing."
+      "note": "Read on rondah.ai/pricing on 30 November 2026. Single Location is $750/month, month to month, with no setup fee. Online scheduling is +$150/month. Multi-location and DSO pricing is custom. The 13 November 2026 check found no price and a 404 on /pricing. Re-read on 5 December 2026: the same $750 figure is still printed."
     }
   },
   {

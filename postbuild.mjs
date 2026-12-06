@@ -57,7 +57,7 @@ const baaCell=v=>mdCell(v.hipaa_baa)||'not stated';
 const offerLines=[...DFY_INDUSTRIES.map(i=>({title:i.title,path:dfyIndustryPath(i.slug),summary:''})),
  ...(showAuditLinks()?[{title:'Free call coverage check',path:AUDIT_PATH,summary:AUDIT_SUMMARY}]:[]),
  {title:TEARDOWN.name,path:TEARDOWN.path,summary:`For companies that sell AI phone answering: how your prices and AI-search visibility compare with rivals, plus 5 fixes. $${TEARDOWN.price} one-time, ${TEARDOWN.refundDays}-day full refund.`}];
-const bestGuideLines=getBestGuides().map(g=>`- [${g.h1}](${SITE}${g.path})`);
+const bestGuideLines=getBestGuides().map(g=>`- [${g.h1}](${SITE}${g.path})${g.llms?`: ${g.llms}`:''}`);
 const bestGuideMd=bestGuideLines.join('\n');
 // Alternatives and budget pages: one factual line each, counted from vendors.json.
 const altLine=p=>`${p.count} alternatives listed for the same industries${p.base!=null?`; ${p.cheaperCount} publish a lower starting price than ${p.target.vendor.name}'s ${money(p.base)}/mo on their own site`:''}; ${p.unpublishedCount} do not publish a price. Checked ${p.latest}.`;

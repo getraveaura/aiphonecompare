@@ -1,0 +1,113 @@
+---
+import Faq from './Faq.astro';
+import { formatDate } from '../lib/stories.mjs';
+import { multilingualAnswers, multilingualRows, MULTILINGUAL_CHECKED } from '../lib/multilingual.mjs';
+const { page } = Astro.props;
+const checked = formatDate(MULTILINGUAL_CHECKED);
+const rows = multilingualRows;
+---
+<div class="wrap stack">
+  <section aria-labelledby="cost-heading">
+    <h2 id="cost-heading">How much does a multilingual or Spanish-speaking AI receptionist cost?</h2>
+    <p>{multilingualAnswers.cost}</p>
+    <p>The monthly bill depends on how the company charges: by the minute, by the call, by each different caller, or a flat monthly fee, and on what that plan includes. The table below is the sourced list. To try your own call count, open the <a href="/cost/calculator/">cost calculator</a>. For how those charges work, see <a href="/cost/billing-models/">how companies charge</a> and the <a href="/cost/">cost guide</a>.</p>
+  </section>
+
+  <section aria-labelledby="extra-heading">
+    <h2 id="extra-heading">Do AI receptionists charge extra for Spanish?</h2>
+    <p>{multilingualAnswers.extra}</p>
+    <p>Dialzara, Rosie, Smith.ai’s AI plans, Abby Connect, Goodcall, Futuro AI, Dentina’s Standard plan, Viva AI, Zinng.ai, Rondah, and Reception.ai treat the stated language set as included. No separate language fee is printed on those pages. Smith.ai’s live receptionist plans are the clear exception in this check: the Dedicated Spanish line is $1.00 per call.</p>
+  </section>
+
+  <section aria-labelledby="difference-heading">
+    <h2 id="difference-heading">What is the difference between a bilingual AI receptionist and a live bilingual receptionist?</h2>
+    <p>{multilingualAnswers.difference}</p>
+    <div class="lang-split">
+      <article class="lang-card">
+        <h3>The AI speaks Spanish</h3>
+        <p>Software answers in English or Spanish. Dialzara, Rosie, and Smith.ai’s AI plans are examples in the table. You still want a way to reach a person when the call needs one.</p>
+      </article>
+      <article class="lang-card">
+        <h3>A person speaks Spanish</h3>
+        <p>Ruby is a live service. Its bilingual page says bilingual answering is included on every plan at no extra cost, and a Spanish call can move to a bilingual coworker. Smith.ai’s live plans can answer in English or Spanish, and they also sell a Dedicated Spanish line at $1.00 per call. Abby Connect offers a person and an AI on one plan.</p>
+      </article>
+    </div>
+    <p>Compare the two kinds of bill on <a href="/cost/ai-vs-live-receptionist/">AI versus a live receptionist</a>. Ruby’s live prices stay out of the AI starting-price examples at the top of this page.</p>
+  </section>
+
+  <section aria-labelledby="comparison-heading">
+    <h2 id="comparison-heading">The comparison</h2>
+    <div class="tablewrap">
+      <table class="compare lang-compare">
+        <caption>Language wording and starting prices as printed on each company’s official page, checked <time datetime={MULTILINGUAL_CHECKED}>{checked}</time>. A blank price was not confirmed that day. A starting price is not a monthly bill. Rows are alphabetical. Rankings are not for sale.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Company</th>
+            <th scope="col">Languages</th>
+            <th scope="col">How Spanish is handled</th>
+            <th scope="col">Starting price</th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr>
+              <th scope="row">
+                {row.slug ? <a href={`/vendors/${row.slug}/`}>{row.name}</a> : <a href={row.sources[0].href} rel="nofollow noopener">{row.name}</a>}
+                {row.name === 'Reception.ai' && <> · <a href="/vendors/elevenlabs-ai-receptionist/">Not ElevenLabs Agents</a></>}
+              </th>
+              <td data-label="Languages">{row.languages}</td>
+              <td data-label="How Spanish is handled">{row.handled}</td>
+              <td data-label="Starting price">{row.price || row.priceNote}</td>
+              <td data-label="Source">
+                {row.sources.map((source, index) => <>{index ? ' · ' : ''}<a href={source.href} rel="nofollow noopener">{source.label}</a></>)}
+                {' · '}<time datetime={MULTILINGUAL_CHECKED}>{checked}</time>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>Zinng.ai prints its prices on the homepage. Its /pricing address returned a 404 on this check. Reception.ai is a separate product from the <a href="/vendors/elevenlabs-ai-receptionist/">ElevenLabs Agents</a> listing. The Agents pricing page has a Multilingual feature and does not name Spanish, so Agents is not in this table.</p>
+
+    <h3>For plumbers and other home-service shops</h3>
+    <p>Dialzara, Rosie, Smith.ai, Goodcall, Futuro AI, and Zinng.ai are in this table and have a language note on their own sites. <a href="/vendors/avec-peanut/">Avec Peanut</a>, which is built for this trade, says Spanish is not available yet. See the <a href="/best/hvac-plumbing/">HVAC and plumbing guide</a> and <a href="/cost/home-services/">home-services cost</a>.</p>
+
+    <h3>For auto shops</h3>
+    <p>Dialzara, Rosie, Smith.ai, and JustCall are in this table. Shopmonkey and AutoLeap are not listed, because this check did not use an official receptionist page that names Spanish or a language list. See the <a href="/best/auto-repair/">auto repair guide</a>.</p>
+
+    <h3>For clinics and dental offices</h3>
+    <p>Dentina includes English and Spanish on Standard, and up to 57 languages on Premium. Viva AI says 100+ languages. Rondah hears English, Spanish, or French. Abby Connect or Smith.ai can put a person on the call. Weave is not listed: its AI receptionist page says language switching is coming soon, and it does not name Spanish. See <a href="/best/dentists/">dentists</a>, <a href="/cost/dental/">dental cost</a>, and <a href="/cost/medical/">medical cost</a>. Read any privacy-agreement note on the vendor page before a clinic shares patient details.</p>
+  </section>
+
+  <section aria-labelledby="which-heading">
+    <h2 id="which-heading">Which AI receptionists speak Spanish?</h2>
+    <p>{multilingualAnswers.which}</p>
+  </section>
+
+  <section aria-labelledby="switch-heading">
+    <h2 id="switch-heading">Can an AI receptionist switch languages during a call?</h2>
+    <p>{multilingualAnswers.switching}</p>
+    <p>Dialzara and Rosie say they support English and Spanish, or a set of languages, and do not describe a change in the middle of the call. Do not assume a switch when the page is quiet about it.</p>
+  </section>
+
+  <section aria-labelledby="fit-heading">
+    <h2 id="fit-heading">Is a Spanish-speaking AI receptionist a good fit for a plumber, auto shop, or clinic?</h2>
+    <p>{multilingualAnswers.fit}</p>
+    <p>Use the guides above for the trade, then the <a href="/cost/calculator/">cost calculator</a> for the shop’s own call volume.</p>
+  </section>
+
+  <section aria-labelledby="method-heading">
+    <h2 id="method-heading">How we checked these prices and language claims</h2>
+    <p>The <a href="/about/">aiphonecompare desk</a> opened each company’s own website on <time datetime={MULTILINGUAL_CHECKED}>{checked}</time>. A company is listed only when that page says it handles Spanish or more than one language. The sentence and the page are cited in the table. Starting prices come from that company’s pricing or product page. When a page did not print one price we could confirm, the price cell says so. A claim seen only on another website is not enough. The same prices, with sources, are on the <a href="/price-index/">price index</a>.</p>
+    <p>{page.lede}</p>
+  </section>
+
+  <nav aria-label="Related" class="guide-related">
+    <h2 class="section-title">More to compare</h2>
+    <ul class="link-grid">
+      {page.related.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+    </ul>
+  </nav>
+  <Faq items={page.faqs} />
+</div>

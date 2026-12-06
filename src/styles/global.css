@@ -835,6 +835,13 @@ pre {
 }
 .filters button[aria-pressed="true"] { background: var(--pine); color: #f6f1e7; border-color: var(--pine); }
 
+.byline { margin: 8px 0 0; color: var(--ink-soft); }
+.lang-split { display: grid; gap: 12px; margin: 12px 0; }
+.lang-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.lang-card h3 { margin: 0 0 8px; font-size: 1.2rem; }
+.lang-card p { margin: 0; }
+.lang-compare { min-width: 0; }
+@media (min-width: 720px) { .lang-split { grid-template-columns: 1fr 1fr; } }
 .story-list, .lang-list { display: grid; gap: 16px; list-style: none; margin: 0; padding: 0; }
 .lang-list .story-card { overflow-wrap: anywhere; }
 .story-card {

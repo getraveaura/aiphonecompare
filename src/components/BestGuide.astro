@@ -21,6 +21,8 @@ import { getBestGuides } from '../lib/best-guides.mjs';
 import { lowestMonthlyListing } from '../lib/price.mjs';
 import { demoCallsForSlugs } from '../lib/demo-calls.mjs';
 import { formatDate } from '../lib/stories.mjs';
+import MultilingualArticle from './MultilingualArticle.astro';
+import { multilingualRows, MULTILINGUAL_CHECKED } from '../lib/multilingual.mjs';
 const { page } = Astro.props;
 const called = demoCallsForSlugs((page.vendors || []).map((v) => v.slug));
 const calledDate = called[0]?.date || '';
@@ -39,6 +41,18 @@ const summarySources = [
   { href: '/price-index/', label: 'aiphonecompare price index' },
   ...(low ? sourceLinks(low.sources, 1).map((s) => ({ ...s, label: `${low.name}: ${s.label}` })) : []),
 ];
+const multilingualList = page.layout === 'multilingual' ? {
+  '@type': 'ItemList',
+  name: page.h1,
+  numberOfItems: multilingualRows.filter((row) => row.slug).length,
+  itemListElement: multilingualRows.filter((row) => row.slug).map((row, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: row.name,
+    url: new URL(`/vendors/${row.slug}/`, Astro.site).href,
+    description: row.price || row.priceNote || 'Starting price not published',
+  })),
+} : null;
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -46,6 +60,7 @@ const jsonld = {
     breadcrumbNode([['Home', site], ['Industry guides', new URL('/best/', Astro.site).href], [page.h1, pageUrl]]),
     { '@type': 'WebPage', name: page.h1, url: pageUrl, isPartOf: { '@id': new URL('/#website', Astro.site).href }, ...(latest ? { dateModified: latest } : {}) },
     ...comparisonGraph({ vendors: page.vendors, providers: models.providers, pageUrl, listName: page.h1, dateModified: latest, site }),
+    ...(multilingualList ? [multilingualList] : []),
     { '@type': 'FAQPage', mainEntity: page.faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
   ],
 };
@@ -63,20 +78,28 @@ const jsonld = {
       </nav>
       <p class="industry-kicker"><IndustryIcon name={page.accent || page.industryKey} />{page.kicker || industryLabel(page.industryKey)}</p>
       <h1>{page.h1}</h1>
+      {page.layout === 'multilingual' && (
+        <p class="byline">Last updated <time datetime={MULTILINGUAL_CHECKED}>{formatDate(MULTILINGUAL_CHECKED)}</time>. Written by the <a href="/about/">aiphonecompare desk</a>. Rankings are not for sale.</p>
+      )}
       <QuickAnswer text={page.answer} />
-      <PlainIntro source={page.path} text={`A plain-English guide to choosing an AI phone answering service for ${(page.kicker || industryLabel(page.industryKey)).toLowerCase()}: who is listed, what it costs and what to test before you buy.`} />
-      <KeyFindings findings={page.keyFindings} verified={latest} sources={summarySources} cite={page.cite} note="Not a ranking: rows are A to Z." />
-      <NextSteps source={page.path}
-        cards={[
-          { href: page.industryKey ? `/match/?industry=${page.industryKey}` : '/match/', title: 'Find my best match', text: 'Pick your call volume and must-haves' },
-          { href: page.calculatorPath, title: 'See my monthly cost', text: 'Estimate a bill from published prices' },
-          thirdCard,
-        ]}
-        others={otherGuides}
-      />
-      {page.referralNote && <p class="note referral-note">{REFERRAL_NOTE}</p>}
+      {page.layout !== 'multilingual' && (
+        <>
+          <PlainIntro source={page.path} text={`A plain-English guide to choosing an AI phone answering service for ${(page.kicker || industryLabel(page.industryKey)).toLowerCase()}: who is listed, what it costs and what to test before you buy.`} />
+          <KeyFindings findings={page.keyFindings} verified={latest} sources={summarySources} cite={page.cite} note="Not a ranking: rows are A to Z." />
+          <NextSteps source={page.path}
+            cards={[
+              { href: page.industryKey ? `/match/?industry=${page.industryKey}` : '/match/', title: 'Find my best match', text: 'Pick your call volume and must-haves' },
+              { href: page.calculatorPath, title: 'See my monthly cost', text: 'Estimate a bill from published prices' },
+              thirdCard,
+            ]}
+            others={otherGuides}
+          />
+          {page.referralNote && <p class="note referral-note">{REFERRAL_NOTE}</p>}
+        </>
+      )}
     </div>
   </header>
+  {page.layout === 'multilingual' ? <MultilingualArticle page={page} /> : (
   <div class="wrap stack">
     <section class="guide" aria-labelledby="look-for-heading">
       <h2 id="look-for-heading">What to look for in an AI receptionist for {page.audience}</h2>
@@ -156,4 +179,5 @@ const jsonld = {
     <Faq items={page.faqs} />
     <AuditCta />
   </div>
+  )}
 </Base>

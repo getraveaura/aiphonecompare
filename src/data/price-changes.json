@@ -2,6 +2,29 @@
   "trackingStarted": "2026-11-09",
   "changes": [
     {
+      "id": "smith-ai-basic-plan-50",
+      "vendorSlug": "smith-ai",
+      "added": "2026-12-05",
+      "observed": "2026-12-05",
+      "summary": "Smith.ai replaced its free 25-call AI plan with a paid Basic plan. Checked 5 December 2026, Basic is $50 a month for 25 calls, then $3.00 a call. Pro still prints $150, $270, and $500 monthly bands.",
+      "before": "Directory checked 30 November 2026: Free AI plan (25 calls); AI paid from $150/mo; live agents from $300/mo.",
+      "after": "Pricing page and product page checked 5 December 2026: Basic $50/month for 25 calls, then $3.00/call. Pro still prints $150, $270, and $500 monthly bands. Live plans still start at $300/month. English and Spanish fluency is included on every AI plan.",
+      "sources": [
+        {
+          "url": "https://smith.ai/pricing/ai-receptionist",
+          "title": "smith.ai/pricing/ai-receptionist",
+          "date": "2026-12-05",
+          "publisher": "Smith.ai"
+        },
+        {
+          "url": "https://smith.ai/ai-receptionist",
+          "title": "smith.ai/ai-receptionist",
+          "date": "2026-12-05",
+          "publisher": "Smith.ai"
+        }
+      ]
+    },
+    {
       "id": "smith-ai-pro-monthly-totals-printed",
       "vendorSlug": "smith-ai",
       "added": "2026-11-22",

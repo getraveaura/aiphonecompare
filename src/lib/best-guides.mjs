@@ -2,6 +2,9 @@
 // and the existing industry cost pages. This file does not invent a ranking or
 // a typical call volume.
 import { AUDIT_PATH } from './audit.mjs';
+import {
+  MULTILINGUAL_CHECKED, multilingualFaqs, multilingualLlms, multilingualRows, multilingualShortAnswer,
+} from './multilingual.mjs';
 import { dfyIndustryPath } from './dfy-industries.mjs';
 import { DFY_PATH } from './offers.mjs';
 import { formatDate, industryLabel } from './stories.mjs';
@@ -87,6 +90,9 @@ const GUIDES = [
       { h: 'Emergency handoff', p: 'Place an after-hours urgent call and see whether a person gets it, with the context your team needs.' },
       { h: 'Recording notice', p: 'If the tool records or transcribes, match the announcement to the caller\'s state on the call recording consent page.' },
     ],
+    storyLinks: [
+      { href: '/best/multilingual/', label: 'Multilingual and Spanish pricing' },
+    ],
     faqs: [
       { q: 'Which AI receptionist is best for a dental office?', a: 'This site does not pick a winner. Use the checks on this page, compare the sourced starting prices, and run your own call volume on the dental cost page and the calculator where a vendor publishes enough to estimate a bill.' },
       { q: 'Are these tools ranked?', a: 'No. Rows are alphabetical. A sponsored listing is labeled and can appear first only on the one industry page it paid for. Payment does not change a price or the order of the other rows.' },
@@ -166,6 +172,9 @@ const GUIDES = [
       { h: 'Dispatch software', p: 'Check native ServiceTitan, Jobber, or Housecall Pro support. Some of those platforms also sell a built-in receptionist.' },
       { h: 'Billing model', p: 'Per-minute, per-call, and flat-rate plans cost very differently in a busy week. Compare them against your own call count on the cost pages, not against a typical shop size we do not publish.' },
       { h: 'Recording notice', p: 'If calls are recorded, check the caller\'s state on the call recording consent page.' },
+    ],
+    storyLinks: [
+      { href: '/best/multilingual/', label: 'Multilingual and Spanish pricing' },
     ],
     faqs: [
       { q: 'Which AI receptionist is best for an HVAC or plumbing shop?', a: 'This site does not pick a winner. Use the checks on this page, compare the sourced starting prices, and run your own call volume on the home-services cost page, the 3-tech HVAC shop cost page, and the calculator where a vendor publishes enough to estimate a bill.' },
@@ -352,6 +361,9 @@ const GUIDES = [
       { h: 'Books into your shop software', p: 'If you need the appointment in Tekmetric, Shopmonkey, AutoLeap, or another shop system, test that it lands there before you rely on it. Some listings are add-ons for one platform only.' },
       { h: 'Recording notice', p: "If calls are recorded, check the caller's state on the call recording consent page." },
     ],
+    storyLinks: [
+      { href: '/best/multilingual/', label: 'Multilingual and Spanish pricing' },
+    ],
     faqs: [
       { q: 'Do you have an auto-repair vendor directory?', a: 'Yes. The auto repair directory lists the vendors tagged for auto repair shops. This guide is the shorter table: vendors whose own pages name auto repair shops, with starting prices recorded from each vendor pricing page.' },
       { q: 'Which AI receptionist is best for an auto repair shop?', a: 'This site does not pick a winner. Compare the sourced starting prices, use the checks on this page, and run your own call volume on the calculator. If a listing is an add-on to shop software you do not use, it may not be a fit.' },
@@ -414,46 +426,34 @@ const GUIDES = [
     audience: 'callers who need Spanish or another language',
     description: 'Multilingual and Spanish AI receptionist pricing compared. A company is listed only when its own website says it handles Spanish or more than one language. Each card has the recorded price, the check date, and the sentence we read.',
     lede: 'This page is for businesses whose callers speak Spanish or another language. It is not a ranked list. Rows are alphabetical, sponsored listings are labeled, and payment does not change a price.',
-    scope: 'A company is listed only when its own website, opened in the week of 30 November 2026, says it handles Spanish or more than one language. The sentence and the page are cited under each name. A starting price is the text already recorded for that company, with the date it was checked.',
+    scope: 'A company is listed only when its own website, opened on 5 December 2026, says it handles Spanish or more than one language. The sentence and the page are cited in the table. A starting price is printed only when that company’s own pricing or product page shows it.',
     subsetNote: 'These are the companies whose own websites say they handle Spanish or more than one language.',
-    vendorSlugs: [
-      'abby-connect', 'dental-intelligence', 'dentina', 'dialzara', 'futuro-ai', 'hona-voice-ai',
-      'lexidesk', 'mango-voice-margo', 'my-ai-front-desk', 'phonely', 'rondah-ai', 'rosie',
-      'sameday-ai', 'viva-ai', 'zinng-ai',
-    ],
-    languageClaims: [
-      { slug: 'abby-connect', quote: 'Bilingual support: English and Spanish answering.', sourceUrl: 'https://www.abby.com/pricing/', sourceLabel: 'abby.com/pricing' },
-      { slug: 'dental-intelligence', quote: 'Instant, clear answers in almost any language.', sourceUrl: 'https://www.dentalintel.com/ai-receptionist', sourceLabel: 'dentalintel.com/ai-receptionist' },
-      { slug: 'dentina', quote: 'English + Spanish.', sourceUrl: 'https://dentina.ai/', sourceLabel: 'dentina.ai' },
-      { slug: 'dialzara', quote: '10 languages, including English and Spanish.', sourceUrl: 'https://dialzara.com/pricing', sourceLabel: 'dialzara.com/pricing' },
-      { slug: 'futuro-ai', quote: 'No extra charge for additional languages: all 53 languages are included.', sourceUrl: 'https://www.futurocorp.com/pricing', sourceLabel: 'futurocorp.com/pricing' },
-      { slug: 'hona-voice-ai', quote: 'Voice AI currently detects and supports 31 languages.', sourceUrl: 'https://www.hona.com/hona-voice-ai-pricing', sourceLabel: 'hona.com/hona-voice-ai-pricing' },
-      { slug: 'lexidesk', quote: 'Detects the caller’s language automatically, including Spanish.', sourceUrl: 'https://lexidesk.ai/pricing', sourceLabel: 'lexidesk.ai/pricing' },
-      { slug: 'mango-voice-margo', quote: '13+ languages, on the dental practices page next to Margo.', sourceUrl: 'https://mangovoice.com/dental/practices', sourceLabel: 'mangovoice.com/dental/practices' },
-      { slug: 'my-ai-front-desk', quote: '20+ languages.', sourceUrl: 'https://www.myaifrontdesk.com/pricing', sourceLabel: 'myaifrontdesk.com/pricing' },
-      { slug: 'phonely', quote: '1,000+ voice options across 50+ languages.', sourceUrl: 'https://www.phonely.ai/pricing', sourceLabel: 'phonely.ai/pricing' },
-      { slug: 'rondah-ai', quote: 'Rondah hears English, Spanish or French in the caller’s first words, and answers and books in it.', sourceUrl: 'https://www.rondah.ai/', sourceLabel: 'rondah.ai' },
-      { slug: 'rosie', quote: 'English and Spanish on every call.', sourceUrl: 'https://heyrosie.com/pricing', sourceLabel: 'heyrosie.com/pricing' },
-      { slug: 'sameday-ai', quote: 'English and Spanish.', sourceUrl: 'https://sameday.ai/pricing', sourceLabel: 'sameday.ai/pricing' },
-      { slug: 'viva-ai', quote: '100+ languages.', sourceUrl: 'https://www.getviva.ai/', sourceLabel: 'getviva.ai' },
-      { slug: 'zinng-ai', quote: 'Speaks fluent English, Spanish, and many other languages.', sourceUrl: 'https://zinng.ai', sourceLabel: 'zinng.ai' },
-    ],
+    layout: 'multilingual',
+    listChecked: MULTILINGUAL_CHECKED,
+    plainFaqs: true,
+    answerText: multilingualShortAnswer,
+    llms: multilingualLlms,
+    summaryLines: [multilingualShortAnswer.replaceAll('**', '')],
+    vendorSlugs: [...new Set(multilingualRows.map((row) => row.slug).filter(Boolean))],
     checks: [
       { h: 'Place a call in the language you need', p: 'Ask for a live demo in Spanish, or in the other language your callers use. Use a full name and a street address, and see whether the summary your team gets is usable.' },
-      { h: 'Read the sentence on their site', p: 'The quote under each name is copied from that company’s own page. If your language is not in that sentence, ask them before you buy.' },
+      { h: 'Read the sentence on their site', p: 'The wording in the table is from that company’s own page. If your language is not in that sentence, ask them before you buy.' },
       { h: 'Check the bill, not just the language', p: 'A starting price is not the monthly bill. Use the calculator with your own call count where the company publishes enough to estimate one.' },
     ],
     storyLinks: [
-      { href: '/industries/dental/', label: 'Dental directory' },
-      { href: '/industries/legal/', label: 'Law firm directory' },
-      { href: '/industries/medical/', label: 'Medical directory' },
-      { href: '/industries/property-management/', label: 'Property management directory' },
+      { href: '/cost/ai-vs-live-receptionist/', label: 'AI vs live receptionist cost' },
+      { href: '/cost/billing-models/', label: 'How companies charge' },
+      { href: '/ai-answering-service/', label: 'AI answering service' },
+      { href: '/best/hvac-plumbing/', label: 'HVAC and plumbing' },
+      { href: '/best/auto-repair/', label: 'Auto repair' },
+      { href: '/best/dentists/', label: 'Dentists' },
+      { href: '/cost/home-services/', label: 'Home services cost' },
+      { href: '/cost/dental/', label: 'Dental cost' },
+      { href: '/cost/medical/', label: 'Medical cost' },
+      { href: '/price-index/', label: 'Price index' },
+      { href: '/about/', label: 'About aiphonecompare' },
     ],
-    faqs: [
-      { q: 'Which multilingual AI receptionist should I buy?', a: 'This site does not pick a winner. Compare the sourced starting prices, read the language sentence from each company’s own page, and test a call in the language your customers use.' },
-      { q: 'Are these tools ranked?', a: 'No. Rows are alphabetical. A sponsored listing is labeled. Payment does not change a price or the order of the rows.' },
-      { q: 'Why is a company I know missing?', a: 'It is missing when we did not find a sentence on its own website, this week, that says it handles Spanish or more than one language. A claim we only saw on another website is not enough.' },
-    ],
+    faqs: multilingualFaqs,
   },
 ];
 
@@ -513,7 +513,7 @@ function buildGuide(guide, list) {
     : guide.subsetNote
       ? `${guide.subsetNote} ${sentence}`
       : `${ordered.length} vendors are in the ${industryLabel(guide.industryKey).toLowerCase()} directory used on this page. ${sentence}`;
-  const summary = [
+  const summary = guide.summaryLines || [
     countLine,
     guide.lede,
     range || (ordered.length
@@ -533,9 +533,9 @@ function buildGuide(guide, list) {
   const findings = industryFindings(ordered, undefined, undefined, { listChecked: guide.listChecked });
   const audience = guide.audience || (guide.kicker || industryLabel(guide.industryKey)).toLowerCase();
   const ownPages = Boolean(guide.subsetNote && /own pages/.test(guide.subsetNote));
-  const answer = industryAnswer(findings, { audience, own: ownPages });
+  const answer = guide.answerText || industryAnswer(findings, { audience, own: ownPages });
   const keyFindings = industryFindingsList(findings, { audience, own: ownPages });
-  const autoFaqs = guide.audience ? industryFaqs(guide, findings, audience) : [];
+  const autoFaqs = guide.plainFaqs || !guide.audience ? [] : industryFaqs(guide, findings, audience);
   const faqs = [...autoFaqs, ...(guide.extraFaqs || []), ...guide.faqs];
   const checks = [...guide.checks.slice(0, 1), ...(guide.extraChecks || []), ...guide.checks.slice(1)];
   const description = guide.seoDescription
