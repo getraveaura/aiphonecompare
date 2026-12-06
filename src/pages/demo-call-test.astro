@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import GridCta from '../components/GridCta.astro';
 import VendorMark from '../components/VendorMark.astro';
 import { articleNode, breadcrumbNode } from '../lib/answers.mjs';
 import { DEMO_CALL_TEST, DEMO_CALL_TEST_PATH } from '../lib/demo-call-test.mjs';
@@ -226,33 +225,38 @@ const jsonld = {
     }),
     breadcrumbNode([
       ['Home', site],
-      [title, pageUrl],
+      ['Demo lines', pageUrl],
     ]),
   ],
 };
 ---
 <Base title={title} description={description} jsonld={jsonld} modified={modified}>
-  <header class="page-intro call-intro">
+  <header class="page-intro guide-read">
     <div class="wrap">
-      <p class="eyebrow">Public demo lines · <time datetime={modified}>{formatDate(modified)}</time></p>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><span aria-current="page">Demo lines</span></li>
+        </ol>
+      </nav>
       <h1>{title}</h1>
       <p class="lead">{description}</p>
-      <p>We compare AI phone receptionists for small businesses. On Saturday night, 5 December 2026, we called the public demo lines we could verify on each company's own website.</p>
-      <p>Each call was a test for aiphonecompare.com. We said so when we were asked. We used the same five checks on every line: book a time, mention something urgent, ask a price, ask for a person, and try a little Spanish.</p>
-      <p>This is not a lab study, and it is not a ranking you should buy from alone.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#calls">See each call</a>
-        <a class="btn btn-secondary" href="/vendors/">Compare all services</a>
+        <a class="btn btn-primary btn-lg" href="#calls">See each call <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary btn-lg" href="/vendors/">Compare all services</a>
       </div>
+      <p class="byline">Saturday night, <time datetime={modified}>{formatDate(modified)}</time>.</p>
+      <p class="lead">We compare AI phone receptionists for small businesses. On Saturday night, 5 December 2026, we called the public demo lines we could verify on each company's own website.</p>
+      <p class="lead">Each call was a test for aiphonecompare.com. We said so when we were asked. We used the same five checks on every line: book a time, mention something urgent, ask a price, ask for a person, and try a little Spanish.</p>
+      <p class="lead">This is not a lab study, and it is not a ranking you should buy from alone.</p>
+      <ul>
+        {limits.map((item) => <li>{item}</li>)}
+      </ul>
     </div>
   </header>
-  <div class="wrap stack call-page">
-    <ul class="limit-list" aria-label="What this night of calls can and cannot tell you">
-      {limits.map((item) => <li>{item}</li>)}
-    </ul>
-
+  <div class="wrap stack guide-copy">
     <section aria-labelledby="stood-out-heading">
-      <h2 id="stood-out-heading" class="section-title">What stood out that night</h2>
+      <h2 id="stood-out-heading">What stood out that night</h2>
       <p>On this one Saturday night, <a href="#dentina">Dentina</a> went furthest on our five checks: it offered an earlier urgent appointment, named clear visit prices, and continued in Spanish.</p>
       <p><a href="#zinngai">Zinng.ai</a> was the only completed call that actually tried to transfer us to a person. Nobody picked up, which is not surprising late on a Saturday, and it left a message instead.</p>
       <p>Several other demos — including <a href="#smithai">Smith.ai</a>, <a href="#viva-ai">Viva AI</a>, <a href="#lexidesk">Lexidesk</a>, and <a href="#marlie-ai-towing">Marlie's towing line</a> — switched into Spanish and stayed there.</p>
@@ -261,7 +265,7 @@ const jsonld = {
     </section>
 
     <section id="calls" aria-labelledby="calls-heading">
-      <h2 id="calls-heading" class="section-title">The calls, one card each</h2>
+      <h2 id="calls-heading">The calls, one card each</h2>
       <p class="price-cards-caption" id="calls-caption">Saturday night, 5 December 2026. Times are Pacific. Not a ranking.</p>
       <ul class="link-chips" aria-label="Jump to a call">
         {calls.map((call) => {
@@ -269,21 +273,20 @@ const jsonld = {
           return <li><a href={`#${row.id}`}>{row.name}</a></li>;
         })}
       </ul>
-      <ul class="price-cards call-grid balanced" role="list" aria-labelledby="calls-caption">
+      <ul class="lang-list" role="list" aria-labelledby="calls-caption">
         {calls.map((call) => {
           const row = bySlug[call.slug];
           return (
-            <li class="price-card call-card" id={row.id}>
+            <li class="story-card" id={row.id}>
               <div class="price-card-head">
                 <VendorMark slug={call.slug} name={row.name} />
                 <h3><a href={hrefFor(call.slug)}>{row.name}</a></h3>
               </div>
-              <p class="call-kicker"><span class="badge">{call.kicker}</span></p>
-              <p class="call-when">{call.when}</p>
-              {call.summary && <p class="call-short">{call.checks && <strong>In short: </strong>}{call.summary}</p>}
-              {call.paragraphs?.map((paragraph) => <p class="call-short">{paragraph}</p>)}
+              <p class="story-meta"><span class="badge-source">{call.kicker}</span><span>{call.when}</span></p>
+              {call.summary && <p>{call.checks && <strong>In short: </strong>}{call.summary}</p>}
+              {call.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
               {call.checks && (
-                <dl class="call-checks">
+                <dl class="record">
                   {call.checks.map(([label, text]) => (
                     <div>
                       <dt>{label}</dt>
@@ -301,12 +304,11 @@ const jsonld = {
             </li>
           );
         })}
-        <GridCta count={calls.length} href="/vendors/" title="Compare all services" text="Every service we track, with the sourced starting price" />
       </ul>
     </section>
 
     <section aria-labelledby="scored-heading">
-      <h2 id="scored-heading" class="section-title">How we scored these calls</h2>
+      <h2 id="scored-heading">How we scored these calls</h2>
       <p>We used a simple rubric: did it answer, could it book a time, how did it handle something urgent, what price did it give, could it hand us to a person, and did it continue in Spanish.</p>
       <p>When the demo was a sample dental office, law firm, or tow shop, we scored whether the price for that service was clear. We did not compare those visit or job prices with the company's monthly plan on our site. When the demo was the company's own helper, we compared plan prices with what we currently list, and, for My AI Front Desk, Upfirst, and Allo, with the company's own pricing page on 5 December 2026.</p>
       <p>Full notes and scores are kept internally. This page is the public, plain-language version.</p>
@@ -314,11 +316,11 @@ const jsonld = {
 
     <p class="note">These results are from one call to each public demo line on Saturday night, 5 December 2026, for aiphonecompare.com. Demo lines change, and a receptionist set up for your own business can behave differently. We do not sell rankings.</p>
 
-    <section class="call-next" aria-labelledby="next-heading">
-      <h2 id="next-heading" class="section-title">Compare them on our site</h2>
+    <section aria-labelledby="next-heading">
+      <h2 id="next-heading">Compare them on our site</h2>
       <p>Each card links to that company's pricing and review page. The full list, in A to Z order, is the compare page. A starting price is not a ranking, and one demo call is not the whole product.</p>
       <div class="cta">
-        <a class="btn btn-primary btn-lg" href="/vendors/">Compare all services</a>
+        <a class="btn btn-primary btn-lg" href="/vendors/">Compare all services <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-secondary btn-lg" href="/pricing/">See starting prices</a>
       </div>
     </section>
