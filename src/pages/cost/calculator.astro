@@ -12,18 +12,25 @@ import QuickAnswer from '../../components/QuickAnswer.astro';
 import Faq from '../../components/Faq.astro';
 import SetupNextStep from '../../components/SetupNextStep.astro';
 import { PAGE_UPDATED } from '../../lib/seo-files.mjs';
+import { marketFindings, sbRangeText } from '../../lib/quotable.mjs';
 const quote = quoteDirectory(vendors, models, DEFAULT_INPUT);
 const hire = hireQuote();
 const hireAi = lowestReadyMonthly(quote.priced);
 const hireGap = hireAi ? hireSavingsCents(hire.monthlyCents, hireAi.monthlyCents) : null;
 const wageTimesYear = (HIRE_WAGE.medianHourly * HIRE_WAGE.fullTimeHours).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
-const description = 'Free calculator. Compare real AI receptionist prices from each company and see a monthly bill before you buy. No sign-up.';
+const pageTitle = 'AI receptionist cost calculator';
+const heading = 'AI receptionist cost and pricing';
+const description = 'AI receptionist pricing and AI answering service cost, using published prices. See your AI receptionist cost before you buy. Free, no sign-up.';
+// Same range the cost page prints for ready-made plans at 150 calls of 3 minutes.
+const costRange = sbRangeText(marketFindings());
+// Printed on /cost/ai-vs-live-receptionist/ for a live receptionist at that volume.
+const liveRange = '$1,347.75 to $1,680';
 const pageUrl = new URL('/cost/calculator/', Astro.site).href;
 const calcFaqs = calculatorFaqs(quote);
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebPage', name: 'Free calculator: compare real AI prices', description, url: pageUrl, isPartOf: { '@id': new URL('/#website', Astro.site).href }, dateModified: PAGE_UPDATED },
+    { '@type': 'WebPage', name: pageTitle, description, url: pageUrl, isPartOf: { '@id': new URL('/#website', Astro.site).href }, dateModified: PAGE_UPDATED },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -36,7 +43,7 @@ const jsonld = {
   ],
 };
 ---
-<Base title="Free calculator: compare real AI prices" description={description} jsonld={jsonld} modified={PAGE_UPDATED} ogImage="/og/cost.png">
+<Base title={pageTitle} description={description} jsonld={jsonld} modified={PAGE_UPDATED} ogImage="/og/cost.png">
   <header class="page-intro guide-read">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -46,10 +53,11 @@ const jsonld = {
           <li><span aria-current="page">Calculator</span></li>
         </ol>
       </nav>
-      <h1>Calculate your monthly AI receptionist bill</h1>
+      <h1>{heading}</h1>
       <QuickAnswer text={calculatorAnswer(quote)} />
       {quote.checked && <p class="byline">Last updated <time datetime={quote.checked}>{formatDate(quote.checked)}</time>.</p>}
-      <p class="lead">Free calculator. Compare real prices and see a monthly bill before you buy. The table starts at 150 calls a month, 3 minutes each. For Spanish and other languages, see <a href="/best/multilingual/">multilingual and Spanish pricing</a>. For the AI receptionist pricing guide, start on the <a href="/cost/">cost page</a>. To compare with a person who answers the phone, see the <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost comparison</a>. For how companies charge, see the <a href="/cost/billing-models/">answering service cost per month by billing model</a>. <a href="/vendors/ruby/">Ruby</a>'s row is a live receptionist plan, not an AI plan. <a href="/vendors/bland-ai/">Bland AI</a> and <a href="/vendors/elevenlabs-ai-receptionist/">ElevenLabs</a> are platforms you build. <a href="/vendors/jobber-ai-receptionist/">Jobber</a> is an add-on.</p>
+      <p class="lead">How much does an AI receptionist cost? On the <a href="/cost/">cost page</a>, ready-made plans that publish a full price run {costRange} at 150 calls of 3 minutes. A live receptionist at that same volume runs {liveRange} on the <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost comparison</a>. How each company charges is in the <a href="/cost/billing-models/">answering service cost per month by billing model</a>.</p>
+      <p class="lead">Free calculator. Compare real prices and see a monthly bill before you buy. The table starts at 150 calls a month, 3 minutes each. For Spanish and other languages, see <a href="/best/multilingual/">multilingual and Spanish pricing</a>. <a href="/vendors/ruby/">Ruby</a>'s row is a live receptionist plan, not an AI plan. <a href="/vendors/bland-ai/">Bland AI</a> and <a href="/vendors/elevenlabs-ai-receptionist/">ElevenLabs</a> are platforms you build. <a href="/vendors/jobber-ai-receptionist/">Jobber</a> is an add-on.</p>
       <ul class="trust-chips"><li>Free, no sign-up</li><li>Real prices from each company</li><li>Rankings not for sale</li></ul>
       <p class="tool-line">Already paying for one? <a id="overpaying-link" href="/overpaying/">Compare what you pay with these plans</a>.</p>
       <p class="tool-line">Thinking about a live receptionist instead? See <a href="/cost/ai-vs-live-receptionist/">what live and AI cost at 50, 150 and 300 calls</a>.</p>
