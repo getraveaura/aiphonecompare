@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import PlainIntro from '../components/PlainIntro.astro';
 import { articleNode, breadcrumbNode } from '../lib/answers.mjs';
+import { firstPublished } from '../lib/first-published.mjs';
 import { comparisonGraph } from '../lib/schema.mjs';
 import models from '../data/cost-models.json';
 import { formatDate } from '../lib/stories.mjs';
@@ -56,7 +57,7 @@ const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebPage', name: title, url: pageUrl, description, isPartOf: { '@id': new URL('/#website', Astro.site).href }, ...(latest ? { dateModified: latest } : {}) },
-    articleNode({ url: pageUrl, headline: title, description, modified: latest, citations: shown.flatMap((vendor) => (vendor.sources || []).slice(0, 1)), site }),
+    articleNode({ url: pageUrl, headline: title, description, modified: latest, published: firstPublished('/ai-vs-virtual-receptionist/'), citations: shown.flatMap((vendor) => (vendor.sources || []).slice(0, 1)), site }),
     breadcrumbNode([['Home', site], [title, pageUrl]]),
     { '@type': 'FAQPage', mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
     ...comparisonGraph({ vendors: shown, providers: models.providers, pageUrl, listName: title, dateModified: latest, site }),

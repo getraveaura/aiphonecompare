@@ -1,20 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SHOW_OFFER_PROOF, TEARDOWN } from '../lib/offers.mjs';
+import { breadcrumbNode } from '../lib/answers.mjs';
 import OfferProof from '../components/OfferProof.astro';
 import OtherOffers from '../components/OtherOffers.astro';
 import AuditCta from '../components/AuditCta.astro';
 const pageUrl = new URL(TEARDOWN.path, Astro.site).href;
+const site = new URL('/', Astro.site).href;
 const price = TEARDOWN.price;
 const jsonld = {
   '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'Competitor check-up',
-  serviceType: 'Competitor price and visibility report for companies that sell AI phone answering',
-  description: 'A report for companies that sell AI phone answering: how your prices compare with 3 to 5 rivals, whether ChatGPT and Google recommend you, what confuses buyers on your pricing page, and 5 clear fixes.',
-  provider: { '@type': 'Organization', name: 'aiphonecompare', url: new URL('/', Astro.site).href },
-  url: pageUrl,
-  offers: { '@type': 'Offer', price: String(price), priceCurrency: 'USD', url: pageUrl, availability: 'https://schema.org/InStock' },
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'Competitor check-up',
+      serviceType: 'Competitor price and visibility report for companies that sell AI phone answering',
+      description: 'A report for companies that sell AI phone answering: how your prices compare with 3 to 5 rivals, whether ChatGPT and Google recommend you, what confuses buyers on your pricing page, and 5 clear fixes.',
+      provider: { '@type': 'Organization', name: 'aiphonecompare', url: site },
+      url: pageUrl,
+      offers: { '@type': 'Offer', price: String(price), priceCurrency: 'USD', url: pageUrl, availability: 'https://schema.org/InStock' },
+    },
+    breadcrumbNode([['Home', site], ['Competitor check-up', pageUrl]]),
+  ],
 };
 const included = [
   ['Your prices next to your rivals', 'Your plans side by side with 3 to 5 of your closest competitors, and what each one really costs a customer per month at different call amounts.'],

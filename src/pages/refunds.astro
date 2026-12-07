@@ -1,7 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import { breadcrumbNode } from '../lib/answers.mjs';
+const description = 'Refunds for the $49 Industry spotlight, the $199 Competitor check-up, the done-for-you setup guarantee, and the optional monthly care plan (cancel anytime; billing stops at the end of the paid month).';
+const pageUrl = new URL('/refunds/', Astro.site).href;
+const site = new URL('/', Astro.site).href;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', name: 'Refund policy', url: pageUrl, description, isPartOf: { '@id': `${site}#website` } },
+    breadcrumbNode([['Home', site], ['Refund policy', pageUrl]]),
+  ],
+};
 ---
-<Base title="Refund policy" description="Refunds for the $49 Industry spotlight, the $199 Competitor check-up, the done-for-you setup guarantee, and the optional monthly care plan (cancel anytime; billing stops at the end of the paid month).">
+<Base title="Refund policy" description={description} jsonld={jsonld}>
   <article class="wrap prose page-intro legal">
     <h1>Refund policy</h1>
     <p class="note">Last updated: November 14, 2026</p>

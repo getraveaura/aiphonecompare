@@ -101,6 +101,11 @@ const jsonld = {
       isPartOf: { '@id': `${site}#website` },
       datePublished: published,
       dateModified: published,
+      mentions: [
+        { '@id': `${pageUrl}#ab-1609` },
+        { '@id': `${pageUrl}#ab-1979` },
+        { '@id': `${pageUrl}#sb-574` },
+      ],
     },
     articleNode({
       url: pageUrl,
@@ -111,6 +116,30 @@ const jsonld = {
       citations: official.map(([, href]) => href),
       site,
     }),
+    {
+      '@type': 'Legislation',
+      '@id': `${pageUrl}#ab-1609`,
+      name: 'AB 1609',
+      legislationIdentifier: 'AB 1609',
+      legislationJurisdiction: 'US-CA',
+      url: 'https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1609',
+    },
+    {
+      '@type': 'Legislation',
+      '@id': `${pageUrl}#ab-1979`,
+      name: 'AB 1979',
+      legislationIdentifier: 'AB 1979',
+      legislationJurisdiction: 'US-CA',
+      url: 'https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1979',
+    },
+    {
+      '@type': 'Legislation',
+      '@id': `${pageUrl}#sb-574`,
+      name: 'SB 574',
+      legislationIdentifier: 'SB 574',
+      legislationJurisdiction: 'US-CA',
+      url: 'https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB574',
+    },
     breadcrumbNode([
       ['Home', site],
       ['California AI rules', pageUrl],
@@ -142,7 +171,7 @@ const jsonld = {
         <a class="btn btn-secondary btn-lg" href="/vendors/">Compare all services</a>
       </div>
       <p class="byline">Updated <time datetime={published}>6 December 2026</time>. This is not legal advice.</p>
-      <p class="lead">We checked the official bill text, and we compared it with <a href="/demo-call-test/">what happened when we called 14 AI receptionist lines</a>. This page is general information. Talk with your own lawyer about your situation.</p>
+      <p class="lead">We checked the official bill text, and we compared it with <a href="/demo-call-test/">what happened when we called 14 AI receptionist lines</a>. This page is general information. Talk with your own lawyer about your situation. State call-recording consent rules are on <a href="/call-recording-consent-by-state/">call recording consent by state</a>. To compare services by price, see <a href="/best/ai-phone-receptionists/">best AI phone receptionists</a>.</p>
     </div>
   </header>
   <div class="wrap stack guide-copy">

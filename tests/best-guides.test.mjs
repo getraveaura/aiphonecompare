@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { buildBestGuides, bestPathForIndustry } from '../src/lib/best-guides.mjs';
+import { buildBestGuides, bestGuidesForVendor, bestPathForIndustry } from '../src/lib/best-guides.mjs';
 import vendors from '../src/data/vendors.json' with { type: 'json' };
 
 const pages = buildBestGuides();
@@ -68,6 +68,14 @@ test('industry pages can link to the matching guide', () => {
   assert.match(industry, /bestPathForIndustry/);
   assert.match(read('src/pages/index.astro'), /getBestGuides/);
   assert.match(read('src/layouts/Base.astro'), /href="\/best\/"/);
+  assert.match(read('src/layouts/Base.astro'), /href="\/best\/under-50\/"/);
+  assert.match(read('src/layouts/Base.astro'), /href="\/best\/under-200\/"/);
+  const bySlug = Object.fromEntries(vendors.map((vendor) => [vendor.slug, vendor]));
+  assert.deepEqual(bestGuidesForVendor(bySlug.arini).map((link) => link.href), ['/best/dentists/']);
+  assert.deepEqual(bestGuidesForVendor(bySlug.weave).map((link) => link.href), ['/best/veterinarians/', '/best/dentists/']);
+  assert.ok(bestGuidesForVendor(bySlug.upfirst).length <= 2);
+  assert.match(read('src/pages/vendors/[slug].astro'), /bestGuidesForVendor/);
+  assert.match(read('src/components/Industry.astro'), /class="crumbs"/);
 });
 
 test('the veterinary guide lists only Weave and does not invent a vet directory', () => {
@@ -144,7 +152,7 @@ test('the multilingual page keeps one URL and uses only the 5 December 2026 answ
   assert.equal(page.h1, 'Multilingual and Spanish AI receptionist pricing');
   assert.equal(page.title, 'Multilingual & Spanish AI prices compared');
   assert.ok((`${page.title} | aiphonecompare`).length <= 60);
-  assert.equal(page.date, '2026-12-05');
+  assert.equal(page.date, '2026-12-07');
   assert.equal(page.faqs.length, 6);
   assert.ok(page.faqs.every((item) => words(item.a) >= 40 && words(item.a) <= 60), page.faqs.map((item) => words(item.a)).join(','));
   assert.match(page.answer, /\$29/);

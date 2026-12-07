@@ -1,10 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import data from '../data/vendors.json';
+import { breadcrumbNode } from '../lib/answers.mjs';
 const SITE = 'https://aiphonecompare.com';
+const pageUrl = new URL('/badge/', Astro.site).href;
+const site = new URL('/', Astro.site).href;
+const description = 'A free badge for AI receptionist vendors listed on aiphonecompare, linking to their verified listing.';
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', name: 'Listed on aiphonecompare badge', url: pageUrl, description, isPartOf: { '@id': `${site}#website` } },
+    breadcrumbNode([['Home', site], ['Badge', pageUrl]]),
+  ],
+};
 const snip = (v) => `<a href="${SITE}/vendors/${v.slug}/" rel="noopener"><img src="${SITE}/badge.svg" alt="Listed on aiphonecompare" width="200" height="44"></a>`;
 ---
-<Base title="Listed on aiphonecompare badge" description="A free badge for AI receptionist vendors listed on aiphonecompare, linking to their verified listing.">
+<Base title="Listed on aiphonecompare badge" description={description} jsonld={jsonld}>
   <header class="page-intro">
     <div class="wrap">
       <h1>"Listed on aiphonecompare" badge</h1>

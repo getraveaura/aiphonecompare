@@ -16,11 +16,27 @@ import stories from '../../data/stories.json';
 import priceLog from '../../data/price-changes.json';
 import { catchGroups, formatDate, storiesForVendor } from '../../lib/stories.mjs';
 import { linksForVendor } from '../../lib/landings.mjs';
+import { bestGuidesForVendor } from '../../lib/best-guides.mjs';
+import { getBudgets } from '../../lib/alternatives.mjs';
 import { hasAlternativesPage, alternativesPath } from '../../lib/alternatives.mjs';
-import { vendorOffer } from '../../lib/schema.mjs';
+import { offersFromPlanCards, vendorOffer } from '../../lib/schema.mjs';
+import { planEntry } from '../../lib/plans.mjs';
+import planCards from '../../data/price-plans.json';
 import { outboundLink, REFERRAL_NOTE } from '../../lib/outbound.mjs';
-import { vendorSummary, vendorFaqs, sourceLinks, articleNode, productNode, breadcrumbNode } from '../../lib/answers.mjs';
+import { firstPublished } from '../../lib/first-published.mjs';
+import { vendorSummary, vendorFaqs, sourceLinks, articleNode, productNode, breadcrumbNode, vendorMetaDescription, receptionistKind } from '../../lib/answers.mjs';
+import AirPaths from '../../components/AirPaths.astro';
 import Faq from '../../components/Faq.astro';
+import {
+  RINGCENTRAL_ANSWERS,
+  RINGCENTRAL_DESCRIPTION,
+  RINGCENTRAL_FAQS,
+  RINGCENTRAL_INTRO,
+  RINGCENTRAL_LEAD,
+  RINGCENTRAL_PATHS,
+  RINGCENTRAL_SLUG,
+  RINGCENTRAL_TITLE,
+} from '../../lib/ringcentral.mjs';
 import DemoCall from '../../components/DemoCall.astro';
 import { demoCallFor, pageModified } from '../../lib/demo-calls.mjs';
 import { demoCallTestFor } from '../../lib/demo-call-test.mjs';
@@ -55,8 +71,14 @@ const vendorCatches = relatedStories.flatMap((story) => story.catches || []);
 const catchSet = catchGroups(stories, { vendorSlug: v.slug });
 const priceChanges = priceLog.changes.filter((change) => change.vendorSlug === v.slug);
 const guides = linksForVendor(v.slug);
-const summary = vendorSummary(v, priceLog.changes);
-const faqs = vendorFaqs(v, priceLog.changes);
+const bestLinks = bestGuidesForVendor(v);
+if (bestLinks.length < 2) {
+  const budget = getBudgets().find((page) => page.listed.some((row) => row.vendor.slug === v.slug));
+  if (budget && !bestLinks.some((link) => link.href === budget.path)) bestLinks.push({ href: budget.path, label: budget.h1 });
+}
+const isAir = v.slug === RINGCENTRAL_SLUG;
+const summary = isAir ? RINGCENTRAL_LEAD : vendorSummary(v, priceLog.changes);
+const faqs = isAir ? RINGCENTRAL_FAQS : vendorFaqs(v, priceLog.changes);
 const summarySources = sourceLinks(v.sources, 3);
 // Title and meta for these four pages lead with pricing. Dollar amounts appear
 // only when the same figure is already on this page and on the vendor's own
@@ -78,11 +100,36 @@ const seoCopy = {
     title: 'Rondah AI Pricing (2026): $750/mo',
     description: 'Rondah AI pricing starts at $750 a month for one location, month to month, with no setup fee. See plans, reviews and dental alternatives.',
   },
+  [RINGCENTRAL_SLUG]: {
+    title: RINGCENTRAL_TITLE,
+    description: RINGCENTRAL_DESCRIPTION,
+  },
 };
 const seo = seoCopy[v.slug];
-const description = seo?.description || `${summary[0]} Features, integrations and sources. Last checked ${v.last_checked}.`.slice(0, 300);
+const description = seo?.description || vendorMetaDescription(v);
 const outbound = outboundLink(v);
-const offer = vendorOffer(v);
+const provider = models.providers.find((p) => p.slug === v.slug);
+const priceChecked = provider?.checked || v.last_checked || '';
+const product = productNode({ vendor: v, provider, checked: priceChecked, url: new URL(`/vendors/${v.slug}/`, Astro.site).href });
+const planOffers = product ? [] : offersFromPlanCards(v, planEntry(v, planCards));
+const kind = receptionistKind(v, provider);
+const planNode = !product && planOffers.length ? {
+  '@type': kind === 'live' ? 'Service' : 'SoftwareApplication',
+  '@id': `${new URL(`/vendors/${v.slug}/`, Astro.site).href}#${kind === 'live' ? 'service' : 'software'}`,
+  name: v.name,
+  ...(v.website ? { url: v.website } : {}),
+  ...(kind === 'live'
+    ? {
+      serviceType: 'Live virtual receptionist (human-staffed)',
+      provider: { '@type': 'Organization', name: v.name, ...(v.website ? { url: v.website } : {}) },
+    }
+    : {
+      applicationCategory: 'BusinessApplication',
+      ...(kind === 'hybrid' ? { category: 'Hybrid AI and live receptionist' } : {}),
+    }),
+  offers: planOffers.length === 1 ? planOffers[0] : planOffers,
+} : null;
+const offer = product || planNode ? null : vendorOffer(v);
 const vendorOrg = { '@type': 'Organization', name: v.name };
 if (v.website) vendorOrg.url = v.website;
 if (offer) vendorOrg.makesOffer = offer;
@@ -97,18 +144,29 @@ const webPage = {
   about: vendorOrg,
 };
 if (modified) webPage.dateModified = modified;
-const provider = models.providers.find((p) => p.slug === v.slug);
-const product = productNode({ vendor: v, provider, checked: models.checked, url: pageUrl });
-const pageYear = (v.last_checked || models.checked || '').slice(0, 4);
+const pageYear = (v.last_checked || '').slice(0, 4);
 const pageTitle = seo?.title || `${v.name} pricing & review${pageYear ? ` (${pageYear})` : ''}`;
+const datasetId = new URL('/data/#dataset', Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
     webPage,
-    articleNode({ url: pageUrl, headline: pageTitle, description, modified, citations: v.sources, site }),
+    articleNode({ url: pageUrl, headline: pageTitle, description, modified, published: firstPublished(v.slug), citations: v.sources, site, basedOn: datasetId }),
     breadcrumbNode([['Home', site], ['Vendors', new URL('/vendors/', Astro.site).href], [v.name, pageUrl]]),
     { '@type': 'FAQPage', mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
     ...(product ? [product] : []),
+    ...(planNode ? [planNode] : []),
+    ...(isAir ? [{
+      '@type': 'ItemList',
+      name: 'Ways to buy RingCentral AI Receptionist',
+      itemListElement: RINGCENTRAL_PATHS.map((row, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: row.name,
+        description: row.price,
+        url: row.sourceHref,
+      })),
+    }] : []),
   ],
 };
 
@@ -116,11 +174,18 @@ const jsonld = {
 <Base title={pageTitle} description={description} jsonld={jsonld} modified={modified}>
   <header class="page-intro">
     <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/vendors/">Vendors</a></li>
+          <li><span aria-current="page">{v.name}</span></li>
+        </ol>
+      </nav>
       <VerifyStrip />
       <h1 class="with-mark"><VendorMark slug={v.slug} name={v.name} />{v.name}</h1>
       {v.sponsored && <p><span class="badge">Sponsored</span></p>}
       {siteOffline(v) && <p class="offline-note" role="note"><span class="badge badge-warn">{offlineLabel(v)}</span> {v.site_status.note}</p>}
-      <PlainIntro text={`What ${v.name} costs, what it does and how it compares, taken from its own public pages.`} secondary={['/vendors/', 'Compare with others']} />
+      <PlainIntro text={isAir ? RINGCENTRAL_INTRO : `What ${v.name} costs, what it does and how it compares, taken from its own public pages.`} secondary={['/vendors/', 'Compare with others']} />
       <AnswerSummary sentences={summary} verified={v.last_checked} sources={summarySources} />
       {outbound && <p class="vendor-visit"><a class="btn btn-ghost" href={outbound.href} rel={outbound.rel} data-vendor-slug={v.slug} data-vendor-referral={outbound.isReferral ? "1" : "0"}>Visit {(v.website || outbound.href).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} <span aria-hidden="true">↗</span></a></p>}
       {outbound?.isReferral && <p class="note referral-note">{REFERRAL_NOTE}</p>}
@@ -131,15 +196,18 @@ const jsonld = {
       {facts.map(([label, val]) => label === 'Starting price' ? (
         <section class="fact fact-price">
           <h2>{label}</h2>
+          {isAir && <p>{RINGCENTRAL_ANSWERS.cost}</p>}
           <PricePlans vendor={v} meta />
         </section>
       ) : (
         <section class="fact">
           <h2>{label}</h2>
           <p>{val || <span class="missing">Not verified</span>}</p>
+          {isAir && label.startsWith('HIPAA') && <p>How this site reads a privacy agreement is on <a href="/about/">about</a>. This is not a medical claim.</p>}
         </section>
       ))}
     </div>
+    {isAir && <AirPaths />}
     <dl class="record">
       {details.map(([label, val]) => (
         <div>
@@ -156,6 +224,14 @@ const jsonld = {
       <p class="vendor-alt"><a class="btn btn-ghost" href={alternativesPath(v.slug)}>Compare {v.name} alternatives <span class="arrow" aria-hidden="true">→</span></a></p>
     )}
     <p>All published starting prices are on <a href="/pricing/">the starting-price list</a>. For AI receptionist pricing and cost at your call volume, see the <a href="/cost/">cost page</a>. Phone-recording statutes are on <a href="/call-recording-consent-by-state/">call recording consent by state</a>.</p>
+    <p><a href="/cost/billing-models/">How {v.name} bills, compared with other answering services</a>. <a href="/best/ai-phone-receptionists/">Best AI phone receptionists, compared</a>. <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost at 50, 150 and 300 calls</a>.</p>
+    {isAir && (
+      <p>
+        Other sourced plans, not a ranked list: <a href="/vendors/smith-ai/">Smith.ai</a> and <a href="/vendors/ruby/">Ruby</a>.
+        Languages are on <a href="/best/multilingual/">multilingual and Spanish pricing</a>.
+        See also <a href="/best/ai-phone-receptionists/">best AI phone receptionists</a>, <a href="/ai-answering-service/">AI answering service</a>, <a href="/price-index/">the price index</a>, and <a href="/done-for-you/">done-for-you setup</a>.
+      </p>
+    )}
     {v.slug === 'smith-ai' && (
       <p>Call-volume examples are on <a href="/cost/smith-ai/">Smith.ai pricing</a>.</p>
     )}
@@ -164,6 +240,12 @@ const jsonld = {
     )}
     {v.slug === 'elevenlabs-ai-receptionist' && (
       <p>The Agents pricing page lists a Multilingual feature and does not name Spanish. Reception.ai is a different product, with its own prices, on <a href="/best/multilingual/">multilingual and Spanish pricing</a>.</p>
+    )}
+    {bestLinks.length > 0 && (
+      <p>
+        Guides this service belongs on:
+        {bestLinks.map((guide, index) => <>{index ? ', ' : ''}<a href={guide.href}>{guide.label}</a></>)}.
+      </p>
     )}
     {guides.length > 0 && (
       <p>

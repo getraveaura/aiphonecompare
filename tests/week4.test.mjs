@@ -37,7 +37,7 @@ test('the three new pages carry FAQ, breadcrumbs, and a prices-checked line', ()
 test('property directory dollars are already in the property vendor records', () => {
   const page = read('src/pages/industries/property-management.astro');
   const property = vendors.filter((vendor) => vendor.industries.includes('property'));
-  assert.equal(property.length, 11);
+  assert.equal(property.length, 12);
   const blob = JSON.stringify(property);
   for (const amount of dollars(page)) assert.ok(blob.includes(amount), amount);
   assert.match(page, /oncrew\.ai\/answering\/property-management/);

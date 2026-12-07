@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { vendorSummary, vendorFaqs, industrySummary, compareSummary, productNode, articleNode, sourceLinks } from '../src/lib/answers.mjs';
+import { vendorSummary, vendorFaqs, industrySummary, compareSummary, productNode, articleNode, sourceLinks, vendorMetaDescription } from '../src/lib/answers.mjs';
 import { buildLandings, costHubSummary } from '../src/lib/landings.mjs';
 
 const vendors = JSON.parse(fs.readFileSync('src/data/vendors.json', 'utf8'));
@@ -84,10 +84,40 @@ test('Product offers use only numeric published plan fees from the cost model', 
   }
 });
 
-test('Article node carries dateModified and https citations only', () => {
-  const a = articleNode({ url: 'https://aiphonecompare.com/a/', headline: 'H', description: 'D', modified: '2026-11-04', citations: ['https://x.com/', 'http://y.com/', 'https://x.com/'] });
+test('Article node carries dateModified, an image, and https citations only', () => {
+  const a = articleNode({ url: 'https://aiphonecompare.com/a/', headline: 'H', description: 'D', modified: '2026-11-04', published: '2026-11-06', citations: ['https://x.com/', 'http://y.com/', 'https://x.com/'] });
   assert.equal(a['@type'], 'Article');
   assert.equal(a.dateModified, '2026-11-04');
+  assert.equal(a.datePublished, '2026-11-06');
+  assert.equal(a.image, 'https://aiphonecompare.com/og.png');
   assert.deepEqual(a.citation, ['https://x.com/']);
+  assert.equal(a.aggregateRating, undefined);
   assert.equal(sourceLinks(['https://a.com/1', 'https://a.com/2'])[1].label, 'a.com (2)');
+});
+
+test('vendor meta descriptions end on a sentence and Ruby is a live service', () => {
+  const ruby = vendors.find((vendor) => vendor.slug === 'ruby');
+  const rubyText = vendorMetaDescription(ruby);
+  assert.ok(rubyText.length <= 160, rubyText);
+  assert.match(rubyText, /[.!?]$/);
+  assert.match(rubyText, /\$255\/mo/);
+  assert.doesNotMatch(rubyText, /\$1,7$/);
+  assert.match(rubyText, /2 December 2026/);
+  for (const vendor of vendors) {
+    const text = vendorMetaDescription(vendor);
+    assert.ok(text.length <= 160, `${vendor.slug} ${text.length}: ${text}`);
+    assert.match(text, /[.!?]$/, vendor.slug);
+    assert.doesNotMatch(text, /\s$/, vendor.slug);
+  }
+  const provider = models.providers.find((item) => item.slug === 'ruby');
+  const node = productNode({ vendor: ruby, provider, checked: provider.checked, url: 'https://aiphonecompare.com/vendors/ruby/' });
+  assert.equal(node['@type'], 'Service');
+  assert.equal(node.serviceType, 'Live virtual receptionist (human-staffed)');
+  assert.match(node.offers.description, /checked 2026-12-02/);
+  assert.equal(node.category, undefined);
+  assert.equal(node.aggregateRating, undefined);
+  assert.equal(node.review, undefined);
+  const smith = vendors.find((vendor) => vendor.slug === 'smith-ai');
+  const smithNode = productNode({ vendor: smith, provider: models.providers.find((item) => item.slug === 'smith-ai'), checked: '2026-12-05', url: 'https://aiphonecompare.com/vendors/smith-ai/' });
+  assert.equal(smithNode.category, 'Hybrid AI and live receptionist');
 });

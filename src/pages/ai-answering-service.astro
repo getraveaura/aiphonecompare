@@ -8,6 +8,7 @@ import data from '../data/vendors.json';
 import { byPublishedMonthlyPrice, lowestMonthly, lowestMonthlyListing } from '../lib/price.mjs';
 import { formatDate } from '../lib/stories.mjs';
 import { latestChecked } from '../lib/schema.mjs';
+import { breadcrumbNode } from '../lib/answers.mjs';
 const vendors = byPublishedMonthlyPrice(data);
 const low = lowestMonthlyListing(data);
 const lowAmount = low ? lowestMonthly(low.starting_price) : null;
@@ -29,10 +30,12 @@ const latestLabel = latest ? formatDate(latest) : '';
 const title = 'AI answering service comparison';
 const description = 'Compare AI answering services by the monthly starting price published in each listing. Prices we could not verify are marked Not verified.';
 const pageUrl = new URL('/ai-answering-service/', Astro.site).href;
+const site = new URL('/', Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebPage', name: title, url: pageUrl, description, isPartOf: { '@id': new URL('/#website', Astro.site).href }, ...(latest ? { dateModified: latest } : {}) },
+    breadcrumbNode([['Home', site], ['AI answering service', pageUrl]]),
     { '@type': 'FAQPage', mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
   ],
 };
@@ -65,7 +68,7 @@ const caption = 'Sorted by the lowest monthly dollar amount written in each list
     <section aria-labelledby="compare-heading">
       <h2 id="compare-heading" class="section-title">Comparison table</h2>
       <VendorTable vendors={vendors} caption={caption}/>
-      <p class="good-to-know"><strong>Good to know:</strong> recording a call has rules that differ by state. See <a href="/call-recording-consent-by-state/">call recording consent by state</a> (not legal advice).</p>
+      <p class="good-to-know"><strong>Good to know:</strong> recording a call has rules that differ by state. See <a href="/call-recording-consent-by-state/">call recording consent by state</a> (not legal advice). <a href="/cost/billing-models/">Answering service pricing by billing model</a>.</p>
     </section>
     <AuditCta />
     <Faq items={faqs}/>

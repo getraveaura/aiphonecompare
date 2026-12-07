@@ -4,22 +4,29 @@ import OfferProof from '../components/OfferProof.astro';
 import OtherOffers from '../components/OtherOffers.astro';
 import data from '../data/vendors.json';
 import { SHOW_OFFER_PROOF, SPOTLIGHT } from '../lib/offers.mjs';
+import { breadcrumbNode } from '../lib/answers.mjs';
 const pageUrl = new URL('/get-featured/', Astro.site).href;
+const site = new URL('/', Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: 'Industry spotlight',
-  description: 'Top spot on one industry page for 30 days, labeled Sponsored. No contract. Early-bird price is $49.',
-  image: new URL('/og/get-featured.png', Astro.site).href,
-  brand: { '@type': 'Brand', 'name': 'aiphonecompare' },
-  url: pageUrl,
-  offers: {
-    '@type': 'Offer',
-    price: '49',
-    priceCurrency: 'USD',
-    availability: 'https://schema.org/InStock',
-    url: pageUrl,
-  },
+  '@graph': [
+    {
+      '@type': 'Product',
+      name: 'Industry spotlight',
+      description: 'Top spot on one industry page for 30 days, labeled Sponsored. No contract. Early-bird price is $49.',
+      image: new URL('/og/get-featured.png', Astro.site).href,
+      brand: { '@type': 'Brand', name: 'aiphonecompare' },
+      url: pageUrl,
+      offers: {
+        '@type': 'Offer',
+        price: '49',
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+        url: pageUrl,
+      },
+    },
+    breadcrumbNode([['Home', site], ['Get featured', pageUrl]]),
+  ],
 };
 const industries = [
   ['dental', 'Dental'],

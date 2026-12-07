@@ -4,6 +4,7 @@ import Faq from '../components/Faq.astro';
 import PlainIntro from '../components/PlainIntro.astro';
 import { outboundLink, REFERRAL_NOTE } from '../lib/outbound.mjs';
 import { articleNode, breadcrumbNode } from '../lib/answers.mjs';
+import { firstPublished } from '../lib/first-published.mjs';
 import { coverageRows } from '../lib/after-hours.mjs';
 import { formatDate } from '../lib/stories.mjs';
 import vendors from '../data/vendors.json';
@@ -28,7 +29,7 @@ const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebPage', name: title, url: pageUrl, description, isPartOf: { '@id': new URL('/#website', Astro.site).href }, ...(latest ? { dateModified: latest } : {}) },
-    articleNode({ url: pageUrl, headline: title, description, modified: latest, citations: rows.map((row) => row.source), site }),
+    articleNode({ url: pageUrl, headline: title, description, modified: latest, published: firstPublished('/after-hours/'), citations: rows.map((row) => row.source), site }),
     breadcrumbNode([['Home', site], [title, pageUrl]]),
     { '@type': 'FAQPage', mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
   ],

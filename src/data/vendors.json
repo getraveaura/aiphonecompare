@@ -148,7 +148,7 @@
     "slug": "justcall",
     "name": "JustCall",
     "website": "https://justcall.io",
-    "starting_price": "Phone plans from $29/user/mo billed annually (2-user minimum); AI Voice Agent: first 100 minutes free, volume pricing down to $0.15",
+    "starting_price": "Phone plans from $29/user/mo billed annually or $39/user/mo billed monthly (minimum 2 licenses). AI Voice Agent: first 100 minutes free, volume discounts down to $0.15/min",
     "billing_model": "Per user + AI usage",
     "free_trial": "14-day free trial",
     "human_handoff": "Transfers to a human",
@@ -159,7 +159,7 @@
       "medical",
       "auto"
     ],
-    "notes": "Healthcare page describes AI Voice Agent for patient calls, bookings, and transfers. A standalone monthly price for the agent alone is not published on the pricing page. Has its own product page for an AI answering service for auto repair shops and dealerships. The starting price was last checked on the pricing page on 13 November 2026.",
+    "notes": "Healthcare page describes AI Voice Agent for patient calls, bookings, and transfers. A standalone monthly price for the agent alone is not published on the pricing page. Has its own product page for an AI answering service for auto repair shops and dealerships. The phone-plan card shows $29 per user a month billed annually and $39 per user a month billed monthly, with a minimum of 2 licenses.",
     "sponsored": false,
     "sources": [
       "https://justcall.io/pricing/",
@@ -168,11 +168,11 @@
       "https://justcall.io/blog/best-ai-receptionists-dental.html",
       "https://justcall.io/product/ai-voice-agent/auto-delearships-and-repairs/"
     ],
-    "last_checked": "2026-11-13",
+    "last_checked": "2026-12-07",
     "price_check": {
-      "date": "2026-11-13",
-      "result": "confirmed",
-      "note": "Starting price read on the vendor's own page."
+      "date": "2026-12-07",
+      "result": "changed",
+      "note": "Read on justcall.io/pricing on 7 December 2026. The card shows $29 per user/month with the label billed annually, and the monthly price on the same card is $39. Minimum license is 2. The AI Voice Agent card says the first 100 minutes are free and volume discounts go down to $0.15/min. On 30 November 2026 both $29 and $39 were visible during a sale, so the regular price was not clear."
     }
   },
   {
@@ -199,7 +199,7 @@
     "price_check": {
       "date": "2026-11-30",
       "result": "not-confirmed",
-      "note": "arini.ai homepage prints no dollar price, and arini.ai/pricing returned 404 on 30 November 2026. The figure stays as reported by Keragon."
+      "note": "arini.ai homepage prints no plan price. Re-read 7 December 2026: still no plan price, and arini.ai/pricing returned HTTP 404. Dollar figures on the homepage are customer production stories, not a plan price. The figure stays as reported by Keragon."
     }
   },
   {
@@ -383,11 +383,11 @@
     "sources": [
       "https://www.keragon.com/blog/ai-receptionist-dental"
     ],
-    "last_checked": "2026-11-04",
+    "last_checked": "2026-12-07",
     "price_check": {
-      "date": "2026-11-13",
+      "date": "2026-12-07",
       "result": "not-confirmed",
-      "note": "nexhealth.com/pricing prints no dollar price on 13 Nov 2026. The figure stays as reported by Keragon."
+      "note": "nexhealth.com and nexhealth.com/pricing, read 7 December 2026, print no plan price. Dollar figures on those pages are a customer savings story and product screenshots, not a NexHealth plan price. The figure stays as reported by Keragon."
     }
   },
   {
@@ -803,7 +803,7 @@
     "site_status": {
       "status": "offline",
       "since": "2026-11-14",
-      "note": "pickupbell.com returned HTTP 503 (\"This Deployment is paused by the owner\") on 13 and 14 November 2026, and still returned HTTP 503 with Vercel DEPLOYMENT_PAUSED on 20 November 2026. The listing stays up; its price and trial are as last reported and may no longer apply."
+      "note": "pickupbell.com returned HTTP 503 (\"This Deployment is paused by the owner\") on 13 and 14 November 2026, and still returned HTTP 503 with Vercel DEPLOYMENT_PAUSED on 20 November 2026. Re-checked 7 December 2026: HTTP 503, body says DEPLOYMENT_PAUSED. The listing stays up; its price and trial are as last reported and may no longer apply."
     }
   },
   {
@@ -829,7 +829,7 @@
     "price_check": {
       "date": "2026-11-13",
       "result": "confirmed",
-      "note": "Starting price read on the vendor's own page."
+      "note": "Starting price read on the vendor's own page on 13 November 2026. Re-checked 7 December 2026: turnkeydispatch.com returned HTTP 403, a Cloudflare check, so the price was not re-read."
     }
   },
   {
@@ -1341,7 +1341,7 @@
     "website": "https://autoleap.com",
     "starting_price": "Pay as you go $1/call, no contracts and no minimum spend; Starter $99/mo for 200 calls, then $0.75/call; Growth $199/mo for 500 calls (the card also says 100 calls free), then $0.75/call. A $100 set-up fee may apply",
     "billing_model": "Per call, or monthly call bundles with a per-call charge for extra calls",
-    "free_trial": "The AIR page advertised a limited-time offer of 30 days free, with no commitments needed, when checked on 14 November 2026",
+    "free_trial": "The AIR page prints \"Limited Time Offer: Sign Up Today to Get 30 Days Free\" and \"No Commitments Needed\". Still printed on 7 December 2026.",
     "human_handoff": "The AIR page lists agent call forwarding so calls can be routed to a team member if the customer needs to talk to an employee.",
     "hipaa_baa": "",
     "integrations": "The AIR page is built for auto shops on AutoLeap. The sign-up form asks which shop management system you currently use. Named third-party shop systems are not listed as AIR integrations on the AIR page itself.",
@@ -1354,11 +1354,11 @@
       "https://autoleap.com/air/",
       "https://autoleap.com/pricing/"
     ],
-    "last_checked": "2026-11-14",
+    "last_checked": "2026-12-07",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2026-12-07",
       "result": "confirmed",
-      "note": "Starting price read on the vendor's own page."
+      "note": "Re-read on autoleap.com/air/ on 7 December 2026. Flexible Calls is still $1/call with no minimum spend. Starter is still $99/month for 200 calls, then $0.75/call. Growth is still $199/month for 500 calls, the card still says 100 calls free, then $0.75/call. The page still prints \"$100 Set Up Fee May Apply\"."
     }
   },
   {
@@ -1516,6 +1516,41 @@
       "date": "2026-12-03",
       "result": "changed",
       "note": "Read on callflo.ai/pricing on 3 December 2026 (Wayback capture 20261203162147). The Starter ($39/$49) and VIP ($697/$997) plans with 120 and 1,000 minutes and $0.98 per extra minute are gone. The page now sells one app at $4.79 a week billed yearly ($249.99 a year) or $7.99 a week billed weekly, both with 100 minutes of answered calls a month, plus a custom-quoted VIP plan. The old plans were on the page at our 2 December 2026 check."
+    }
+  },
+  {
+    "slug": "ringcentral-ai-receptionist",
+    "name": "RingCentral AI Receptionist",
+    "website": "https://www.ringcentral.com/pricing/ai-receptionist",
+    "starting_price": "Standalone $49/mo for 100 minutes, then $0.50/min; RingEX add-on $39/mo for 100 minutes, then $0.50/min, plus a RingEX seat (US Core is $20 a user when billed annually, or $30 a user when you pay each month); Spectrum Business Connect add-on $39 per 100-minute bundle",
+    "billing_model": "Monthly minute licenses, then per-minute overage on direct RingCentral plans (30-second rounding; no rollover). Spectrum Connect is a per 100-minute bundle. RingCentral's December 2, 2026 blog says no overage, and calls fall back to a default auto-attendant.",
+    "free_trial": "14-day free trial on the standalone and RingEX add-on plans. A Spectrum trial is not published on the Connect terms page checked December 7, 2026.",
+    "human_handoff": "Live handoff with context is included. Calls can transfer to users, extensions, queues, or external numbers.",
+    "hipaa_baa": "RingCentral's March 2026 HIPAA overview lists RingCentral AI Receptionist among the services covered by its business associate agreement for paying Covered Entity customers. Support pages say the customer must request RingCentral's BAA. RingCentral does not accept a customer's own BAA. A HIPAA compliant badge is not the signed agreement.",
+    "integrations": "Google, Outlook, and Calendly calendars; Salesforce, Zoho, and HubSpot CRMs. WhatsApp and Shopify are listed as coming soon on the pricing page checked December 7, 2026.",
+    "industries": [
+      "legal",
+      "auto",
+      "property"
+    ],
+    "notes": "The three buying paths are not the same deal. Direct plans charge $0.50/min after 100 minutes, billed in 30-second increments, with no rollover. The Spectrum path is $39 per 100-minute bundle. The no-overage and auto-attendant rule is on RingCentral's December 2, 2026 blog, not on Spectrum's Connect terms. Extra minute-bundle prices are not published. The AI Customer Engagement Bundle includes AIR at 50 minutes per user per month; the dollar price is not published. Official pages also name healthcare, construction and trades, home services, real estate, insurance, retail, and banking. The US pricing page lists Spanish and automatic language switching. The October 2, 2026 intro blog says AIR is generally available as a standalone plan or a RingEX add-on in the US and Canada, and as an add-on in the UK, Australia, and the EU. The pricing page lists 24/7 call handling.",
+    "sponsored": false,
+    "sources": [
+      "https://www.ringcentral.com/pricing/ai-receptionist",
+      "https://www.ringcentral.com/pricing/business-phone",
+      "https://www.ringcentral.com/legal/add-on-services.html",
+      "https://www.ringcentral.com/us/en/blog/spectrum-business-ringcentral-ai-receptionist/",
+      "https://www.spectrum.com/policies/spectrum-business-connect-with-ringcentral-terms-of-service",
+      "https://assets.ringcentral.com/legal/rc-ringcentral-hipaa.pdf",
+      "https://support.ringcentral.com/article-v2/RingCentral-Business-Associate-Agreement-BAA.html?brand=RC_US&language=en_US&product=RingEX",
+      "https://www.ringcentral.com/us/en/blog/introducing-ringcentral-ai-receptionist-business-ready-voice-ai-is-here/",
+      "https://www.spectrum.com/business/enterprise/legal/unified-communications-with-ringcentral-terms-and-conditions"
+    ],
+    "last_checked": "2026-12-07",
+    "price_check": {
+      "date": "2026-12-07",
+      "result": "confirmed",
+      "note": "Read on 7 December 2026. ringcentral.com/pricing/ai-receptionist: standalone starts at $49/month with 100 minutes, RingEX add-on starts at $39/month with 100 minutes and is shown as $39 + $30, then $0.50 a minute rounded up in 30-second increments, 14-day free trial. ringcentral.com/pricing/business-phone: US Core is $20 a user a month billed annually or $30 a user a month billed monthly; AIR is an add-on on Core, Advanced, and Ultra. Spectrum Connect terms: AI Receptionist $39 per bundle of 100 minutes of use. RingCentral's December 2, 2026 Spectrum blog: same $39 bundle, no overage, fallback to a default auto-attendant. Extra minute-bundle prices are not published. ringcentral.com/air returned 404."
     }
   },
   {

@@ -19,8 +19,8 @@ const audit = showAuditLinks();
 const CHECKED = models.checked;
 const checkedLabel = formatDate(CHECKED);
 const aiRange = readyRange(models, 150);
-const pageTitle = 'How much does a virtual receptionist cost? Live vs AI, with sourced prices (2026)';
-const description = 'What a live virtual receptionist and an AI receptionist cost per month at 50, 150 and 300 calls. Every price is linked to its source and check date. Rankings not for sale.';
+const pageTitle = 'Phone answering service cost: AI vs live (2026)';
+const description = 'How much a phone answering service costs. AI answering services and live answering services at 50, 150 and 300 calls, each price linked to its source.';
 const pageUrl = new URL('/cost/ai-vs-live-receptionist/', Astro.site).href;
 
 // Monthly cost at 3-minute calls. `at150` is the headline; 50 and 300 sit behind a toggle.
@@ -44,6 +44,7 @@ const picks = [
 
 const addsExtra = (plan) => /×|\+ \d/.test(String(plan));
 const faqs = [
+  { q: 'How much does a phone answering service cost?', a: `At 150 three-minute calls a month, ready-made AI answering services with full public pricing run ${aiRange.prose} (checked ${checkedLabel}). Live answering services on this page run $1,347.75 to $1,680: Abby Connect, Smith.ai live agents, and Ruby. The tables show 50, 150, and 300 calls. Each price links to the company's own page.` },
   { q: 'How much does a live virtual receptionist cost per month?', a: 'Starting plans on this page: Ruby $255 for 50 minutes, Abby Connect $164 for 50 Abby Minutes, and Smith.ai live agents $300 for 30 calls. At 150 three-minute calls a month, those three run $1,347.75 to $1,680.' },
   { q: 'Is an AI receptionist cheaper than a live virtual receptionist?', a: `Yes, by a wide margin. At 150 three-minute calls a month, ready-made AI plans with full public pricing run ${aiRange.prose} (checked ${checkedLabel}, the same range as the cost page, ${aiRange.count} services). Abby Connect, Smith.ai’s live agents and Ruby run $1,347.75 to $1,680, and Ruby can be higher because its minutes include hold time and after-call work. Ruby is a live receptionist and is not in the AI range.` },
   { q: 'What does an AI receptionist cost at 50, 150 and 300 calls a month?', a: `The ready-made range is the one on the cost page, checked ${checkedLabel}. At 150 calls of 3 minutes it is ${aiRange.prose}, from ${aiRange.count} services. The examples further down show Dialzara, Smith.ai’s AI receptionist and AgentZap. A cell marked our calculation adds the company’s printed extra-use rate. Taxes and unpublished fees are not included.` },
@@ -65,7 +66,7 @@ const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebPage', name: pageTitle, url: pageUrl, description, dateModified: PAGE_UPDATED, isPartOf: { '@id': new URL('/#website', Astro.site).href } },
-    articleNode({ url: pageUrl, headline: pageTitle, description, modified: PAGE_UPDATED, published: CHECKED, citations, site: new URL('/', Astro.site).href }),
+    articleNode({ url: pageUrl, headline: pageTitle, description, modified: PAGE_UPDATED, published: '2026-11-20', image: '/og/cost.png', basedOn: new URL('/data/#dataset', Astro.site).href, citations, site: new URL('/', Astro.site).href }),
     { '@type': 'FAQPage', url: pageUrl, mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
@@ -96,8 +97,9 @@ const dock = audit ? [[AUDIT_PATH, 'Get my free check'], ['/cost/calculator/', '
       </nav>
       <div class="vs-hero-grid">
       <div class="vs-hero-copy">
-      <h1>AI vs live receptionist: what you’ll really pay each month</h1>
-      <p class="vs-answer">As of {checkedLabel}, at about 150 calls a month, an <strong>AI receptionist costs {aiRange.dash}</strong>. A <strong>live receptionist costs $1,347.75–$1,680</strong>.</p>
+      <h1>How much does a phone answering service cost?</h1>
+      <p class="vs-answer">As of {checkedLabel}, at about 150 calls a month, an <strong>AI answering service costs {aiRange.dash}</strong>. A <strong>live answering service costs $1,347.75–$1,680</strong>.</p>
+      <p class="vs-intro">A phone answering service is either software that picks up the call, or a person who answers for you. This page puts sourced AI answering service prices next to sourced live answering service prices. It is not a ranking.</p>
       <p class="vs-intro">The AI range is the cheapest plan that fits for each of the {aiRange.count} ready-made services with full public pricing, the same range as the <a href="/cost/">cost page</a>. Ready-made prices were checked <time datetime={CHECKED}>{checkedLabel}</time>. Ruby is a live receptionist and is not in that range. The live range is Abby Connect, Smith.ai’s live agents, and Ruby. How those bills are built is in the <a href="/cost/billing-models/">answering service pricing comparison</a>.</p>
       <p class="lead">AI answers your routine calls for far less. A person still earns the extra on some calls, and we show you which.</p>
       <div class="cta vs-cta">

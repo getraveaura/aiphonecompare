@@ -6,11 +6,13 @@ import NextSteps from '../../components/NextSteps.astro';
 import { getBestGuides } from '../../lib/best-guides.mjs';
 import { accent } from '../../lib/industries.mjs';
 import { articleNode, breadcrumbNode } from '../../lib/answers.mjs';
+import { firstPublished } from '../../lib/first-published.mjs';
 import { AUDIT_PATH, showAuditLinks } from '../../lib/audit.mjs';
 import { getBudgets, getAlternatives, ALTERNATIVES_INDEX } from '../../lib/alternatives.mjs';
 const budgets = getBudgets();
 const alternatives = getAlternatives();
 const guides = getBestGuides();
+const latest = [...guides.map((page) => page.verified), ...budgets.map((page) => page.latest)].filter(Boolean).sort().at(-1) || '';
 const listed = guides.filter((page) => page.count > 0);
 const unlisted = guides.filter((page) => page.count === 0);
 const title = 'Best AI receptionist by industry';
@@ -20,17 +22,25 @@ const site = new URL('/', Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
-    articleNode({ url: pageUrl, headline: title, description, site }),
+    articleNode({ url: pageUrl, headline: title, description, modified: latest, published: firstPublished('/best/'), site }),
+    { '@type': 'WebPage', name: title, url: pageUrl, ...(latest ? { dateModified: latest } : {}), isPartOf: { '@id': `${site}#website` } },
     breadcrumbNode([['Home', site], [title, pageUrl]]),
     { '@type': 'ItemList', name: title, itemListElement: [...guides, ...budgets].map((page, i) => ({ '@type': 'ListItem', position: i + 1, name: page.h1, url: new URL(page.path, Astro.site).href })) },
   ],
 };
 ---
-<Base title={title} description={description} jsonld={jsonld}>
+<Base title={title} description={description} jsonld={jsonld} modified={latest}>
   <header class="page-intro">
     <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><span aria-current="page">{title}</span></li>
+        </ol>
+      </nav>
       <h1>{title}</h1>
-      <p class="lead">Pick your type of business to see which AI phone answering services fit, what they cost and what to test before you buy. We don't pick a winner, and no company can pay to rank higher. For a general shortlist, see <a href="/best/ai-phone-receptionists/">best AI phone receptionists for small businesses</a>.</p>
+      <p class="lead">Pick your type of business to see which AI phone answering services fit, what they cost and what to test before you buy. We don't pick a winner, and no company can pay to rank higher. For a general shortlist, see <a href="/best/ai-phone-receptionists/">best AI phone receptionists for any business</a>.</p>
+      <p class="lead"><a href="/cost/billing-models/">How companies charge: by the minute, call or flat fee</a>. <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost at 50, 150 and 300 calls</a>.</p>
       <PlainIntro />
     </div>
   </header>

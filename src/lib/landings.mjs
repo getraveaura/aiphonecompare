@@ -811,6 +811,15 @@ function relatedFor(page, pages) {
     if (!href || href === page.path || picks.includes(href)) return;
     picks.push(href);
   };
+  if (page.kind === 'compare') {
+    add('/cost/billing-models/');
+    add('/cost/ai-vs-live-receptionist/');
+    add('/best/ai-phone-receptionists/');
+  }
+  if (page.path === '/cost/hidden-fees/') {
+    add('/cost/billing-models/');
+    add('/cost/ai-vs-live-receptionist/');
+  }
   add('/cost/');
   if (showAuditLinks()) add(AUDIT_PATH);
   add('/cost/missed-call/');
@@ -837,6 +846,9 @@ function relatedFor(page, pages) {
   add('/stories/');
   const labels = new Map(pages.map((item) => [item.path, item.h1]));
   labels.set('/cost/', 'Full cost calculator');
+  labels.set('/cost/billing-models/', 'Answering service pricing by billing model');
+  labels.set('/cost/ai-vs-live-receptionist/', 'AI vs live receptionist cost at 50, 150 and 300 calls');
+  labels.set('/best/ai-phone-receptionists/', 'Best AI phone receptionists, compared');
   labels.set('/stories/', 'Real stories');
   labels.set('/industries/dental/', 'Dental directory');
   labels.set('/industries/legal/', 'Legal directory');

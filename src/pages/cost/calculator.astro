@@ -40,6 +40,19 @@ const jsonld = {
       ],
     },
     { '@type': 'FAQPage', mainEntity: calcFaqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
+    {
+      '@type': 'WebApplication',
+      '@id': `${pageUrl}#app`,
+      name: pageTitle,
+      url: pageUrl,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Any',
+      browserRequirements: 'Requires a web browser',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+      publisher: { '@id': new URL('/#organization', Astro.site).href },
+      isBasedOn: { '@id': new URL('/data/#dataset', Astro.site).href },
+    },
   ],
 };
 ---

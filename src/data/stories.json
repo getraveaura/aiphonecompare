@@ -1529,5 +1529,52 @@
     "told_by": "Told by Aircall (the vendor), with quotes from El Jannah service support manager Love Pascual",
     "archive_url": null,
     "verified_claims": "Aircall customer story first published Dec 3, 2026 (page data): El Jannah, Granville NSW origin, 7 to 70 locations, Aircall since 2023, Elly live 15 May 2026, Xenai Digital, May-Jul 2025 vs May-Jul 2026 inbound calls 15,767 to 33,924 (115%), answered 7,095 to 24,994, 17,990 AI-handled (72% of answered), wait 54 to 31 seconds, live-agent share 28% to 18% after the August version, callers repeating information after transfers. No price stated. Wayback was offline (HTTP 503) on Dec 4, so no saved copy is listed."
+  },
+  {
+    "slug": "hoffmann-brothers-netic-first-touch",
+    "title": "A St. Louis HVAC and plumbing firm lets AI take the first call, and 76 callers asked for a person",
+    "added": "2026-12-07",
+    "industries": [
+      "hvac",
+      "plumbing"
+    ],
+    "business": "Hoffmann Brothers",
+    "vendorSlug": null,
+    "vendorName": "Netic",
+    "vendorPublished": false,
+    "sourceLabel": "Press",
+    "whatTheyDid": "Hoffmann Brothers, a family HVAC, plumbing, electrical and roofing contractor based in Maryland Heights, Missouri, with operations in St. Louis, Nashville and Denver, uses Netic, an AI platform, as the first contact for every inbound lead: phone calls, texts, website chat, Google and Meta ads, online booking and lead sites such as Angi. It started small, testing Netic on after-hours and overflow calls, before making it the first touch. Netic also books jobs against technician capacity, for example holding routine maintenance to about 60% of a day so there is room for urgent calls. Callers can be live-transferred to staff, and customer service reps now handle the calls where experience matters. Much of the rescheduling is still done by hand.",
+    "cost": null,
+    "outcome": "CEO Chris Hoffmann showed PHCP Pros the company's October numbers: 25,646 calls to the main line, 9,390 leads qualified by the AI, 5,975 leads booked by the AI, and 1,529 booked by staff after a live transfer from the AI. He says that before Netic, a surge like the May 2025 St. Louis tornado would have meant 30% to 40% of calls abandoned, and that with Netic every caller got a response. The magazine says the company is likely to reach about $200 million in sales this year and names AI as one reason, not the only one. These are the company's own figures; the article gives no price for Netic.",
+    "catches": [
+      {
+        "id": "some-callers-ask-for-person",
+        "label": "Some callers asked for a person because the AI frustrated them",
+        "summary": "In October, 76 callers gave being frustrated with the AI as their main reason for asking to be transferred to a person, out of 25,646 calls to the main line. The article says many unbooked leads later booked through other channels.",
+        "sources": [
+          {
+            "url": "https://www.phcppros.com/articles/24547-2026-contractor-of-the-year-hoffmann-brothers",
+            "title": "2026 Contractor of the Year: Hoffmann Brothers",
+            "date": "2026-12-01",
+            "publisher": "PHCP Pros"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.phcppros.com/articles/24547-2026-contractor-of-the-year-hoffmann-brothers",
+        "title": "2026 Contractor of the Year: Hoffmann Brothers",
+        "date": "2026-12-01",
+        "publisher": "PHCP Pros",
+        "archive_url": "https://web.archive.org/web/20261207162439/https://www.phcppros.com/articles/24547-2026-contractor-of-the-year-hoffmann-brothers"
+      }
+    ],
+    "evidence": "independent",
+    "source_type": "press",
+    "source_publisher": "PHCP Pros",
+    "told_by": "Reported by PHCP Pros (Contractor of the Year feature by Steve Smith), from an interview with CEO Chris Hoffmann",
+    "archive_url": "https://web.archive.org/web/20261207162439/https://www.phcppros.com/articles/24547-2026-contractor-of-the-year-hoffmann-brothers",
+    "verified_claims": "PHCP Pros (Dec 1, 2026, Steve Smith): Hoffmann Brothers, Maryland Heights, Missouri; CEO Chris Hoffmann and GM Joe Hoffmann; AI platform Netic as first touch for every inbound lead (calls, SMS, web chat, Google LSAs, Meta ads, online booking, Angi); started by testing after-hours and overflow calls; 30% to 40% abandoned-call estimate before Netic during the May 16, 2025 tornado surge; October: 25,646 main-line calls, 9,390 AI-qualified leads, 5,975 AI-booked leads, 1,529 human-booked leads from AI live transfers, 76 callers citing frustration with AI as the main reason for a transfer request; 3,249 bookings through the online booking widget in October; routine maintenance capped at about 60% of daily capacity; rescheduling still largely manual; likely about $200 million in sales this year. No price stated. Wayback capture of Dec 7, 2026 opened and checked: it contains the article text, including the October figures."
   }
 ]
