@@ -3,7 +3,7 @@ import test from 'node:test';
 import fs from 'node:fs';
 import models from '../src/data/cost-models.json' with { type: 'json' };
 import vendors from '../src/data/vendors.json' with { type: 'json' };
-import { cheapestVolumes } from '../src/lib/cheapest-volume.mjs';
+import { cheapestTableRows, cheapestVolumes } from '../src/lib/cheapest-volume.mjs';
 import { costFaqs } from '../src/lib/cost-faq.mjs';
 
 const page = fs.readFileSync(new URL('../src/pages/cost.astro', import.meta.url), 'utf8');
@@ -17,6 +17,8 @@ test('the cheapest bill at 50, 150, and 300 calls is SkipCalls, and Goodcall is 
     ['skipcalls PRO'],
   ]);
   assert.deepEqual(volumes.map((volume) => volume.ties[0].cents), [2999, 2999, 4999]);
+  const table = cheapestTableRows(volumes);
+  assert.deepEqual(table.map((row) => row.callsLabel), ['50–150 calls', '300 calls']);
   for (const volume of volumes) {
     assert.equal(volume.priced.some((row) => row.slug === 'goodcall'), false);
     assert.equal(volume.priced.some((row) => row.slug === 'ai-receptionist'), true);
@@ -30,7 +32,10 @@ test('the cheapest bill at 50, 150, and 300 calls is SkipCalls, and Goodcall is 
 test('the cost page keeps its title, says among the services we track, and does not link a missing RingCentral vendor page', () => {
   assert.match(page, /const title = 'AI receptionist cost and pricing'/);
   assert.match(page, /const pageTitle = 'AI receptionist cost and pricing \(2026\)'/);
-  assert.match(page, /id="cheapest-by-volume"/);
+  assert.match(page, /class="cheapest-volume"/);
+  assert.match(page, /class="compare cheapest"/);
+  const css = fs.readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
+  assert.match(css, /\.guide-copy \.cheapest-volume > \.tablewrap[\s\S]*max-width: 42rem/);
   assert.match(page, /among the services we track/i);
   assert.doesNotMatch(page, /supportiyo/i);
   assert.doesNotMatch(page, /\/vendors\/ringcentral-ai-receptionist\//);

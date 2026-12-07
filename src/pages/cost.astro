@@ -7,7 +7,7 @@ import { servicesWithoutFullBill, unpricedBillSentence } from '../lib/calculator
 import { formatUsd } from '../lib/cost.mjs';
 import { costFaqs } from '../lib/cost-faq.mjs';
 import { billsByKind } from '../lib/cost-table.mjs';
-import { cheapestVolumes } from '../lib/cheapest-volume.mjs';
+import { cheapestVolumes, cheapestTableRows } from '../lib/cheapest-volume.mjs';
 import QuickAnswer from '../components/QuickAnswer.astro';
 import KeyFindings from '../components/KeyFindings.astro';
 import { marketFindings, costAnswer, costDescription, marketFindingsList } from '../lib/quotable.mjs';
@@ -58,6 +58,8 @@ const faqs = costFaqs(models, market);
 const volumeFaqs = faqs.filter((item) => item.section === 'volume');
 const volumeFaq = (id) => volumeFaqs.find((item) => item.id === id);
 const volumes = cheapestVolumes(models);
+const tableRows = cheapestTableRows(volumes);
+const cheapestIntro = `Among the services we track, the lowest bill at 3-minute calls, checked 7 December 2026, is ${tableRows.map((row) => `${row.bill} a month at ${row.callsLabel} (${row.ties.map((tie) => `${tie.name} ${tie.plan}`).join(', ')})`).join(' and ')}.`;
 const readyRows = billsByKind(models, 'ready');
 const platformRows = billsByKind(models, 'platform');
 const addonRows = billsByKind(models, 'addon');
@@ -118,32 +120,29 @@ const billHeads = [
     </div>
   </header>
   <div class="wrap stack guide-copy">
-    <section aria-labelledby="cheapest-by-volume">
+    <section class="cheapest-volume" aria-labelledby="cheapest-by-volume">
       <h2 id="cheapest-by-volume">{volumeFaq('cheapest-volumes').q}</h2>
-      <p>{volumeFaq('cheapest-small-business').a}</p>
-      <p>{volumeFaq('cheapest-volumes').a} Last checked <time datetime={COST_UPDATED}>7 December 2026</time>.</p>
+      <p>{cheapestIntro}</p>
       <div class="tablewrap" tabindex="0">
-        <table class="compare">
-          <caption>Lowest monthly bill from each company's own printed plan prices, at 3-minute calls, among the services we track. SkipCalls, AI Receptionist (ai-receptionist.com), and the examples below were read on 7 December 2026. Other rows in the long table keep their own check date. A starting price is not a bill. Where a total adds extra minutes or calls, it is our calculation.</caption>
+        <table class="compare cheapest">
+          <caption>Where a total adds extra minutes or calls, it is our calculation. A starting price is not a bill.</caption>
           <thead>
             <tr>
               <th scope="col">Calls a month</th>
               <th scope="col">Cheapest plan</th>
               <th scope="col">Monthly bill</th>
-              <th scope="col">What it includes</th>
               <th scope="col">What it leaves out</th>
-              <th scope="col">Source and check date</th>
+              <th scope="col">Source</th>
             </tr>
           </thead>
           <tbody>
-            {volumes.map((volume) => (
+            {tableRows.map((row) => (
               <tr>
-                <th scope="row" data-label="Calls a month">{volume.calls} calls <span class="th-sub">{volume.minutes} min</span></th>
-                <td data-label="Cheapest plan">{volume.ties.map((tie) => <span>{tie === volume.ties[0] ? '' : '; '}<a href={`/vendors/${tie.slug}/`}>{tie.name} {tie.plan}</a></span>)}</td>
-                <td data-label="Monthly bill">{volume.bill}</td>
-                <td data-label="What it includes">{volume.ties.map((tie) => tie.includes).join(' ')}</td>
-                <td data-label="What it leaves out">{volume.ties.map((tie) => tie.leaves).join(' ')}</td>
-                <td class="src-cell" data-label="Source and check date">{volume.ties.map((tie) => <a class="src-compact" href={tie.sourceHref} rel="nofollow noopener"><span>{tie.sourceLabel}</span><time datetime={tie.checked}>{shortDay(tie.checked)}</time></a>)}</td>
+                <th scope="row" data-label="Calls a month">{row.callsLabel} <span class="th-sub">{row.minutesLabel}</span></th>
+                <td data-label="Cheapest plan">{row.ties.map((tie) => <span><a href={`/vendors/${tie.slug}/`}>{tie.name} {tie.plan}</a> <span class="th-sub">{tie.includes}</span></span>)}</td>
+                <td data-label="Monthly bill">{row.bill}</td>
+                <td data-label="What it leaves out">{row.ties.map((tie) => tie.leaves).join(' ')}</td>
+                <td class="src-cell" data-label="Source">{row.ties.map((tie) => <a class="src-compact" href={tie.sourceHref} rel="nofollow noopener"><span>{tie.sourceLabel}</span><time datetime={tie.checked}>{shortDay(tie.checked)}</time></a>)}</td>
               </tr>
             ))}
           </tbody>

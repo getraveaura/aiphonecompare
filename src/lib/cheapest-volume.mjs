@@ -7,12 +7,12 @@ import { hostLabel } from './source-label.mjs';
 
 const NOTES = {
   'skipcalls:Starter': {
-    includes: 'Up to 200 calls, any length. One agent and one number. It books on your calendar and can transfer an urgent caller.',
-    leaves: 'Texts, website chat, lead alerts, and a CRM connection are on PRO, not Starter.',
+    includes: 'Up to 200 calls',
+    leaves: 'No texts, website chat, lead alerts, or CRM. Those start on PRO.',
   },
   'skipcalls:PRO': {
-    includes: 'Up to 350 calls. Three agents and three numbers. Texts, website chat, and lead alerts.',
-    leaves: 'No printed fee past 350 calls. The page says it will suggest the next plan. Extra minutes at $0.19 are on Business, and only if you turn them on.',
+    includes: 'Up to 350 calls',
+    leaves: 'No printed fee past 350 calls.',
   },
 };
 
@@ -85,4 +85,25 @@ export function cheapestVolumes(models) {
       priced,
     };
   });
+}
+
+// Adjacent volumes with the same cheapest plan and bill share one row,
+// so 50 and 150 calls do not repeat the same cells.
+export function cheapestTableRows(volumes) {
+  const out = [];
+  for (const volume of volumes) {
+    const key = volume.ties.map((tie) => `${tie.slug}:${tie.plan}:${tie.cents}`).join('|');
+    const prev = out.at(-1);
+    if (prev && prev.key === key) {
+      prev.calls.push(volume.calls);
+      prev.minutes.push(volume.minutes);
+    } else {
+      out.push({ key, calls: [volume.calls], minutes: [volume.minutes], ties: volume.ties, bill: volume.bill });
+    }
+  }
+  return out.map((row) => ({
+    ...row,
+    callsLabel: row.calls.length > 1 ? `${row.calls[0]}–${row.calls.at(-1)} calls` : `${row.calls[0]} calls`,
+    minutesLabel: row.minutes.length > 1 ? `${row.minutes[0]}–${row.minutes.at(-1)} min` : `${row.minutes[0]} min`,
+  }));
 }
