@@ -16,13 +16,13 @@ test('the AI vs live range is the same ready-made range as /cost/', () => {
   const rows = cheapestAt(null, 150, models);
   assert.ok(range);
   assert.equal(range.count, rows.length);
-  assert.equal(range.count, 16);
+  assert.equal(range.count, 18);
   assert.equal(range.lowCents, rows[0].cents);
   assert.equal(range.highCents, rows.at(-1).cents);
-  assert.equal(range.lowCents, 9900);
+  assert.equal(range.lowCents, 2999);
   assert.equal(range.highCents, 52300);
-  assert.equal(range.dash, '$99–$523');
-  assert.equal(range.prose, '$99 to $523');
+  assert.equal(range.dash, '$29.99–$523');
+  assert.equal(range.prose, '$29.99 to $523');
   assert.ok(!rows.some((row) => row.slug === 'ruby'));
   assert.match(vsPage, /readyRange\(models, 150\)/);
   assert.match(vsPage, /\{aiRange\.dash\}/);

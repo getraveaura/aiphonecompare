@@ -107,7 +107,7 @@ test('unpublished monthly price is cannot estimate, not a computed package', () 
 
 test('shipped models keep sources, dates, and do not invent yes/no capabilities', () => {
   assert.equal(models.checked, '2026-11-22');
-  assert.equal(models.providers.length, 21);
+  assert.equal(models.providers.length, 23);
   assert.equal(models.providers.find((item) => item.slug === 'ruby').productKind, 'live');
   assert.ok(!models.providers.some((item) => item.productKind === 'ready' && item.slug === 'ruby'));
   for (const provider of models.providers) {
@@ -160,9 +160,10 @@ test('reconfirmed plans still produce the 23 November 2026 monthly totals', () =
     serviceagent: [119, 349, 349],
     'viva-ai': [349, 350, 350],
   };
+  const rechecked = new Set(['marlie-ai', 'zinng-ai', 'upfirst', 'rosie', 'nextphone']);
   for (const [slug, totals] of Object.entries(expected)) {
     const provider = models.providers.find((item) => item.slug === slug);
-    assert.equal(provider.checked, '2026-11-23', slug);
+    assert.equal(provider.checked, rechecked.has(slug) ? '2026-12-07' : '2026-11-23', slug);
     for (const [index, calls] of [50, 150, 300].entries()) {
       const quote = quoteDirectory(vendors, models, { industry: 'all', calls, minutes: 3, afterHours: null });
       const row = quote.priced.find((item) => item.slug === slug);
@@ -172,7 +173,8 @@ test('reconfirmed plans still produce the 23 November 2026 monthly totals', () =
   }
   // OnCrew Pro went from 500 to 1,000 included minutes (re-read 30 November 2026).
   const oncrew = models.providers.find((item) => item.slug === 'oncrew');
-  assert.equal(oncrew.checked, '2026-11-30');
+  assert.equal(oncrew.checked, '2026-12-07');
+  assert.equal(oncrew.plans.find((plan) => plan.id === 'business').included, 2500);
   for (const [index, calls] of [50, 150, 300].entries()) {
     const quote = quoteDirectory(vendors, models, { industry: 'all', calls, minutes: 3, afterHours: null });
     const row = quote.priced.find((item) => item.slug === 'oncrew');

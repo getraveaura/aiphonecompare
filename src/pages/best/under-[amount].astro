@@ -47,6 +47,11 @@ const jsonld = {
       <p class="industry-kicker">By budget</p>
       <h1>{page.h1}</h1>
       <QuickAnswer text={page.answer} />
+      <p class="tool-line">
+        {page.amount === 50 && <>A low start is not a low bill. The lowest start on this list can be a platform you build, not a ready-made receptionist. <a href="/cost/#cheapest-by-volume">See the bill at 50, 150 and 300 calls</a>.</>}
+        {page.amount === 100 && <>A low start is not a low bill. <a href="/cost/#cheapest-by-volume">Compare the monthly bill at your call volume</a>.</>}
+        {page.amount === 200 && <>A low start is not a low bill. <a href="/cost/#cheapest-by-volume">What you would pay at 50, 150 and 300 calls a month</a>.</>}
+      </p>
       {page.latest && <p class="byline">Newest check on this list <time datetime={page.latest}>{formatDate(page.latest)}</time>.</p>}
       <PlainIntro source={page.path} text={page.amount === 50
         ? 'The cheapest AI answering service on this list is the one with the lowest monthly plan printed on the company’s own website. A low start is not always a low bill.'

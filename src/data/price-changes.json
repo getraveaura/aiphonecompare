@@ -2,6 +2,23 @@
   "trackingStarted": "2026-11-09",
   "changes": [
     {
+"id": "oncrew-business-2500-minutes",
+      "vendorSlug": "oncrew",
+      "added": "2026-12-07",
+      "observed": "2026-12-07",
+      "summary": "OnCrew's Business plan now includes 2,500 minutes at the same monthly price. The directory had listed 1,500 minutes. The pricing page, read on 7 December 2026, still shows Starter at $49 for 250 minutes, then $0.49 a minute, and Pro at $149 for 1,000 minutes, then $0.39 a minute. Business is $349 a month, and extra minutes are still $0.29 a minute.",
+      "before": "Pricing page checked 30 November 2026: Business $349/mo with 1,500 minutes, then $0.29 per extra minute. Starter $49/mo with 250 minutes, then $0.49/min. Pro $149/mo with 1,000 minutes, then $0.39/min.",
+      "after": "Pricing page checked 7 December 2026: Business $349/mo with 2,500 minutes, then $0.29 per extra minute. Starter and Pro prices, included minutes, and extra-minute rates are unchanged.",
+      "sources": [
+        {
+          "url": "https://oncrew.ai/pricing",
+          "title": "oncrew.ai/pricing",
+          "date": "2026-12-07",
+          "publisher": "OnCrew"
+        }
+      ]
+    },
+    {
       "id": "justcall-monthly-39",
       "vendorSlug": "justcall",
       "added": "2026-12-07",

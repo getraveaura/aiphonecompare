@@ -367,6 +367,11 @@ button.btn { border: 1px solid transparent; cursor: pointer; font: 600 1rem/1 va
 .guide-copy h2 { margin: 0 0 0.7rem; max-width: 42rem; }
 .guide-copy .cta { width: min(100%, 42rem); max-width: 42rem; }
 .guide-copy h3 { margin: 1.35rem 0 0.55rem; }
+.guide-copy > section.cheapest-volume > h3 {
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+}
 .guide-copy p,
 .guide-copy li { max-width: 42rem; }
 .guide-copy .key-findings,
@@ -379,6 +384,15 @@ button.btn { border: 1px solid transparent; cursor: pointer; font: 600 1rem/1 va
 .guide-copy ul + p,
 .guide-copy p + .link-chips { margin-top: 0.85rem; }
 .guide-copy .tablewrap { max-width: none; }
+.guide-copy .cheapest-volume > .tablewrap {
+  width: min(100%, 42rem);
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+.compare.cheapest { table-layout: auto; min-width: 0; }
+.compare.cheapest tr > :nth-child(n) { width: auto; }
+.compare.cheapest caption { width: auto; max-width: 100%; }
 .guide-copy p + .tablewrap,
 .guide-copy h3 + .tablewrap { margin-top: 1rem; }
 @media (min-width: 960px) {

@@ -36,7 +36,7 @@
     "price_check": {
       "date": "2026-12-05",
       "result": "changed",
-      "note": "AI Basic is $50/mo for 25 calls, then $3.00/call, on smith.ai/pricing/ai-receptionist and smith.ai/ai-receptionist. The 30 November 2026 record of a free 25-call plan is no longer on those pages. Pro still prints $150, $270, and $500 monthly bands. Live plans still start at $300/mo."
+      "note": "AI Basic is $50/mo for 25 calls, then $3.00/call, on smith.ai/pricing/ai-receptionist and smith.ai/ai-receptionist. The 30 November 2026 record of a free 25-call plan is no longer on those pages. Pro still prints $150, $270, and $500 monthly bands. Live plans still start at $300/mo. Re-read on 7 December 2026: the same Basic price and $3.00 extra-call rate were still on the page, and no free plan was printed."
     }
   },
   {
@@ -751,7 +751,7 @@
     "name": "OnCrew",
     "website": "https://oncrew.ai",
     "referral_url": "https://oncrew.ai/ref/aiphonecompare",
-    "starting_price": "Starter $49/mo with 250 minutes of answered calls, then $0.49/min; Pro $149/mo with 1,000 minutes, then $0.39/min; Business $349/mo with 1,500 minutes, then $0.29/min",
+    "starting_price": "Starter $49/mo with 250 minutes of answered calls, then $0.49/min; Pro $149/mo with 1,000 minutes, then $0.39/min; Business $349/mo with 2,500 minutes, then $0.29/min",
     "billing_model": "Per answered minute, after the minutes included each month",
     "free_trial": "14-day free trial, no card required",
     "human_handoff": "Pricing page lists live transfers that announce the caller before connecting (Starter includes 4 destinations).",
@@ -769,11 +769,11 @@
       "https://oncrew.ai/answering/property-management",
       "https://oncrew.ai/answering/after-hours-property-management"
     ],
-    "last_checked": "2026-11-30",
+    "last_checked": "2026-12-07",
     "price_check": {
-      "date": "2026-11-30",
+      "date": "2026-12-07",
       "result": "changed",
-      "note": "Read on oncrew.ai/pricing on 30 November 2026. Pro now includes 1,000 minutes (it was 500). Prices and overage rates are unchanged."
+      "note": "Read on oncrew.ai/pricing on 7 December 2026. Business now includes 2,500 minutes at $349 (the 30 November 2026 record said 1,500). Starter is still $49 for 250 minutes, then $0.49/min. Pro is still $149 for 1,000 minutes, then $0.39/min. Business extra minutes are still $0.29/min."
     }
   },
   {
@@ -1551,6 +1551,52 @@
       "date": "2026-12-07",
       "result": "confirmed",
       "note": "Read on 7 December 2026. ringcentral.com/pricing/ai-receptionist: standalone starts at $49/month with 100 minutes, RingEX add-on starts at $39/month with 100 minutes and is shown as $39 + $30, then $0.50 a minute rounded up in 30-second increments, 14-day free trial. ringcentral.com/pricing/business-phone: US Core is $20 a user a month billed annually or $30 a user a month billed monthly; AIR is an add-on on Core, Advanced, and Ultra. Spectrum Connect terms: AI Receptionist $39 per bundle of 100 minutes of use. RingCentral's December 2, 2026 Spectrum blog: same $39 bundle, no overage, fallback to a default auto-attendant. Extra minute-bundle prices are not published. ringcentral.com/air returned 404."
+    }
+  },
+  {
+    "slug": "skipcalls",
+    "name": "SkipCalls",
+    "website": "https://skipcalls.com",
+    "starting_price": "Starter $29.99/mo for up to 200 calls ($249.99/year); PRO $49.99/mo for up to 350 calls ($499.99/year); Business $129/mo for 1,000 minutes, then $0.19/min if extra minutes are turned on ($1,290/year)",
+    "billing_model": "Monthly plan for a set number of calls. Business is a minute plan",
+    "free_trial": "7-day free trial on monthly plans, card required. 30-day money-back guarantee. No contract",
+    "human_handoff": "Starter says it transfers urgent callers to your phone",
+    "hipaa_baa": "",
+    "integrations": "PRO says it connects to your CRM. The pricing page does not name the CRM products",
+    "industries": [],
+    "notes": "No setup fee. Starter is up to 200 calls a month and PRO is up to 350, any length, under the page's fair-use wording. Spam calls do not count. The page says there is no automatic extra-call fee on Starter or PRO; if you stay over the cap, SkipCalls suggests the next plan. Business is 1,000 minutes, with optional extra minutes at $0.19 a minute if you turn them on. Enterprise is custom.",
+    "sponsored": false,
+    "sources": [
+      "https://skipcalls.com/pricing"
+    ],
+    "last_checked": "2026-12-07",
+    "price_check": {
+      "date": "2026-12-07",
+      "result": "confirmed",
+      "note": "Read on skipcalls.com/pricing on 7 December 2026. Starter is $29.99 a month for up to 200 calls. PRO is $49.99 a month for up to 350 calls. Business is $129 a month for 1,000 minutes, with optional extra minutes at $0.19 if turned on."
+    }
+  },
+  {
+    "slug": "ai-receptionist",
+    "name": "AI Receptionist",
+    "website": "https://ai-receptionist.com",
+    "starting_price": "Essential $14/mo for 75 voice minutes ($140/year); Starter $39/mo for 200 voice minutes ($399/year); Solopreneur $99/mo for 350 voice minutes ($999/year); Business $199/mo for 1,000 voice minutes ($1,999/year); extra minutes $0.25/min",
+    "billing_model": "Monthly plan for included voice minutes, then $0.25 a minute",
+    "free_trial": "7-day free trial, no card. The trial includes 30 minutes of live calls",
+    "human_handoff": "Every plan lists call transfers. Essential transfers to one number",
+    "hipaa_baa": "",
+    "integrations": "Google Calendar on every plan. Zapier and MCP connected apps from Starter up",
+    "industries": [],
+    "notes": "Sold at ai-receptionist.com. No setup fee. The page says service is for the United States and Canada. Extra minutes are a Booster Pack at $0.25 a minute. The page does not print a minimum pack size. Transfer minutes and text messages have separate rates that depend on the destination, so they are not one printed price.",
+    "sponsored": false,
+    "sources": [
+      "https://ai-receptionist.com/pricing"
+    ],
+    "last_checked": "2026-12-07",
+    "price_check": {
+      "date": "2026-12-07",
+      "result": "confirmed",
+      "note": "Read on ai-receptionist.com/pricing on 7 December 2026. Essential is $14 a month for 75 voice minutes, Starter $39 for 200, Solopreneur $99 for 350, and Business $199 for 1,000. Each plan prints extra minutes at $0.25 a minute."
     }
   }
 ]

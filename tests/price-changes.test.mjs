@@ -11,7 +11,7 @@ import { renderPriceFeed } from '../src/lib/feed.mjs';
 const log = JSON.parse(fs.readFileSync('src/data/price-changes.json', 'utf8'));
 
 test('headlines are the first sentence of each logged summary, nothing added', () => {
-  assert.equal(log.changes.length, 18);
+  assert.equal(log.changes.length, 19);
   for (const change of log.changes) {
     const headline = priceChangeHeadline(change);
     assert.equal(headline, firstSentence(change.summary));
@@ -32,7 +32,7 @@ test('logged changes are grouped by week, with the first four in 9–15 November
   assert.equal(weeks.length, 4);
   assert.equal(weeks[0].monday, '2026-12-07');
   assert.equal(weeks[0].isThisWeek, false);
-  assert.deepEqual(weeks[0].changes.map((c) => c.id), ['justcall-monthly-39']);
+assert.deepEqual(weeks[0].changes.map((c) => c.id), ['oncrew-business-2500-minutes', 'justcall-monthly-39']);
   assert.equal(weeks[1].monday, '2026-11-30');
   assert.equal(weeks[1].isThisWeek, false);
   assert.deepEqual(weeks[1].changes.map((c) => c.id), [

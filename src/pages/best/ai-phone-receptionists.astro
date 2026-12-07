@@ -181,7 +181,7 @@ const situationIds = new Set(['lowest-price', 'repeat-callers', 'human', 'indust
       <section aria-labelledby={item.id}>
         <h2 id={item.id}>{item.q}</h2>
         <p>{item.a}</p>
-        {item.id === 'lowest-price' && <p>Those lists: <a href="/best/under-50/">under $50</a> and <a href="/best/under-100/">under $100</a>.</p>}
+        {item.id === 'lowest-price' && <p>Those lists: <a href="/best/under-50/">under $50</a> and <a href="/best/under-100/">under $100</a>. A low start is not a low bill. <a href="/cost/#cheapest-by-volume">Cheapest ready-made plan at each call volume</a>.</p>}
         {item.id === 'human' && <p>See <a href="/cost/ai-vs-live-receptionist/">AI versus a live receptionist</a> and <a href="/compare/smith-ai-vs-ruby/">Smith.ai versus Ruby</a>.</p>}
         {item.id === 'industry' && (
           <ul class="link-chips" role="list">
