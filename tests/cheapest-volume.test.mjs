@@ -36,6 +36,7 @@ test('the cost page keeps its title, says among the services we track, and does 
   assert.match(page, /class="compare cheapest"/);
   const css = fs.readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
   assert.match(css, /\.guide-copy \.cheapest-volume > \.tablewrap[\s\S]*max-width: 42rem/);
+  assert.match(css, /\.guide-copy > section\.cheapest-volume > h3[\s\S]*max-width: 42rem/);
   assert.match(page, /among the services we track/i);
   assert.doesNotMatch(page, /supportiyo/i);
   assert.doesNotMatch(page, /\/vendors\/ringcentral-ai-receptionist\//);
