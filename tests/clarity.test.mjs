@@ -6,7 +6,7 @@ const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
 
 test('homepage says what the site is, shows 3 steps and explains how we make money', () => {
   const home = read('src/pages/index.astro');
-  assert.match(home, /A free, independent site that compares/);
+  assert.match(home, /An independent price comparison for small businesses\. Prices come from each company's own website\./);
   assert.equal((home.match(/<li><span>\d<\/span>/g) || []).length, 3);
   assert.match(home, /id="how-this-works"/);
   for (const s of ['Free for businesses.', 'We may earn a referral fee.', 'Rankings are not for sale.']) assert.ok(home.includes(s), s);

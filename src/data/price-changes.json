@@ -2,6 +2,23 @@
   "trackingStarted": "2026-11-09",
   "changes": [
     {
+      "id": "justcall-monthly-39",
+      "vendorSlug": "justcall",
+      "added": "2026-12-07",
+      "observed": "2026-12-07",
+      "summary": "JustCall's phone-plan card now shows a separate annual price and monthly price. Checked 7 December 2026, the annual price is $29 per user a month and the monthly price is $39 per user a month. The minimum is 2 licenses. On 30 November 2026 both numbers were on the page during a sale, so the regular price was not clear.",
+      "before": "Directory checked 13 November 2026: Phone plans from $29/user/mo billed annually (2-user minimum). The 30 November 2026 pass left the price because the card showed both $29 and $39 during a sale.",
+      "after": "Pricing page checked 7 December 2026: $29 per user/month billed annually, or $39 per user/month billed monthly, minimum 2 licenses. AI Voice Agent: first 100 minutes free, volume discounts down to $0.15/min.",
+      "sources": [
+        {
+          "url": "https://justcall.io/pricing/",
+          "title": "justcall.io/pricing",
+          "date": "2026-12-07",
+          "publisher": "JustCall"
+        }
+      ]
+    },
+    {
       "id": "smith-ai-basic-plan-50",
       "vendorSlug": "smith-ai",
       "added": "2026-12-05",

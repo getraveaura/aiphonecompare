@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { classifySource, indexRows, indexSummary, introSentences, hostOf, SOURCE_TYPES } from '../src/lib/price-index.mjs';
-import { AI_BOTS, renderRobots, pickLastmod, sitemapLastmod, toDay } from '../src/lib/seo-files.mjs';
+import { AI_BOTS, renderRobots, pickLastmod, sitemapLastmod, chooseLastmod, toDay } from '../src/lib/seo-files.mjs';
 import path from 'node:path';
 
 const vendors = JSON.parse(fs.readFileSync('src/data/vendors.json', 'utf8'));
@@ -65,7 +65,11 @@ test('sitemap lastmod uses the page date or the llms verified date, not a missin
   assert.equal(sitemapLastmod({ fallback: '2026-11-20' }), '2026-11-20');
   const postbuild = fs.readFileSync('postbuild.mjs', 'utf8');
   assert.match(postbuild, /\[`\$\{SITE\}\/llms\.txt`\]:verified/);
-  assert.match(postbuild, /sitemapLastmod\(/);
+  assert.match(postbuild, /chooseLastmod\(/);
+  assert.match(postbuild, /has no real lastmod/);
+  assert.equal(chooseLastmod({ html: '<p>no date</p>', contentDay: '2026-11-09', vendorLatest: '2026-12-05' }), '2026-11-09');
+  assert.equal(chooseLastmod({ html: '<meta property="article:modified_time" content="2026-11-22">', contentDay: '2026-11-09', vendorLatest: '2026-12-05' }), '2026-11-22');
+  assert.equal(chooseLastmod({ explicit: '2026-11-23', vendorLatest: '2026-12-05' }), '2026-11-23');
   assert.doesNotMatch(postbuild, /sitemap-index\.xml/);
   assert.doesNotMatch(renderRobots(AI_BOTS, 'https://aiphonecompare.com'), /sitemap-index/);
   const root = path.resolve('src');

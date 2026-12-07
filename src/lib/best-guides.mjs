@@ -479,6 +479,36 @@ export function bestPathForIndustry(key) {
   return guide ? { href: guide.path, label: guide.h1 } : null;
 }
 
+// Up to two best-of guides this vendor is actually listed on.
+// A guide with vendorSlugs includes only those slugs. A guide with an industry
+// key and no slug list uses that industry's directory. Order follows the
+// vendor's own industry tags, then the guide list. No extra guide is guessed.
+export function bestGuidesForVendor(vendor) {
+  if (!vendor) return [];
+  const keys = vendor.industries || [];
+  const keyOrder = (key) => {
+    const index = keys.indexOf(key);
+    return index < 0 ? 99 : index;
+  };
+  const explicit = GUIDES
+    .filter((guide) => guide.vendorSlugs?.includes(vendor.slug))
+    .sort((a, b) => keyOrder(a.industryKey) - keyOrder(b.industryKey) || GUIDES.indexOf(a) - GUIDES.indexOf(b));
+  const out = [];
+  const push = (guide) => {
+    if (!guide || out.some((item) => item.path === guide.path)) return;
+    out.push(guide);
+  };
+  for (const guide of explicit) {
+    if (out.length >= 2) break;
+    push(guide);
+  }
+  for (const key of keys) {
+    if (out.length >= 2) break;
+    push(GUIDES.find((guide) => guide.industryKey === key && !guide.vendorSlugs));
+  }
+  return out.slice(0, 2).map((guide) => ({ href: guide.path, label: guide.h1 }));
+}
+
 function selectVendors(guide, list) {
   if (guide.vendorSlugs) {
     const wanted = new Set(guide.vendorSlugs);

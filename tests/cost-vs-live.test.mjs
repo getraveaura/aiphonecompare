@@ -31,11 +31,12 @@ test('AI vs live cost page keeps every source link, title, meta and FAQ data', (
     'https://www.ruby.com/plans-and-pricing/', 'https://rubyhelpcenter.helpjuice.com/billing-plans/am-i-on-the-right-billing-plan', 'https://www.ruby.com/faqs/',
     'https://smith.ai/pricing/receptionists', 'https://www.abby.com/pricing/', 'https://www.abby.com/comparisons/abby-vs-answerconnect/', 'https://www.abby.com/blog/cost-comparison-receptionist-service/',
   ]) assert.ok(page.includes(href), href);
-  assert.match(page, /How much does a virtual receptionist cost\? Live vs AI, with sourced prices \(2026\)/);
-  assert.match(page, /What a live virtual receptionist and an AI receptionist cost per month at 50, 150 and 300 calls/);
+  assert.match(page, /Phone answering service cost: AI vs live \(2026\)/);
+  assert.match(page, /How much a phone answering service costs/);
+  assert.match(page, /How much does a phone answering service cost\?/);
   assert.match(page, /'@type': 'FAQPage'/);
   assert.match(page, /'@type': 'BreadcrumbList'/);
-  assert.equal((page.match(/\{ q: '/g) || []).length, 5);
+  assert.equal((page.match(/\{ q: '/g) || []).length, 6);
 });
 
 test('/cost/, the calculator and the homepage link to the AI vs live cost page', () => {

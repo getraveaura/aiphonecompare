@@ -79,7 +79,7 @@
       "unit": "call",
       "productKind": "ready",
       "bestFor": "Bills by the call",
-      "checked": "2026-11-22",
+      "checked": "2026-12-07",
       "sources": [
         {
           "href": "https://autoleap.com/air/",
@@ -91,7 +91,7 @@
       "caveats": [
         "Billed per call. Call length does not change these rows.",
         "The 500-call card also says \"100 calls free.\" It does not say whether those 100 calls sit on top of the 500, so they are not added.",
-        "The AIR cards do not print a setup fee. A fee that is not printed is not treated as $0.",
+        "The AIR page prints \"$100 Set Up Fee May Apply.\" It is not added here, because the page does not say the fee applies to every shop. A fee that is not definite is not treated as $0.",
         "Shop-software prices on a different AutoLeap page are not included."
       ],
       "plans": [

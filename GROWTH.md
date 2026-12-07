@@ -341,6 +341,33 @@ Nov 23–29 numbers, Pacific Time. Search Console: 1 click, 57 impressions, aver
 
 ---
 
+## Week 6 log (Dec 7–13, 2026)
+
+Shipped in this pass (Dec 7, 2026):
+
+- Internal links, counted from the built HTML as unique pages that link to each URL. Before: every industry page already had 188 inbound links, including the homepage, because the header and footer list them. `/best/under-50/` had 11 and was on the homepage. `/best/under-200/` had 9 and was not on the homepage. After: industry pages have 189. `/best/under-50/` and `/best/under-200/` have 189, and both are on the homepage. Other best-of pages gained links from the vendor pages they actually include. Examples: dentists 16 to 29, HVAC and plumbing 20 to 35, auto repair 13 to 18, chiropractors 12 to 18, law firms 15 to 18, med spas 15 to 22, property management 12 to 22, salons 11 to 13, veterinarians 13 to 14. Multilingual stayed at 43. The homepage guide list now includes the under-$50, under-$100, and under-$200 pages. The footer lists those three budget pages next to the industry links. Each vendor page links to the industry pages already on its record and to one or two best-of guides that list that vendor (a named slug list, or the industry directory when the guide has no shorter list). A counted plan under $50, $100, or $200 fills a spare slot. Industry, vendor, cost, best-index, and story pages now show the same breadcrumb trail their BreadcrumbList schema describes.
+- Sitemap `lastmod` is no longer the newest vendor check for a page that has no date of its own, and it is not the build clock. A page uses its own modified date. A story uses the day it was added. Any other undated page uses the last commit that touched its source. The deploy checkout now fetches full git history so that date is real. About stayed 5 December 2026. Privacy stayed 14 November 2026. The Good Guy Plumbing story stayed 9 November 2026, the day it was added.
+- Homepage title is now "AI receptionist price comparison". The description says it is an independent price comparison of the AI receptionists and AI answering services in the directory. The heading is "Compare prices for AI receptionists and answering services." Above the fold, the buttons are Find my best match, See what it costs (`/cost/`), and Cost calculator (`/cost/calculator/`).
+- `/cost/ai-vs-live-receptionist/` already compared sourced AI prices with sourced live answering prices (Abby Connect, Smith.ai live agents, and Ruby, plus the ready-made AI range). The heading, title, and a new question now say how much a phone answering service costs, using only the figures already on that page. No price on that page was re-read, so its modified date stays 30 November 2026. It is linked from `/cost/`, the homepage guide list (label: Phone answering service cost), `llms.txt`, `llms-full.txt`, and the sitemap.
+- Price re-read on 7 December 2026 for the vendors blocked or unclear on 30 November. PickupBell still returned HTTP 503, body "DEPLOYMENT_PAUSED". The $199 listing stays as last reported. Turnkey Dispatch returned HTTP 403, a Cloudflare check, so the $299 plan and the 22 November 2026 cost-model date stay. AutoLeap AIR at autoleap.com/air/ still prints Flexible Calls at $1/call, Starter at $99/month for 200 calls then $0.75/call, Growth at $199/month for 500 calls (the card also says 100 calls free) then $0.75/call, and "$100 Set Up Fee May Apply", plus the limited-time 30 days free line. The check date moved to 2026-12-07. The cost model now says the $100 fee is printed as "may apply" and is not added as a definite fee. Arini's homepage still prints no plan price, and arini.ai/pricing returned HTTP 404. The Keragon figure stays. The recorded check date stays 30 November 2026. NexHealth's homepage and pricing page print no plan price. Dollar figures there are a customer story and product screenshots. The Keragon figure stays, and the check note is dated 2026-12-07. JustCall's pricing page shows $29 per user a month billed annually and $39 per user a month billed monthly, minimum 2 licenses. The AI Voice Agent card says the first 100 minutes are free and volume discounts go down to $0.15/min. Source: https://justcall.io/pricing/ checked 2026-12-07. The 30 November sale is logged at `/price-changes/justcall-monthly-39/`.
+- Directory submissions recorded in growth/submissions.csv, not sent from this pass: Launching Next (submitted, free queue, receipt 195835, page says about a 4 month wait, $99 fast-track not bought), Future Tools (submitted, free form, category Customer Support, pending Matt's review), Toolsland.ai (failed, HTTP 402, Vercel "Deployment Paused", second failure), PitchWall (not submitted, free plan needs a Google, GitHub, Microsoft, or Discord login).
+
+Goals this week:
+
+- Get `/industries/dental/` and `/best/under-50/` indexed. URL Inspection on 7 December said both were "Discovered – currently not indexed".
+- See whether the homepage moves from about position 76 on "ai receptionist cost".
+- See whether "answering service cost" and "phone answering service cost" queries reach `/cost/ai-vs-live-receptionist/` instead of only the homepage.
+
+Testing:
+
+- Do `/industries/dental/` and `/best/under-50/` get indexed within 2 weeks (Search Console URL Inspection)?
+- Does the homepage move from about position 76 on "ai receptionist cost" (Search Console, by query)?
+- Does `/cost/ai-vs-live-receptionist/` get impressions for "phone answering service cost", "answering service cost per month", or "telephone answering service cost" (Search Console, by page)?
+
+Nov 30–Dec 6 numbers. Search Console: 0 clicks, 52 impressions, average position 72.0. 48 of the 52 impressions were the homepage, about position 76, mostly cost and pricing queries: "ai receptionist cost" 9 impressions, position 76; "ai receptionist pricing" 5, position 69; "ai answering service cost" 4, position 22; "cheap ai receptionist" 4, position 82; plus phone answering service price, pricing, and cost queries, "answering service cost per month", "telephone answering service cost", and "cost of phone answering service" at positions 79–95. PostHog: 129 pageviews, 129 visitors. Google referrals 1, Bing 2, AI assistants 0. Stripe charges, emails, vendor replies, indexed pages, and newsletter subscribers were not in this snapshot, so those cells are blank. `direct_homepage_pageviews` is blank because 129 is every visit, not only the homepage.
+
+---
+
 ## 10. Metrics (weekly, in growth/metrics.csv)
 
 - **Search:** indexed pages, impressions and clicks (Search Console).

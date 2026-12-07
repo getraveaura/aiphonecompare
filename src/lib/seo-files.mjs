@@ -69,3 +69,12 @@ export function sitemapLastmod({ html = '', explicit = '', fallback = '' } = {})
   if (html) return pickLastmod(html, explicit || fallback);
   return toDay(explicit) || toDay(fallback) || explicit || fallback;
 }
+
+// HTML pages use their own modified date, then this page's content day.
+// Files that are not HTML (the dataset, llms.txt) may use the newest vendor
+// check, because that file is the vendor data. A vendor check must not become
+// the date of an unrelated page, and the build clock is never a lastmod.
+export function chooseLastmod({ html = '', explicit = '', contentDay = '', vendorLatest = '' } = {}) {
+  if (html) return sitemapLastmod({ html, explicit, fallback: contentDay });
+  return sitemapLastmod({ explicit, fallback: vendorLatest });
+}
