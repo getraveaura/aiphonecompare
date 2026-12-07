@@ -287,7 +287,7 @@
       ],
       "productKind": "ready",
       "bestFor": "Bills by the minute",
-      "checked": "2026-11-22"
+      "checked": "2026-12-07"
     },
     {
       "id": "elevenlabs",
@@ -542,7 +542,7 @@
       "unit": "minute",
       "productKind": "ready",
       "bestFor": "Bills by the minute",
-      "checked": "2026-11-23",
+      "checked": "2026-12-07",
       "sources": [
         {
           "href": "https://www.marlie.ai/pricing",
@@ -639,7 +639,7 @@
       "unit": "call",
       "productKind": "ready",
       "bestFor": "Flat monthly price, unlimited inbound calls",
-      "checked": "2026-11-23",
+      "checked": "2026-12-07",
       "sources": [
         {
           "href": "https://www.getnextphone.com/pricing",
@@ -690,7 +690,7 @@
       "unit": "minute",
       "productKind": "ready",
       "bestFor": "Bills by the minute",
-      "checked": "2026-11-30",
+      "checked": "2026-12-07",
       "sources": [
         {
           "href": "https://oncrew.ai/pricing",
@@ -729,10 +729,10 @@
           "id": "business",
           "name": "Business",
           "publishedMonthly": 349,
-          "included": 1500,
+          "included": 2500,
           "overage": 0.29,
           "setupFee": 0,
-          "publishedLabel": "$349/month for 1,500 minutes, then $0.29/min"
+          "publishedLabel": "$349/month for 2,500 minutes, then $0.29/min"
         }
       ]
     },
@@ -743,7 +743,7 @@
       "unit": "minute",
       "productKind": "ready",
       "bestFor": "Bills by the minute",
-      "checked": "2026-11-23",
+      "checked": "2026-12-07",
       "sources": [
         {
           "href": "https://heyrosie.com/pricing",
@@ -1106,7 +1106,7 @@
       "unit": "call",
       "productKind": "ready",
       "bestFor": "Bills by the call",
-      "checked": "2026-11-23",
+      "checked": "2026-12-07",
       "sources": [
         {
           "href": "https://upfirst.ai/pricing",
@@ -1229,7 +1229,7 @@
       "unit": "minute",
       "productKind": "ready",
       "bestFor": "Bills by the minute",
-      "checked": "2026-11-23",
+      "checked": "2026-12-07",
       "sources": [
         {
           "href": "https://zinng.ai",
@@ -1280,6 +1280,131 @@
           "overage": null,
           "setupFee": 0,
           "publishedLabel": "$249/month for 2,000 minutes. Done-for-you setup included."
+        }
+      ]
+    },
+    {
+      "id": "skipcalls",
+      "name": "SkipCalls",
+      "slug": "skipcalls",
+      "unit": "call",
+      "productKind": "ready",
+      "bestFor": "Bills by the call",
+      "checked": "2026-12-07",
+      "sources": [
+        {
+          "href": "https://skipcalls.com/pricing",
+          "label": "skipcalls.com/pricing"
+        }
+      ],
+      "booking": "Starter lists booking appointments into your calendar.",
+      "transfer": "Starter says it transfers urgent callers to your phone.",
+      "caveats": [
+        "Billed per call under a fair-use cap. Call length does not change the Starter or PRO rows. The page says a call is one call of any length, and spam calls do not count.",
+        "Starter is up to 200 calls a month. PRO is up to 350. The page says there is no automatic extra-call fee. If you stay above the cap, SkipCalls suggests the next plan. No per-call extra rate is printed, so past the cap the row is not estimated.",
+        "Business is 1,000 minutes a month, not a call cap. Optional extra minutes are $0.19 a minute, and only if you turn them on. This estimate uses that printed rate when the minutes do not fit.",
+        "Yearly prices of $249.99, $499.99, and $1,290 are printed. This row uses monthly billing.",
+        "The page says there is no setup fee."
+      ],
+      "plans": [
+        {
+          "id": "starter",
+          "name": "Starter",
+          "publishedMonthly": 29.99,
+          "included": 200,
+          "overage": null,
+          "setupFee": 0,
+          "publishedLabel": "$29.99/month for up to 200 calls, any length"
+        },
+        {
+          "id": "pro",
+          "name": "PRO",
+          "publishedMonthly": 49.99,
+          "included": 350,
+          "overage": null,
+          "setupFee": 0,
+          "publishedLabel": "$49.99/month for up to 350 calls, any length"
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "unit": "minute",
+          "publishedMonthly": 129,
+          "included": 1000,
+          "overage": 0.19,
+          "setupFee": 0,
+          "publishedLabel": "$129/month for 1,000 minutes, then $0.19/min if extra minutes are turned on"
+        },
+        {
+          "id": "enterprise",
+          "name": "Enterprise",
+          "estimable": false,
+          "publishedMonthly": null,
+          "setupFee": null,
+          "publishedLabel": "Custom",
+          "reason": "Enterprise is custom. No public price is listed, so we can't estimate it."
+        }
+      ]
+    },
+    {
+      "id": "ai-receptionist",
+      "name": "AI Receptionist",
+      "slug": "ai-receptionist",
+      "unit": "minute",
+      "productKind": "ready",
+      "bestFor": "Bills by the minute",
+      "checked": "2026-12-07",
+      "sources": [
+        {
+          "href": "https://ai-receptionist.com/pricing",
+          "label": "ai-receptionist.com/pricing"
+        }
+      ],
+      "booking": "Every plan lists Google Calendar booking.",
+      "transfer": "Every plan lists call transfers. Essential is one number.",
+      "caveats": [
+        "The page says there is no setup fee.",
+        "Extra voice minutes are printed at $0.25 a minute on every plan, sold as a Booster Pack. The page does not print a minimum pack size. This estimate uses the printed per-minute rate.",
+        "Transfer minutes and text messages have separate rates that depend on the destination. Those rates are not one number, so they are not added.",
+        "Yearly prices are printed. This row uses monthly billing.",
+        "The page says the service is for the United States and Canada."
+      ],
+      "plans": [
+        {
+          "id": "essential",
+          "name": "Essential",
+          "publishedMonthly": 14,
+          "included": 75,
+          "overage": 0.25,
+          "setupFee": 0,
+          "publishedLabel": "$14/month for 75 voice minutes, then $0.25/min"
+        },
+        {
+          "id": "starter",
+          "name": "Starter",
+          "publishedMonthly": 39,
+          "included": 200,
+          "overage": 0.25,
+          "setupFee": 0,
+          "publishedLabel": "$39/month for 200 voice minutes, then $0.25/min"
+        },
+        {
+          "id": "solopreneur",
+          "name": "Solopreneur",
+          "publishedMonthly": 99,
+          "included": 350,
+          "overage": 0.25,
+          "setupFee": 0,
+          "publishedLabel": "$99/month for 350 voice minutes, then $0.25/min"
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "publishedMonthly": 199,
+          "included": 1000,
+          "overage": 0.25,
+          "setupFee": 0,
+          "publishedLabel": "$199/month for 1,000 voice minutes, then $0.25/min"
         }
       ]
     }

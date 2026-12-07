@@ -7,6 +7,7 @@ import { servicesWithoutFullBill, unpricedBillSentence } from '../lib/calculator
 import { formatUsd } from '../lib/cost.mjs';
 import { costFaqs } from '../lib/cost-faq.mjs';
 import { billsByKind } from '../lib/cost-table.mjs';
+import { cheapestVolumes } from '../lib/cheapest-volume.mjs';
 import QuickAnswer from '../components/QuickAnswer.astro';
 import KeyFindings from '../components/KeyFindings.astro';
 import { marketFindings, costAnswer, costDescription, marketFindingsList } from '../lib/quotable.mjs';
@@ -14,7 +15,7 @@ import { costHubSummary } from '../lib/landings.mjs';
 import { articleNode, sourceLinks } from '../lib/answers.mjs';
 import SetupNextStep from '../components/SetupNextStep.astro';
 import { hostLabel, shortDay } from '../lib/source-label.mjs';
-import { PAGE_UPDATED } from '../lib/seo-files.mjs';
+const COST_UPDATED = '2026-12-07';
 
 const checkedLabel = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${models.checked}T00:00:00Z`));
 function oneTime(plan) {
@@ -54,6 +55,9 @@ const findings = [
 ];
 const pageUrl = new URL('/cost/', Astro.site).href;
 const faqs = costFaqs(models, market);
+const volumeFaqs = faqs.filter((item) => item.section === 'volume');
+const volumeFaq = (id) => volumeFaqs.find((item) => item.id === id);
+const volumes = cheapestVolumes(models);
 const readyRows = billsByKind(models, 'ready');
 const platformRows = billsByKind(models, 'platform');
 const addonRows = billsByKind(models, 'addon');
@@ -62,9 +66,19 @@ const gapSentence = unpricedBillSentence(servicesWithoutFullBill(vendors, models
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebPage', name: title, url: pageUrl, description, dateModified: PAGE_UPDATED, isPartOf: { '@id': new URL('/#website', Astro.site).href } },
-    articleNode({ url: pageUrl, headline: pageTitle, description, modified: PAGE_UPDATED, citations: models.providers.flatMap((provider) => provider.sources.map((source) => source.href)), site: new URL('/', Astro.site).href }),
+    { '@type': 'WebPage', name: title, url: pageUrl, description, dateModified: COST_UPDATED, isPartOf: { '@id': new URL('/#website', Astro.site).href } },
+    articleNode({ url: pageUrl, headline: pageTitle, description, modified: COST_UPDATED, citations: models.providers.flatMap((provider) => provider.sources.map((source) => source.href)), site: new URL('/', Astro.site).href }),
     { '@type': 'FAQPage', url: pageUrl, mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
+    {
+      '@type': 'ItemList',
+      name: 'Cheapest published plan at 50, 150, and 300 calls',
+      itemListElement: volumes.map((volume, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: `${volume.calls} calls: ${volume.ties.map((tie) => `${tie.name} ${tie.plan}`).join(', ')}, ${volume.bill}`,
+        url: volume.ties[0]?.sourceHref || pageUrl,
+      })),
+    },
     {
       '@type': 'ItemList',
       name: 'Ready-made AI receptionist plans at 50, 150, and 300 calls',
@@ -90,7 +104,7 @@ const billHeads = [
   { label: 'Source and date' },
 ];
 ---
-<Base title={pageTitle} description={description} jsonld={jsonld} modified={PAGE_UPDATED} ogImage="/og/cost.png">
+<Base title={pageTitle} description={description} jsonld={jsonld} modified={COST_UPDATED} ogImage="/og/cost.png">
   <header class="page-intro guide-read">
     <div class="wrap">
       <h1>{title}</h1>
@@ -98,12 +112,103 @@ const billHeads = [
       <p class="byline">By the {author}. Ready-made bills in the table were checked <time datetime={models.checked}>{checkedLabel}</time>. Each source column shows that row's own date. AI receptionist pricing at your own call volume is in the table below. <a href="/about/">How this site works</a>. No one pays for placement.</p>
       <p class="lead">These totals use 150 calls a month, three minutes each. Where the calls don't fit inside the plan, the total is our math: the plan price plus the company's listed rate for extra minutes or calls. List prices are before tax, and they are not a quote. For your own call volume, use the <a href="/cost/calculator/">calculator</a>.</p>
       <PlainIntro primary={['#cost-form', 'Enter my calls']} secondary={['/match/', 'Find my best match']} />
-      <p class="tool-line">Comparing with a live receptionist? See <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost at 50, 150 and 300 calls</a>.</p>
+      <p class="tool-line">Comparing with a live receptionist? See <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost at 50, 150 and 300 calls</a>. For the lowest bill, not the lowest sticker price, see <a href="#cheapest-by-volume">what is cheapest at 50, 150 and 300 calls</a>.</p>
       <p class="tool-line">See the <a href="/cost/billing-models/">answering service pricing comparison by billing model</a>, with per-minute, per-call, flat monthly, per-seat, and per-location prices from each company's own page. For Spanish and other languages, see <a href="/best/multilingual/">multilingual and Spanish pricing</a>.</p>
       <KeyFindings findings={findings} verified={models.checked} sources={[{ href: '/price-index/', label: 'aiphonecompare price index' }, ...hubSources]} cite={{ title: pageTitle, url: pageUrl, date: models.checked }} note={`Plan math uses prices checked ${checkedLabel}. A row with another date says so beside its source.`} />
     </div>
   </header>
   <div class="wrap stack guide-copy">
+    <section aria-labelledby="cheapest-by-volume">
+      <h2 id="cheapest-by-volume">{volumeFaq('cheapest-volumes').q}</h2>
+      <p>{volumeFaq('cheapest-small-business').a}</p>
+      <p>{volumeFaq('cheapest-volumes').a} Last checked <time datetime={COST_UPDATED}>7 December 2026</time>.</p>
+      <div class="tablewrap" tabindex="0">
+        <table class="compare">
+          <caption>Lowest monthly bill from each company's own printed plan prices, at 3-minute calls, among the services we track. SkipCalls, AI Receptionist (ai-receptionist.com), and the examples below were read on 7 December 2026. Other rows in the long table keep their own check date. A starting price is not a bill. Where a total adds extra minutes or calls, it is our calculation.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Calls a month</th>
+              <th scope="col">Cheapest plan</th>
+              <th scope="col">Monthly bill</th>
+              <th scope="col">What it includes</th>
+              <th scope="col">What it leaves out</th>
+              <th scope="col">Source and check date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {volumes.map((volume) => (
+              <tr>
+                <th scope="row" data-label="Calls a month">{volume.calls} calls <span class="th-sub">{volume.minutes} min</span></th>
+                <td data-label="Cheapest plan">{volume.ties.map((tie) => <span>{tie === volume.ties[0] ? '' : '; '}<a href={`/vendors/${tie.slug}/`}>{tie.name} {tie.plan}</a></span>)}</td>
+                <td data-label="Monthly bill">{volume.bill}</td>
+                <td data-label="What it includes">{volume.ties.map((tie) => tie.includes).join(' ')}</td>
+                <td data-label="What it leaves out">{volume.ties.map((tie) => tie.leaves).join(' ')}</td>
+                <td class="src-cell" data-label="Source and check date">{volume.ties.map((tie) => <a class="src-compact" href={tie.sourceHref} rel="nofollow noopener"><span>{tie.sourceLabel}</span><time datetime={tie.checked}>{shortDay(tie.checked)}</time></a>)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>Next bills from the same table, still among the services we track:</p>
+      <ul>
+        {volumes.map((volume) => (
+          <li><strong>{volume.calls} calls:</strong> {volume.nextGroups.map((group) => `${group.names.join(', ')} ${group.bill}`).join('; ')}.</li>
+        ))}
+      </ul>
+      <p>AI Receptionist at ai-receptionist.com is in this comparison and is not the lowest bill. {volumes.map((volume) => `${volume.priced.find((row) => row.slug === 'ai-receptionist').bill} at ${volume.calls} calls`).join(', ')}. Goodcall stays out of this ranking because it bills per different caller, not per call. The long table below says why.</p>
+      <h3>{volumeFaq('cheapest-why').q}</h3>
+      <p>{volumeFaq('cheapest-why').a}</p>
+      <ul>
+        <li>AI Receptionist Essential is $14 a month for 75 minutes, then $0.25 a minute. 50 calls of 3 minutes is 150 minutes: $14 + 75 × $0.25 = $32.75 (our calculation). That is still above SkipCalls. <a href="https://ai-receptionist.com/pricing" rel="nofollow noopener">ai-receptionist.com/pricing</a>.</li>
+        <li>Upfirst starts at $24.95 a month for 30 calls, then $1.50 a call. 50 calls: $24.95 + 20 × $1.50 = $54.95 (our calculation). <a href="https://upfirst.ai/pricing" rel="nofollow noopener">upfirst.ai/pricing</a>.</li>
+        <li>Dialzara starts at $29 a month for 60 minutes, then $0.48 a minute. 50 calls: $29 + 90 × $0.48 = $72.20 (our calculation). The plan list says a US number is included. A FAQ on the same page also lists US local numbers at $3 a month, so that $3 is not added. <a href="https://dialzara.com/pricing" rel="nofollow noopener">dialzara.com/pricing</a>.</li>
+        <li>RingCentral AI Receptionist starts at $49 a month with 100 minutes, then $0.50 a minute. 150 calls is 450 minutes: $49 + 350 × $0.50 = $224 (our calculation). The $39 price on that page needs a paid RingEX phone seat on top. <a href="https://www.ringcentral.com/pricing/ai-receptionist" rel="nofollow noopener">ringcentral.com/pricing/ai-receptionist</a>.</li>
+      </ul>
+      <p>More on fees a page does not print: <a href="/cost/hidden-fees/">hidden fees</a>.</p>
+      <h3>{volumeFaq('cheapest-leaves-out').q}</h3>
+      <p>{volumeFaq('cheapest-leaves-out').a}</p>
+      <h3>{volumeFaq('cheapest-overage').q}</h3>
+      <p>{volumeFaq('cheapest-overage').a}</p>
+      <ul>
+        <li>Extra minutes at a printed rate: Marlie $0.35, OnCrew Starter $0.49.</li>
+        <li>Extra calls at a printed rate: Upfirst Starter $1.50, Smith.ai Basic $3.00.</li>
+        <li>Prepaid minute buckets: Zinng.ai, 150 minutes for $25, 300 for $50, 600 for $100, or 1,200 for $200.</li>
+        <li>Next plan up, no printed extra-minute rate: Rosie. Past 250 minutes the bill is not published from the page text we could read.</li>
+        <li>No overage: NextPhone says it has no overage fees.</li>
+        <li>No automatic extra-call fee: SkipCalls says it will suggest the next plan. AI Receptionist prices extra minutes at $0.25 and does not print a minimum pack size.</li>
+        <li>RingCentral charges $0.50 a minute after 100 minutes, and rounds call time up to 30 seconds.</li>
+      </ul>
+      <p>How those ways of charging differ: <a href="/cost/billing-models/">billing models</a>.</p>
+      <h3>{volumeFaq('cheapest-smith').q}</h3>
+      <p>{volumeFaq('cheapest-smith').a} See <a href="/vendors/smith-ai/">Smith.ai</a> and <a href="/cost/smith-ai/">Smith.ai cost per month</a>.</p>
+      <h3>Plans we do not count</h3>
+      <ul>
+        <li>Platforms you build and run yourself, including <a href="/cost/elevenlabs/">ElevenLabs</a> and byVoice. A low platform price is not a ready-made receptionist.</li>
+        <li>Add-ons that need another paid product, such as Jobber. The add-on price is not the whole bill.</li>
+        <li>Per-seat phone plans, such as Allo and JustCall. The bill depends on how many seats you buy.</li>
+        <li>Live receptionist plans, such as Ruby and Smith.ai live agents. Compare them on <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost</a>.</li>
+        <li>Goodcall, because it bills per different caller. A call count alone is not its bill. <a href="/vendors/goodcall/">Goodcall</a>.</li>
+      </ul>
+      <p>The full starting-price list is on <a href="/pricing/">how we work out cost</a>.</p>
+      <h3>How we worked it out</h3>
+      <p>A call here is 3 minutes, the same assumption as the calculator. 50 calls is 150 minutes, 150 calls is 450 minutes, and 300 calls is 900 minutes. Plans that charge by the call ignore call length. The bill is the printed plan price. When the calls do not fit, we add the company's printed extra-use rate and label it our calculation. A fee the page does not print is left blank. This is among the services we track, not every AI receptionist on the market. Method: <a href="/about/">about this site</a>. Your own call count: <a href="/cost/calculator/">cost calculator</a>.</p>
+      <nav class="cost-links" aria-label="Related cost and budget pages">
+        <ul class="link-chips" role="list">
+          <li><a href="/cost/calculator/">Cost calculator</a></li>
+          <li><a href="/cost/billing-models/">Billing models</a></li>
+          <li><a href="/cost/hidden-fees/">Hidden fees</a></li>
+          <li><a href="/best/under-50/">Under $50 a month</a></li>
+          <li><a href="/best/under-100/">Under $100 a month</a></li>
+          <li><a href="/best/under-200/">Under $200 a month</a></li>
+          <li><a href="/best/ai-phone-receptionists/">Best AI phone receptionists</a></li>
+          <li><a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost</a></li>
+          <li><a href="/price-index/">Price index</a></li>
+          <li><a href="/price-changes/">Price changes</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/pricing/">How we work out cost</a></li>
+        </ul>
+      </nav>
+    </section>
     <section aria-labelledby="monthly-cost">
       <h2 id="monthly-cost">{faqs[0].q}</h2>
       <p>{faqs[0].a}</p>
@@ -171,7 +276,7 @@ const billHeads = [
       <h3>By unique caller</h3>
       <p>Goodcall counts each caller once a month, however many times they call. The "about 150 calls" line on its page is their example, not a bill we calculated.</p>
     </section>
-    {faqs.filter((item) => !['monthly-cost', 'call-volumes'].includes(item.id)).map((item) => (
+    {faqs.filter((item) => !['monthly-cost', 'call-volumes'].includes(item.id) && item.section !== 'volume').map((item) => (
       <section aria-labelledby={`${item.id}-body`}>
         <h2 id={`${item.id}-body`}>{item.q}</h2>
         <p>{item.a}</p>

@@ -55,7 +55,7 @@ test('the cost page title, heading and opening answer name cost and pricing', ()
   const answer = costAnswer().replace(/\*\*/g, '');
   assert.match(answer, /AI receptionist pricing/);
   assert.match(answer, /AI receptionist cost/);
-  assert.match(answer, /\$99 to \$523 a month/);
+  assert.match(answer, /\$29\.99 to \$523 a month/);
   assert.match(answer, /150 calls of 3 minutes/);
 });
 
@@ -80,7 +80,7 @@ test('the calculator title, heading and meta match receptionist cost queries', (
   assert.match(lead, /<a href="\/cost\/billing-models\/">answering service cost per month by billing model<\/a>/);
   assert.match(lead, /\{costRange\}/);
   assert.match(lead, /\{liveRange\}/);
-  assert.equal(sbRangeText(marketFindings()), '$99 to $523 a month');
+  assert.equal(sbRangeText(marketFindings()), '$29.99 to $523 a month');
   assert.match(page, /const liveRange = '\$1,347\.75 to \$1,680'/);
   assert.match(read('src/pages/cost/ai-vs-live-receptionist.astro'), /\$1,347\.75–\$1,680/);
 });

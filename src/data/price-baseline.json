@@ -180,8 +180,8 @@
     {
       "slug": "oncrew",
       "name": "OnCrew",
-      "starting_price": "Starter $49/mo with 250 minutes of answered calls, then $0.49/min; Pro $149/mo with 1,000 minutes, then $0.39/min; Business $349/mo with 1,500 minutes, then $0.29/min",
-      "last_checked": "2026-11-30",
+      "starting_price": "Starter $49/mo with 250 minutes of answered calls, then $0.49/min; Pro $149/mo with 1,000 minutes, then $0.39/min; Business $349/mo with 2,500 minutes, then $0.29/min",
+      "last_checked": "2026-12-07",
       "source": "https://oncrew.ai/pricing"
     },
     {
@@ -372,6 +372,20 @@
       "starting_price": "CallFlo app: $4.79/week billed yearly ($249.99 once a year, about $20.83/mo) or $7.99/week billed weekly (about $34.62/mo), both with 100 minutes of answered calls a month, billed through the App Store or Google Play; VIP for teams is a custom quote",
       "last_checked": "2026-12-03",
       "source": "https://www.callflo.ai/pricing"
+    },
+    {
+      "slug": "skipcalls",
+      "name": "SkipCalls",
+      "starting_price": "Starter $29.99/mo for up to 200 calls ($249.99/year); PRO $49.99/mo for up to 350 calls ($499.99/year); Business $129/mo for 1,000 minutes, then $0.19/min if extra minutes are turned on ($1,290/year)",
+      "last_checked": "2026-12-07",
+      "source": "https://skipcalls.com/pricing"
+    },
+    {
+      "slug": "ai-receptionist",
+      "name": "AI Receptionist",
+      "starting_price": "Essential $14/mo for 75 voice minutes ($140/year); Starter $39/mo for 200 voice minutes ($399/year); Solopreneur $99/mo for 350 voice minutes ($999/year); Business $199/mo for 1,000 voice minutes ($1,999/year); extra minutes $0.25/min",
+      "last_checked": "2026-12-07",
+      "source": "https://ai-receptionist.com/pricing"
     }
   ]
 }

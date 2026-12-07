@@ -51,5 +51,41 @@ export function costFaqs(models, market = marketFindings()) {
       q: 'Which fees are often missing from the advertised price?',
       a: `Advertised prices often leave out setup, extra minutes or calls, a phone number, texting, and a separate software plan. We add a charge only when the pricing page lists it. If a company doesn't list a fee, we leave it blank instead of guessing $0. The hidden-fees page lists the setup lines we could verify.`,
     },
+    {
+      id: 'cheapest-small-business',
+      section: 'volume',
+      q: 'What is the cheapest AI receptionist for a small business?',
+      a: 'It depends on how many calls you take. Among the services we track that print a full price, the lowest plans checked December 7, 2026 are $29.99 a month at 50 three-minute calls, $29.99 at 150 calls and $49.99 at 300 calls. A low starting price is often not the lowest bill.',
+    },
+    {
+      id: 'cheapest-volumes',
+      section: 'volume',
+      q: 'What is the cheapest AI receptionist at 50, 150 and 300 calls a month?',
+      a: "At 3-minute calls on December 7, 2026, among the services we track, SkipCalls Starter is $29.99 at 50 calls and at 150 calls, and SkipCalls PRO is $49.99 at 300 calls. Each figure is the plan price on SkipCalls' own pricing page. Totals that add extra use are our calculation.",
+    },
+    {
+      id: 'cheapest-why',
+      section: 'volume',
+      q: "Why isn't the plan with the lowest starting price the cheapest bill?",
+      a: 'A low start usually includes few minutes or calls. Dialzara starts at $29 for 60 minutes, then $0.48 a minute, so 50 three-minute calls come to $72.20 by our calculation. That is more than SkipCalls at $29.99, which already includes up to 200 calls.',
+    },
+    {
+      id: 'cheapest-leaves-out',
+      section: 'volume',
+      q: 'What do the cheapest plans leave out?',
+      a: 'SkipCalls Starter, the lowest bill at 50 and 150 calls, does not include texts, website chat, lead alerts, or a CRM connection. Those start on PRO. PRO is the lowest bill at 300 calls, and it has no printed fee past 350 calls. The page says it will suggest the next plan.',
+    },
+    {
+      id: 'cheapest-smith',
+      section: 'volume',
+      q: 'Does Smith.ai still have a free AI plan?',
+      a: "No. Smith.ai's pricing page, checked December 7, 2026, lists AI Basic at $50 a month for 25 calls, then $3.00 a call, with a 30-day money-back guarantee. Older guides that call the AI plan free are out of date. No free plan is printed on that page.",
+    },
+    {
+      id: 'cheapest-overage',
+      section: 'volume',
+      q: 'What happens if I go over my minutes or calls?',
+      a: 'It depends on the company. Marlie charges $0.35 a minute and OnCrew $0.49 a minute past the included minutes. Upfirst charges $1.50 a call on Starter. SkipCalls prints no extra-call fee and says it will suggest the next plan. The rule is different for each company.',
+    },
   ].map((item) => ({ ...item, words: wordCount(item.a), checkedLabel: date }));
 }

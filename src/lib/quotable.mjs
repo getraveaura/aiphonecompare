@@ -199,9 +199,12 @@ export function marketFaqs(f = marketFindings()) {
     },
   ];
   if (f.lowest) {
+    const platform = SELF_BUILD.has(f.lowest.vendor.slug);
     items.push({
       q: 'What is the cheapest published starting price?',
-      a: `As of ${formatDate(f.lowest.vendor.last_checked)}, ${f.lowest.vendor.name} publishes the lowest counted starting plan: ${f.lowest.status.display}.`,
+      a: platform
+        ? `As of ${formatDate(f.lowest.vendor.last_checked)}, ${f.lowest.vendor.name} publishes the lowest counted starting plan at ${f.lowest.status.display}. That is a platform you build, not a ready-made receptionist. Among the ready-made services we track, the lowest bill depends on how many calls you take. The cost page shows that bill at 50, 150 and 300 calls.`
+        : `As of ${formatDate(f.lowest.vendor.last_checked)}, ${f.lowest.vendor.name} publishes the lowest counted starting plan: ${f.lowest.status.display}. A low starting price is often not the lowest bill. The cost page shows the bill at 50, 150 and 300 calls.`,
     });
   }
   items.push({
@@ -228,7 +231,7 @@ export function costAnswer(f = marketFindings()) {
 
 // Plainer of the two meta options in the 22 November 2026 brief, trimmed to 160 characters.
 export function costDescription() {
-  return 'What an AI receptionist costs per month, with setup and extra-use charges. Every figure is from the company\'s pricing page, with the date we checked it.';
+  return 'What an AI receptionist costs per month, and the cheapest published plan at 50, 150 and 300 calls. Every figure is from the company\'s pricing page and dated.';
 }
 
 export function costLlmsBlurb(f = marketFindings()) {

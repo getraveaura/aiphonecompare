@@ -62,9 +62,11 @@ test('the billing page, cost page, and calculator link the new guide in the body
   const calculator = read('src/pages/cost/calculator.astro');
   const lead = calculator.slice(calculator.indexOf('<p class="lead">'), calculator.indexOf('</p>', calculator.indexOf('<p class="lead">')));
   assert.match(lead, /<a href="\/cost\/billing-models\/">answering service cost per month by billing model<\/a>/);
-  for (const file of ['src/pages/cost.astro', 'src/pages/cost/calculator.astro', 'src/pages/cost/ai-vs-live-receptionist.astro', 'src/pages/cost/billing-models.astro']) {
+  for (const file of ['src/pages/cost/calculator.astro', 'src/pages/cost/ai-vs-live-receptionist.astro', 'src/pages/cost/billing-models.astro']) {
     assert.match(read(file), /modified=\{PAGE_UPDATED\}/, file);
   }
+  assert.match(cost, /modified=\{COST_UPDATED\}/);
+  assert.match(cost, /const COST_UPDATED = '2026-12-07'/);
   for (const slug of ['keragon', 'arini', 'peerlogic', 'rondah-ai']) {
     assert.equal(bySlug[slug].last_checked, PAGE_UPDATED, slug);
   }

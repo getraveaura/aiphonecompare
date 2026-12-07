@@ -547,6 +547,7 @@ function hiddenFeesPage({ models, stories }) {
     verified: models.checked,
     sources: [],
     kind: 'fees',
+    modified: '2026-12-07',
     topic: 'hidden-fees',
     path: '/cost/hidden-fees/',
     phrase: 'AI receptionist hidden fees',
@@ -955,7 +956,7 @@ export function buildLandings(data) {
       models, vendors, pair: 'oncrew-vs-nextphone', slugs: ['oncrew', 'nextphone'],
       h1: 'OnCrew vs NextPhone', phrase: 'oncrew vs nextphone',
       description: 'OnCrew vs NextPhone from sourced starting prices and published plans at 50, 150, and 300 calls.',
-      scope: 'OnCrew and NextPhone are both in the home-services (plumbing) directory and in the cost calculator. OnCrew charges by the answered minute, starting at $49/mo with 250 minutes, then $0.49/min. The top plan is now named Business, at $349/mo for 1,500 minutes. NextPhone publishes a flat monthly price of $199/mo for unlimited inbound calls. A total that adds printed extra minutes is our calculation from those rates.',
+      scope: 'OnCrew and NextPhone are both in the home-services (plumbing) directory and in the cost calculator. OnCrew charges by the answered minute, starting at $49/mo with 250 minutes, then $0.49/min. The top plan is now named Business, at $349/mo for 2,500 minutes. NextPhone publishes a flat monthly price of $199/mo for unlimited inbound calls. A total that adds printed extra minutes is our calculation from those rates.',
     }),
     comparePage({
       models, vendors, pair: 'smith-ai-vs-dialzara', slugs: ['smith-ai', 'dialzara'],

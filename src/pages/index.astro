@@ -53,7 +53,11 @@ const guideGroups = [
   { title: 'What it really costs', items: [{ path: '/california-ai-phone-rules-2027/', h1: "California's 2027 AI phone rules" }, { path: '/cost/ai-vs-live-receptionist/', h1: 'AI vs live receptionist cost' }, { path: REPORT_PATH, h1: 'November 2026 price report' }, ...guides.filter((g) => !g.path.startsWith('/best/') && !g.path.startsWith('/compare/'))], all: { href: '/cost/', label: 'All cost guides' } },
   { title: 'Side-by-side comparisons', items: guides.filter((g) => g.path.startsWith('/compare/')), all: { href: '/vendors/', label: 'All services' } },
 ].filter((g) => g.items.length);
-const homeFaqs = marketFaqs(market);
+const homeFaqs = marketFaqs(market).map((item) => (
+  item.q === 'What is the cheapest published starting price?'
+    ? { ...item, link: { href: '/cost/#cheapest-by-volume', label: 'See the bill at 50, 150 and 300 calls' } }
+    : item
+));
 const homeUrl = new URL('/', Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
@@ -123,7 +127,7 @@ const shortDate = (iso) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', mo
   <section class="band" id="home-cost" aria-labelledby="home-cost-heading">
     <div class="wrap">
       <h2 class="section-title" id="home-cost-heading">Monthly bills</h2>
-      <p>Plan prices, and what you would pay at your own call volume, are on the <a href="/cost/">AI receptionist pricing</a> page.</p>
+      <p>Plan prices, and what you would pay at your own call volume, are on the <a href="/cost/">AI receptionist pricing</a> page. <a href="/cost/#cheapest-by-volume">The cheapest plan depends on your call volume</a>.</p>
     </div>
   </section>
   <section class="picks-band" aria-labelledby="top-picks-heading">
