@@ -92,6 +92,12 @@ const jsonld = {
 <Base title={pageTitle} description={metaDescription} jsonld={jsonld} modified={latest}>
   <header class="page-intro" data-industry={key} style={`--accent:${accent(key)}`}>
     <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><span aria-current="page">{title}</span></li>
+        </ol>
+      </nav>
       <VerifyStrip />
       <p class="industry-kicker"><IndustryIcon name={key} />{industryLabel(key)}</p>
       <h1>{title}</h1>

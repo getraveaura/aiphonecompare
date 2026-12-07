@@ -85,18 +85,21 @@ test('the calculator title, heading and meta match receptionist cost queries', (
   assert.match(read('src/pages/cost/ai-vs-live-receptionist.astro'), /\$1,347\.75–\$1,680/);
 });
 
-test('the homepage cost blurb links to /cost/ and the title, heading and meta do not target that query', () => {
+test('the homepage says it is a price comparison and links cost tools above the fold', () => {
   const home = read('src/pages/index.astro');
   const title = home.match(/<Base title="([^"]+)"/)[1];
   const h1 = home.match(/<h1>([^<]+)<\/h1>/)[1];
   const description = home.match(/description=\{`([^`]+)`\}/)[1];
-  for (const phrase of ['AI receptionist cost', 'AI receptionist pricing']) {
-    assert.equal(title.includes(phrase), false, `title: ${title}`);
-    assert.equal(h1.includes(phrase), false, `h1: ${h1}`);
-    assert.equal(description.includes(phrase), false, `meta: ${description}`);
-  }
-  assert.match(home, /<a href="\/cost\/">AI receptionist pricing<\/a>/);
-  const rendered = `Compare ${data.length} AI phone answering services for small businesses. Half start at ${money(marketFindings().median)}/mo or less. Prices come from each company's own website.`;
+  assert.equal(title, 'AI receptionist price comparison');
+  assert.match(h1, /AI receptionists and answering services/);
+  assert.match(description, /price comparison of \$\{data\.length\} AI receptionists and AI answering services/);
+  const hero = home.slice(home.indexOf('class="hero hero-home"'), home.indexOf('trust-band'));
+  assert.match(hero, /href="\/cost\/"/);
+  assert.match(hero, /href="\/cost\/calculator\/"/);
+  assert.match(home, /getBudgets\(\)/);
+  assert.match(home, /Phone answering service cost/);
+  const rendered = `Independent price comparison of ${data.length} AI receptionists and AI answering services. Half start at ${money(marketFindings().median)}/mo or less. Prices come from each company's own website.`;
   assert.equal(description.includes('Prices come from each company'), true);
   assert.ok(rendered.length <= 155, `${rendered.length}: ${rendered}`);
+  assert.ok((title + BRAND).length <= 60, `${title + BRAND} is ${(title + BRAND).length}`);
 });

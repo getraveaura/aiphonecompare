@@ -120,18 +120,23 @@
       "note": "Extra-use rates are from Ruby's help center. The public plans page does not list them, and when we checked it still showed the older bundle prices."
     },
     "justcall": {
-      "basis": "Phone plans from $29/user/mo billed annually (2-user minimum); AI Voice Agent: first 100 minutes free, volume pricing down to $0.15",
+      "basis": "Phone plans from $29/user/mo billed annually or $39/user/mo billed monthly (minimum 2 licenses). AI Voice Agent: first 100 minutes free, volume discounts down to $0.15/min",
       "from": "$29/user/mo",
       "plans": [
         {
-          "name": "Phone plans",
+          "name": "Phone plans, billed annually",
           "price": "from $29/user/mo",
-          "includes": "Billed annually (2-user minimum)"
+          "includes": "Minimum 2 licenses"
+        },
+        {
+          "name": "Phone plans, billed monthly",
+          "price": "$39/user/mo",
+          "includes": "Minimum 2 licenses"
         },
         {
           "name": "AI Voice Agent",
           "price": "First 100 minutes free",
-          "includes": "Volume pricing down to $0.15"
+          "includes": "Volume discounts down to $0.15/min"
         }
       ]
     },

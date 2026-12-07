@@ -16,6 +16,8 @@ import stories from '../../data/stories.json';
 import priceLog from '../../data/price-changes.json';
 import { catchGroups, formatDate, storiesForVendor } from '../../lib/stories.mjs';
 import { linksForVendor } from '../../lib/landings.mjs';
+import { bestGuidesForVendor } from '../../lib/best-guides.mjs';
+import { getBudgets } from '../../lib/alternatives.mjs';
 import { hasAlternativesPage, alternativesPath } from '../../lib/alternatives.mjs';
 import { vendorOffer } from '../../lib/schema.mjs';
 import { outboundLink, REFERRAL_NOTE } from '../../lib/outbound.mjs';
@@ -55,6 +57,11 @@ const vendorCatches = relatedStories.flatMap((story) => story.catches || []);
 const catchSet = catchGroups(stories, { vendorSlug: v.slug });
 const priceChanges = priceLog.changes.filter((change) => change.vendorSlug === v.slug);
 const guides = linksForVendor(v.slug);
+const bestLinks = bestGuidesForVendor(v);
+if (bestLinks.length < 2) {
+  const budget = getBudgets().find((page) => page.listed.some((row) => row.vendor.slug === v.slug));
+  if (budget && !bestLinks.some((link) => link.href === budget.path)) bestLinks.push({ href: budget.path, label: budget.h1 });
+}
 const summary = vendorSummary(v, priceLog.changes);
 const faqs = vendorFaqs(v, priceLog.changes);
 const summarySources = sourceLinks(v.sources, 3);
@@ -116,6 +123,13 @@ const jsonld = {
 <Base title={pageTitle} description={description} jsonld={jsonld} modified={modified}>
   <header class="page-intro">
     <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/vendors/">Vendors</a></li>
+          <li><span aria-current="page">{v.name}</span></li>
+        </ol>
+      </nav>
       <VerifyStrip />
       <h1 class="with-mark"><VendorMark slug={v.slug} name={v.name} />{v.name}</h1>
       {v.sponsored && <p><span class="badge">Sponsored</span></p>}
@@ -164,6 +178,12 @@ const jsonld = {
     )}
     {v.slug === 'elevenlabs-ai-receptionist' && (
       <p>The Agents pricing page lists a Multilingual feature and does not name Spanish. Reception.ai is a different product, with its own prices, on <a href="/best/multilingual/">multilingual and Spanish pricing</a>.</p>
+    )}
+    {bestLinks.length > 0 && (
+      <p>
+        Guides this service belongs on:
+        {bestLinks.map((guide, index) => <>{index ? ', ' : ''}<a href={guide.href}>{guide.label}</a></>)}.
+      </p>
     )}
     {guides.length > 0 && (
       <p>

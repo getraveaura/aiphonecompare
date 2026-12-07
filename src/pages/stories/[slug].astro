@@ -5,6 +5,7 @@ import Share from '../../components/Share.astro';
 import Checklist from '../../components/Checklist.astro';
 import stories from '../../data/stories.json';
 import { caseStudyFields, formatDate, industryHref, industryLabel, NOT_REPORTED } from '../../lib/stories.mjs';
+import { breadcrumbNode } from '../../lib/answers.mjs';
 export function getStaticPaths() {
   return stories.map((story) => ({ params: { slug: story.slug }, props: { story } }));
 }
@@ -13,23 +14,37 @@ const study = caseStudyFields(story);
 const primary = story.sources[0];
 const description = story.whatTheyDid.slice(0, 220);
 const url = new URL(`/stories/${story.slug}/`, Astro.site).href;
+const site = new URL('/', Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: story.title,
-  url,
-  description,
-  citation: story.sources.map((source) => ({
-    '@type': 'CreativeWork',
-    name: source.title,
-    url: source.url,
-    datePublished: source.date,
-  })),
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: story.title,
+      url,
+      description,
+      ...(story.added ? { dateModified: story.added } : {}),
+      citation: story.sources.map((source) => ({
+        '@type': 'CreativeWork',
+        name: source.title,
+        url: source.url,
+        datePublished: source.date,
+      })),
+    },
+    breadcrumbNode([['Home', site], ['Stories', new URL('/stories/', Astro.site).href], [story.title, url]]),
+  ],
 };
 ---
-<Base title={story.title} description={description} jsonld={jsonld}>
+<Base title={story.title} description={description} jsonld={jsonld} modified={story.added || ''}>
   <header class="page-intro">
     <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/stories/">Stories</a></li>
+          <li><span aria-current="page">{story.title}</span></li>
+        </ol>
+      </nav>
       <p class="story-meta">
         <span class:list={['badge-source', story.evidence === 'vendor-told' ? 'badge-vendor' : 'badge-independent']}>
           {story.evidence === 'vendor-told' ? 'Vendor-told' : 'Independent'}

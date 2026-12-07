@@ -8,3 +8,7 @@ date,site,url,status,notes
 2026-11-14,AI Tools Directory,https://aitoolsdirectory.com/submit,submitted,"free queue; in editorial review"
 2026-11-14,Insidr.ai,https://www.insidr.ai/submit-tools/,submitted,"free form; they followed up with sponsor options (ignored)"
 2026-11-16,Toolsland.ai,https://www.toolsland.ai/submit-ai-tool-free,failed,"their API had an invalid TLS cert; form returned an error; retry later"
+2026-12-07,Launching Next,https://www.launchingnext.com/submit/,submitted,"free queue; receipt 195835; page says estimated wait 4 months; $99 fast-track not bought"
+2026-12-07,Future Tools,https://futuretools.io/submit-a-tool,submitted,"free form; category Customer Support; pending Matt's review"
+2026-12-07,Toolsland.ai,https://www.toolsland.ai/submit-ai-tool-free,failed,"site returns HTTP 402 Vercel 'Deployment Paused'; second failure"
+2026-12-07,PitchWall,https://pitchwall.co/submit,not submitted,"free plan needs Google/GitHub/Microsoft/Discord login; skipped pending decision"
