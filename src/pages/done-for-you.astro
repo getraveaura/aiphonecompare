@@ -7,6 +7,7 @@ import DfyCarePlans from '../components/DfyCarePlans.astro';
 import DfyIndustryCards from '../components/DfyIndustryCards.astro';
 import DfyMeasure from '../components/DfyMeasure.astro';
 import { SHOW_OFFER_PROOF, DFY_EMAIL, DFY_OFFERS, FOUNDING_SPOTS, dfyServiceJsonld, usd } from '../lib/offers.mjs';
+import { breadcrumbNode } from '../lib/answers.mjs';
 import { AUDIT_PATH, showAuditLinks } from '../lib/audit.mjs';
 import { DFY_CASE_STUDY_NOTE, DFY_QUESTIONS_LINE } from '../lib/dfy-industries.mjs';
 
@@ -21,12 +22,20 @@ const foundingLabel = `Claim a founding spot — ${usd(founding.price)}`;
 const standardLabel = `Pay the standard rate — ${usd(standard.price)}`;
 const spotsNote = `${FOUNDING_SPOTS} founding spots at ${usd(founding.price)}, then ${usd(standard.price)}.`;
 
-const jsonld = dfyServiceJsonld({
+const site = new URL('/', Astro.site).href;
+const { '@context': _dfyContext, ...dfyService } = dfyServiceJsonld({
   name: title,
   description,
   pageUrl,
   orgId: new URL('/#organization', Astro.site).href,
 });
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    dfyService,
+    breadcrumbNode([['Home', site], ['Done-for-you setup', pageUrl]]),
+  ],
+};
 
 const steps = [
   {

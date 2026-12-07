@@ -130,14 +130,21 @@ export function vendorCostSummary({ provider, rangeAt }) {
   return out;
 }
 
-// Article node. dateModified is the page's verified date. Nothing else is dated.
-export function articleNode({ url, headline, description, modified, published, citations = [], site = 'https://aiphonecompare.com/' }) {
-  const org = { '@id': `${site.replace(/\/$/, '')}/#organization` };
+// Article node. dateModified is the page's verified date. datePublished is set
+// only when the caller passes a real first-publish date. image defaults to the
+// site social image. Nothing here is invented.
+export function articleNode({ url, headline, description, modified, published, citations = [], site = 'https://aiphonecompare.com/', image = '', basedOn = '' }) {
+  const origin = String(site || 'https://aiphonecompare.com/').replace(/\/$/, '');
+  const org = { '@id': `${origin}/#organization` };
+  const picture = image
+    ? (image.startsWith('http') ? image : `${origin}${image.startsWith('/') ? image : `/${image}`}`)
+    : `${origin}/og.png`;
   const node = {
     '@type': 'Article',
     '@id': `${url}#article`,
     headline: String(headline).slice(0, 110),
     description,
+    image: picture,
     mainEntityOfPage: url,
     author: org,
     publisher: org,
@@ -145,9 +152,50 @@ export function articleNode({ url, headline, description, modified, published, c
   };
   if (published) node.datePublished = published;
   if (modified) node.dateModified = modified;
+  if (basedOn) node.isBasedOn = { '@id': basedOn };
   const cites = [...new Set(citations.filter((u) => /^https:\/\//.test(u)))];
   if (cites.length) node.citation = cites;
   return node;
+}
+
+// Meta description that always ends on a sentence or a word, never mid-number.
+// Prefer a full sentence at or under 160 characters.
+export function clampToSentence(text, max = 160) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return '';
+  const finish = (value) => (/[.!?]$/.test(value) ? value : `${value.replace(/[,:;]+$/, '').trim()}.`);
+  if (clean.length <= max) return finish(clean);
+  const parts = clean.match(/[^.!?]+[.!?]+(?:\s+|$)/g) || [];
+  let out = '';
+  for (const part of parts) {
+    const next = (out + part).trim();
+    if (next.length <= max) out = next;
+    else break;
+  }
+  if (out.length >= 40) return out.trim();
+  let cut = clean.slice(0, max).replace(/\s+\S*$/, '').replace(/[,:;]+$/, '').trim();
+  if (!cut) cut = clean.slice(0, max).trim();
+  return finish(cut);
+}
+
+// Short vendor meta / JSON-LD description from the vendor record only.
+export function vendorMetaDescription(v) {
+  const date = v.last_checked ? formatDate(v.last_checked) : '';
+  const price = trimEnd(v.starting_price);
+  const clause = price.split(';')[0].trim();
+  const base = has(price)
+    ? `${v.name}'s published starting price is ${clause}.`
+    : `No starting price is verified for ${v.name}.`;
+  const dated = date ? `${base} Last checked ${date}.` : base;
+  return clampToSentence(dated.length <= 160 ? dated : base, 160);
+}
+
+// live: human receptionists. hybrid: AI plus live agents. software: the rest.
+export function receptionistKind(vendor, provider) {
+  const handoff = `${vendor?.human_handoff || ''} ${vendor?.notes || ''}`;
+  if (provider?.productKind === 'live' || /human-first|live receptionists/i.test(handoff)) return 'live';
+  if (/\bhybrid\b|live agents/i.test(handoff)) return 'hybrid';
+  return 'software';
 }
 
 // Product + AggregateOffer only from a vendor's own published plan cards in
@@ -166,14 +214,21 @@ export function productNode({ vendor, provider, checked, url }) {
     description: `Published monthly plan fees on ${provider.name}'s pricing page, checked ${checked}. Use beyond what each plan includes, and setup fees, cost extra where listed.`,
   };
   if (source) offer.url = source;
+  const kind = receptionistKind(vendor, provider);
   const node = {
-    '@type': 'Product',
-    '@id': `${url}#product`,
+    '@type': kind === 'live' ? 'Service' : 'Product',
+    '@id': `${url}#${kind === 'live' ? 'service' : 'product'}`,
     name: vendor.name,
-    category: 'AI receptionist software',
-    brand: { '@type': 'Brand', name: vendor.name },
     offers: offer,
   };
+  if (kind === 'live') {
+    node.serviceType = 'Live virtual receptionist (human-staffed)';
+    node.provider = { '@type': 'Organization', name: vendor.name };
+    if (vendor.website) node.provider.url = vendor.website;
+  } else {
+    node.category = kind === 'hybrid' ? 'Hybrid AI and live receptionist' : 'AI receptionist software';
+    node.brand = { '@type': 'Brand', name: vendor.name };
+  }
   if (vendor.website) node.url = vendor.website;
   return node;
 }

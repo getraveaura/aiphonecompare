@@ -19,9 +19,12 @@ import { linksForVendor } from '../../lib/landings.mjs';
 import { bestGuidesForVendor } from '../../lib/best-guides.mjs';
 import { getBudgets } from '../../lib/alternatives.mjs';
 import { hasAlternativesPage, alternativesPath } from '../../lib/alternatives.mjs';
-import { vendorOffer } from '../../lib/schema.mjs';
+import { offersFromPlanCards, vendorOffer } from '../../lib/schema.mjs';
+import { planEntry } from '../../lib/plans.mjs';
+import planCards from '../../data/price-plans.json';
 import { outboundLink, REFERRAL_NOTE } from '../../lib/outbound.mjs';
-import { vendorSummary, vendorFaqs, sourceLinks, articleNode, productNode, breadcrumbNode } from '../../lib/answers.mjs';
+import { firstPublished } from '../../lib/first-published.mjs';
+import { vendorSummary, vendorFaqs, sourceLinks, articleNode, productNode, breadcrumbNode, vendorMetaDescription, receptionistKind } from '../../lib/answers.mjs';
 import AirPaths from '../../components/AirPaths.astro';
 import Faq from '../../components/Faq.astro';
 import {
@@ -103,9 +106,30 @@ const seoCopy = {
   },
 };
 const seo = seoCopy[v.slug];
-const description = seo?.description || `${summary[0]} Features, integrations and sources. Last checked ${v.last_checked}.`.slice(0, 300);
+const description = seo?.description || vendorMetaDescription(v);
 const outbound = outboundLink(v);
-const offer = vendorOffer(v);
+const provider = models.providers.find((p) => p.slug === v.slug);
+const priceChecked = provider?.checked || v.last_checked || '';
+const product = productNode({ vendor: v, provider, checked: priceChecked, url: new URL(`/vendors/${v.slug}/`, Astro.site).href });
+const planOffers = product ? [] : offersFromPlanCards(v, planEntry(v, planCards));
+const kind = receptionistKind(v, provider);
+const planNode = !product && planOffers.length ? {
+  '@type': kind === 'live' ? 'Service' : 'SoftwareApplication',
+  '@id': `${new URL(`/vendors/${v.slug}/`, Astro.site).href}#${kind === 'live' ? 'service' : 'software'}`,
+  name: v.name,
+  ...(v.website ? { url: v.website } : {}),
+  ...(kind === 'live'
+    ? {
+      serviceType: 'Live virtual receptionist (human-staffed)',
+      provider: { '@type': 'Organization', name: v.name, ...(v.website ? { url: v.website } : {}) },
+    }
+    : {
+      applicationCategory: 'BusinessApplication',
+      ...(kind === 'hybrid' ? { category: 'Hybrid AI and live receptionist' } : {}),
+    }),
+  offers: planOffers.length === 1 ? planOffers[0] : planOffers,
+} : null;
+const offer = product || planNode ? null : vendorOffer(v);
 const vendorOrg = { '@type': 'Organization', name: v.name };
 if (v.website) vendorOrg.url = v.website;
 if (offer) vendorOrg.makesOffer = offer;
@@ -120,18 +144,18 @@ const webPage = {
   about: vendorOrg,
 };
 if (modified) webPage.dateModified = modified;
-const provider = models.providers.find((p) => p.slug === v.slug);
-const product = productNode({ vendor: v, provider, checked: models.checked, url: pageUrl });
-const pageYear = (v.last_checked || models.checked || '').slice(0, 4);
+const pageYear = (v.last_checked || '').slice(0, 4);
 const pageTitle = seo?.title || `${v.name} pricing & review${pageYear ? ` (${pageYear})` : ''}`;
+const datasetId = new URL('/data/#dataset', Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
     webPage,
-    articleNode({ url: pageUrl, headline: pageTitle, description, modified, citations: v.sources, site }),
+    articleNode({ url: pageUrl, headline: pageTitle, description, modified, published: firstPublished(v.slug), citations: v.sources, site, basedOn: datasetId }),
     breadcrumbNode([['Home', site], ['Vendors', new URL('/vendors/', Astro.site).href], [v.name, pageUrl]]),
     { '@type': 'FAQPage', mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
     ...(product ? [product] : []),
+    ...(planNode ? [planNode] : []),
     ...(isAir ? [{
       '@type': 'ItemList',
       name: 'Ways to buy RingCentral AI Receptionist',
@@ -200,6 +224,7 @@ const jsonld = {
       <p class="vendor-alt"><a class="btn btn-ghost" href={alternativesPath(v.slug)}>Compare {v.name} alternatives <span class="arrow" aria-hidden="true">→</span></a></p>
     )}
     <p>All published starting prices are on <a href="/pricing/">the starting-price list</a>. For AI receptionist pricing and cost at your call volume, see the <a href="/cost/">cost page</a>. Phone-recording statutes are on <a href="/call-recording-consent-by-state/">call recording consent by state</a>.</p>
+    <p><a href="/cost/billing-models/">How {v.name} bills, compared with other answering services</a>. <a href="/best/ai-phone-receptionists/">Best AI phone receptionists, compared</a>. <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost at 50, 150 and 300 calls</a>.</p>
     {isAir && (
       <p>
         Other sourced plans, not a ranked list: <a href="/vendors/smith-ai/">Smith.ai</a> and <a href="/vendors/ruby/">Ruby</a>.

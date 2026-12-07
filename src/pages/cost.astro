@@ -64,7 +64,7 @@ const jsonld = {
   '@graph': [
     { '@type': 'WebPage', name: title, url: pageUrl, description, dateModified: PAGE_UPDATED, isPartOf: { '@id': new URL('/#website', Astro.site).href } },
     breadcrumbNode([['Home', new URL('/', Astro.site).href], ['Cost', pageUrl]]),
-    articleNode({ url: pageUrl, headline: pageTitle, description, modified: PAGE_UPDATED, citations: models.providers.flatMap((provider) => provider.sources.map((source) => source.href)), site: new URL('/', Astro.site).href }),
+    articleNode({ url: pageUrl, headline: pageTitle, description, modified: PAGE_UPDATED, published: '2026-11-06', image: '/og/cost.png', basedOn: new URL('/data/#dataset', Astro.site).href, citations: models.providers.flatMap((provider) => provider.sources.map((source) => source.href)), site: new URL('/', Astro.site).href }),
     { '@type': 'FAQPage', url: pageUrl, mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
     {
       '@type': 'ItemList',

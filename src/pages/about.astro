@@ -2,17 +2,25 @@
 import Base from '../layouts/Base.astro';
 import { demoCallsData } from '../lib/demo-calls.mjs';
 import { formatDate } from '../lib/stories.mjs';
+import { breadcrumbNode } from '../lib/answers.mjs';
 const demo = demoCallsData();
 const title = 'About & how we rank';
 const description = 'aiphonecompare is the independent, verified price comparison for AI receptionists: every price sourced and dated, sponsored spots labeled, rankings not for sale.';
+const pageUrl = new URL('/about/', Astro.site).href;
+const site = new URL('/', Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
-  '@type': 'AboutPage',
-  name: title,
-  url: new URL('/about/', Astro.site).href,
-  description,
-  isPartOf: { '@id': new URL('/#website', Astro.site).href },
-  about: { '@id': new URL('/#organization', Astro.site).href },
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      name: title,
+      url: pageUrl,
+      description,
+      isPartOf: { '@id': `${site}#website` },
+      about: { '@id': `${site}#organization` },
+    },
+    breadcrumbNode([['Home', site], ['About', pageUrl]]),
+  ],
 };
 ---
 <Base title={title} description={description} jsonld={jsonld}>

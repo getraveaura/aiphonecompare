@@ -1,5 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import { breadcrumbNode } from '../lib/answers.mjs';
+const description = 'What aiphonecompare collects and why: anonymous PostHog page views with no tracking cookie, optional email forms stored in Supabase, emails sent with Resend, and payments through Stripe.';
+const pageUrl = new URL('/privacy/', Astro.site).href;
+const site = new URL('/', Astro.site).href;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', name: 'Privacy policy', url: pageUrl, description, isPartOf: { '@id': `${site}#website` } },
+    breadcrumbNode([['Home', site], ['Privacy policy', pageUrl]]),
+  ],
+};
 const toc = [
   ['summary', 'The short version'],
   ['hosting', 'Hosting'],
@@ -18,7 +29,7 @@ const toc = [
   ['contact', 'Contact'],
 ];
 ---
-<Base title="Privacy policy" description="What aiphonecompare collects and why: anonymous PostHog page views with no tracking cookie, optional email forms stored in Supabase, emails sent with Resend, and payments through Stripe.">
+<Base title="Privacy policy" description={description} jsonld={jsonld}>
   <article class="wrap prose page-intro legal">
     <h1>Privacy policy</h1>
     <p class="note">Last updated: November 14, 2026</p>

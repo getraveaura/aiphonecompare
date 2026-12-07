@@ -6,6 +6,7 @@ import QuickAnswer from '../components/QuickAnswer.astro';
 import data from '../data/vendors.json';
 import { formatDate } from '../lib/stories.mjs';
 import { latestChecked } from '../lib/schema.mjs';
+import { breadcrumbNode } from '../lib/answers.mjs';
 import { marketAnswer } from '../lib/quotable.mjs';
 import AuditCta from '../components/AuditCta.astro';
 const v = [...data].sort((a, b) => (b.starting_price ? 1 : 0) - (a.starting_price ? 1 : 0) || a.name.localeCompare(b.name));
@@ -13,14 +14,21 @@ const latest = latestChecked(data);
 const latestLabel = latest ? formatDate(latest) : '';
 const title = 'AI receptionist pricing';
 const description = `AI receptionist pricing: published starting prices for ${data.length} AI receptionists, with sources and last-checked dates.`;
+const pageUrl = new URL('/pricing/', Astro.site).href;
+const site = new URL('/', Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: title,
-  url: new URL('/pricing/', Astro.site).href,
-  description,
-  isPartOf: { '@id': new URL('/#website', Astro.site).href },
-  ...(latest ? { dateModified: latest } : {}),
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: title,
+      url: pageUrl,
+      description,
+      isPartOf: { '@id': `${site}#website` },
+      ...(latest ? { dateModified: latest } : {}),
+    },
+    breadcrumbNode([['Home', site], ['Pricing', pageUrl]]),
+  ],
 };
 ---
 <Base title={title} description={description} jsonld={jsonld}>

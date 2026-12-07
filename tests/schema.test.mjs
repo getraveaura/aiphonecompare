@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { comparisonGraph, comparisonOffers, firstSentence, latestChecked, priceChangeLead, vendorOffer } from '../src/lib/schema.mjs';
+import { comparisonGraph, comparisonOffers, exactMonthlyPrice, firstSentence, latestChecked, offersFromPlanCards, priceChangeLead, vendorOffer } from '../src/lib/schema.mjs';
 import { costFaqs } from '../src/lib/cost-faq.mjs';
 import { formatDate } from '../src/lib/stories.mjs';
 import vendors from '../src/data/vendors.json' with { type: 'json' };
@@ -48,6 +48,23 @@ test('comparison offers use published plan prices and never add a rating', () =>
   assert.equal(JSON.stringify(graph).includes('reviewRating'), false);
   assert.equal(JSON.stringify(graph).includes('aggregateRating'), false);
   JSON.parse(JSON.stringify(graph));
+});
+
+test('plan-card offers use only a single printed monthly amount', () => {
+  assert.equal(exactMonthlyPrice('$99/mo'), 99);
+  assert.equal(exactMonthlyPrice('$1,245/mo'), 1245);
+  assert.equal(exactMonthlyPrice('from $150/mo'), null);
+  assert.equal(exactMonthlyPrice('$39 per bundle'), null);
+  assert.equal(exactMonthlyPrice('$0.50/min'), null);
+  const keragon = vendors.find((vendor) => vendor.slug === 'keragon');
+  const plans = JSON.parse(fs.readFileSync(new URL('../src/data/price-plans.json', import.meta.url), 'utf8'));
+  const offers = offersFromPlanCards(keragon, plans.vendors.keragon);
+  assert.deepEqual(offers.map((offer) => offer.price), [99, 149]);
+  assert.equal(offers.every((offer) => offer.priceCurrency === 'USD'), true);
+  assert.equal(JSON.stringify(offers).includes('aggregateRating'), false);
+  assert.equal(JSON.stringify(offers).includes('review'), false);
+  const ruby = vendors.find((vendor) => vendor.slug === 'ruby');
+  assert.equal(comparisonOffers(ruby, undefined).length, 0);
 });
 
 test('vendor without a starting price has no Offer', () => {

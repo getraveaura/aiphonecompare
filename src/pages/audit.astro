@@ -3,10 +3,12 @@ import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import { AUDIT_CHECKS, AUDIT_EMAIL, AUDIT_INDUSTRIES, AUDIT_LIMITS, AUDIT_PATH, AUDIT_SUCCESS, auditRobots } from '../lib/audit.mjs';
 import { DFY_PATH } from '../lib/offers.mjs';
+import { breadcrumbNode } from '../lib/answers.mjs';
 
 const title = 'Free call coverage check';
 const description = 'See how easy it is for a new customer to reach you. We review your public website, Google Business Profile and public reviews — we never place a test call — and email you a one-page report within 1 business day. Free, no obligation.';
 const pageUrl = new URL(AUDIT_PATH, Astro.site).href;
+const site = new URL('/', Astro.site).href;
 const mailto = `mailto:${AUDIT_EMAIL}?subject=${encodeURIComponent('Free call coverage check')}`;
 
 const how = [
@@ -38,6 +40,7 @@ const jsonld = {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: pageUrl },
     },
     { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+    breadcrumbNode([['Home', site], ['Call coverage check', pageUrl]]),
   ],
 };
 ---

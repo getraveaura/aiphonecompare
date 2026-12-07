@@ -5,6 +5,7 @@ import log from '../../data/price-changes.json';
 import vendors from '../../data/vendors.json';
 import { formatDate } from '../../lib/stories.mjs';
 import { changesByWeek, weekRangeLabel, priceChangeHeadline, summaryRest } from '../../lib/price-changes.mjs';
+import { breadcrumbNode } from '../../lib/answers.mjs';
 
 const names = Object.fromEntries(vendors.map((vendor) => [vendor.slug, vendor.name]));
 const today = new Date().toISOString().slice(0, 10);
@@ -30,6 +31,7 @@ const jsonld = {
       ...(newest ? { dateModified: newest } : {}),
       mainEntity: { '@id': `${pageUrl}#list` },
     },
+    breadcrumbNode([['Home', site], ['Price changes', pageUrl]]),
     {
       '@type': 'ItemList',
       '@id': `${pageUrl}#list`,

@@ -11,6 +11,7 @@ import AnswerSummary from './AnswerSummary.astro';
 import AuditCta from './AuditCta.astro';
 import NextSteps from './NextSteps.astro';
 import { industrySummary, sourceLinks, articleNode, breadcrumbNode } from '../lib/answers.mjs';
+import { firstPublished } from '../lib/first-published.mjs';
 import { comparisonGraph } from '../lib/schema.mjs';
 import data from '../data/vendors.json';
 import models from '../data/cost-models.json';
@@ -81,7 +82,7 @@ const metaDescription = `${summary[0]} ${metaTail || 'Patient privacy (HIPAA), h
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
-    articleNode({ url: pageUrl, headline: pageTitle, description: metaDescription, modified: latest, citations: vendors.map((v) => (v.sources || [])[0]).filter(Boolean), site }),
+    articleNode({ url: pageUrl, headline: pageTitle, description: metaDescription, modified: latest, published: firstPublished(Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`), basedOn: new URL('/data/#dataset', Astro.site).href, citations: vendors.map((v) => (v.sources || [])[0]).filter(Boolean), site }),
     breadcrumbNode([['Home', site], [title, pageUrl]]),
     { '@type': 'WebPage', name: title, url: new URL(Astro.url.pathname, Astro.site).href, isPartOf: { '@id': new URL('/#website', Astro.site).href }, ...(latest ? { dateModified: latest } : {}) },
     ...comparisonGraph({ vendors, providers: models.providers, pageUrl, listName: title, dateModified: latest, site }),
@@ -125,6 +126,8 @@ const jsonld = {
       <ul>{guide.map((g) => <li set:html={g}/>)}</ul>
       {note && <p set:html={note}/>}
       <p class="good-to-know"><strong>Good to know:</strong> {costGuide && bestGuide && <><a href={costGuide.href}>{costGuide.label}</a> · </>}<a href="/pricing/">All published starting prices</a> · {['dental', 'legal', 'medical', 'property'].includes(key) && <><a href="/best/multilingual/">Multilingual and Spanish pricing</a> · </>}<a href="/call-recording-consent-by-state/">Call recording rules by state</a> (not legal advice)</p>
+      <p><a href="/best/ai-phone-receptionists/">Best AI phone receptionists (all industries)</a>. <a href="/cost/billing-models/">How companies charge: by the minute, call or flat fee</a>. <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost at 50, 150 and 300 calls</a>.</p>
+      {['dental', 'legal', 'medical'].includes(key) && <p><a href="/california-ai-phone-rules-2027/">California's 2027 AI phone rules</a> discuss health and law practices. This is not legal advice.</p>}
     </section>
     <section>
       <h2 class="section-title">Comparison table</h2>
