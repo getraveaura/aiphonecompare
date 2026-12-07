@@ -5,23 +5,31 @@ import Catches from '../../components/Catches.astro';
 import Signup from '../../components/Signup.astro';
 import stories from '../../data/stories.json';
 import { byEvidence, catchGroups, formatDate } from '../../lib/stories.mjs';
+import { breadcrumbNode } from '../../lib/answers.mjs';
 const groups = catchGroups(byEvidence(stories));
 const description = `${stories.length} sourced accounts of small businesses using an AI receptionist or phone agent. Cost and the catch are included only when the source states them.`;
+const pageUrl = new URL('/stories/', Astro.site).href;
+const site = new URL('/', Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: 'Real stories',
-  description,
-  url: new URL('/stories/', Astro.site).href,
-  mainEntity: {
-    '@type': 'ItemList',
-    itemListElement: stories.map((story, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: story.title,
-      url: new URL(`/stories/${story.slug}/`, Astro.site).href,
-    })),
-  },
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: 'Real stories',
+      description,
+      url: pageUrl,
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: stories.map((story, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: story.title,
+          url: new URL(`/stories/${story.slug}/`, Astro.site).href,
+        })),
+      },
+    },
+    breadcrumbNode([['Home', site], ['Stories', pageUrl]]),
+  ],
 };
 ---
 <Base title="Real stories" description={description} jsonld={jsonld}>

@@ -550,16 +550,22 @@ function buildGuide(guide, list) {
       ? 'Monthly cost examples at 50, 150, and 300 calls are on the matching cost page, only where a vendor publishes enough to estimate a bill.'
       : 'Use the cost calculator with your own call volume. This page does not invent a typical bill for this industry.'),
   ];
-  const related = [
-    ...(guide.industryPath ? [{ href: guide.industryPath, label: `${industryLabel(guide.industryKey)} directory` }] : []),
-    ...(cost ? [{ href: guide.costPath, label: cost.h1 }] : [{ href: '/cost/', label: 'What an AI receptionist really costs per month' }]),
-    ...(extraCost ? [{ href: extraCost.path, label: extraCost.h1 }] : []),
-    { href: calculatorPath, label: 'Cost calculator' },
-    { href: dfyPath, label: guide.dfySlug ? 'Done-for-you setup for this industry' : 'Done-for-you setup' },
-    { href: AUDIT_PATH, label: 'Free call coverage check' },
-    { href: '/best/', label: 'All industry guides' },
-    ...(guide.storyLinks || []),
-  ];
+  const related = [];
+  const addRelated = (href, label) => {
+    if (!href || href === guide.path || related.some((link) => link.href === href)) return;
+    related.push({ href, label });
+  };
+  addRelated('/best/ai-phone-receptionists/', 'Best AI phone receptionists for any business');
+  addRelated('/cost/billing-models/', 'How companies charge: by the minute, call or flat fee');
+  addRelated('/cost/ai-vs-live-receptionist/', 'AI vs live receptionist cost at 50, 150 and 300 calls');
+  if (guide.industryPath) addRelated(guide.industryPath, `${industryLabel(guide.industryKey)} directory`);
+  addRelated(cost ? guide.costPath : '/cost/', cost ? cost.h1 : 'What an AI receptionist really costs per month');
+  if (extraCost) addRelated(extraCost.path, extraCost.h1);
+  addRelated(calculatorPath, 'Cost calculator');
+  addRelated(dfyPath, guide.dfySlug ? 'Done-for-you setup for this industry' : 'Done-for-you setup');
+  addRelated(AUDIT_PATH, 'Free call coverage check');
+  addRelated('/best/', 'All industry guides');
+  for (const link of guide.storyLinks || []) addRelated(link.href, link.label);
   const findings = industryFindings(ordered, undefined, undefined, { listChecked: guide.listChecked });
   const audience = guide.audience || (guide.kicker || industryLabel(guide.industryKey)).toLowerCase();
   const ownPages = Boolean(guide.subsetNote && /own pages/.test(guide.subsetNote));

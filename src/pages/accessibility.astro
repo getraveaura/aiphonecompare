@@ -1,7 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import { breadcrumbNode } from '../lib/answers.mjs';
+const description = 'aiphonecompare targets WCAG 2.1 AA. Report a barrier to timothy@aiphonecompare.com.';
+const pageUrl = new URL('/accessibility/', Astro.site).href;
+const site = new URL('/', Astro.site).href;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', name: 'Accessibility', url: pageUrl, description, isPartOf: { '@id': `${site}#website` } },
+    breadcrumbNode([['Home', site], ['Accessibility', pageUrl]]),
+  ],
+};
 ---
-<Base title="Accessibility" description="aiphonecompare targets WCAG 2.1 AA. Report a barrier to timothy@aiphonecompare.com.">
+<Base title="Accessibility" description={description} jsonld={jsonld}>
   <article class="wrap prose page-intro">
     <h1>Accessibility</h1>
     <p>aiphonecompare targets WCAG 2.1 level AA.</p>

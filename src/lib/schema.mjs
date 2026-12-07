@@ -50,20 +50,58 @@ export function comparisonOffers(vendor, provider) {
       return offer;
     });
   }
-  const text = (vendor.starting_price || '').trim();
-  if (!/\$\d/.test(text)) return [];
-  const offer = {
-    '@type': 'Offer',
-    name: `${vendor.name} starting price`,
-    description: text,
-    priceCurrency: 'USD',
-  };
-  if (source) offer.url = source;
-  if (vendor.last_checked) {
-    offer.priceValidFrom = vendor.last_checked;
-    offer.validFrom = vendor.last_checked;
+  return [];
+}
+
+// A single printed monthly amount, such as "$99/mo" or "$1,245/mo".
+// "from $150/mo", "$39 per bundle", and per-minute rates are not a monthly price.
+export function exactMonthlyPrice(text) {
+  const t = String(text || '').trim();
+  if (!t || /\bfrom\b|up to|\/user|\/seat|\/call|\/min|\bper\b|\bor\b/i.test(t)) return null;
+  const match = t.match(/^(?:US)?\$(\d{1,3}(?:,\d{3})*|\d+)(?:\.(\d{2}))?(?:\s*\/\s*mo(?:nth)?)?$/i);
+  if (!match) return null;
+  const price = Number(`${match[1].replace(/,/g, '')}${match[2] ? `.${match[2]}` : ''}`);
+  return Number.isFinite(price) ? price : null;
+}
+
+// One Offer per plan card whose price is already a single monthly amount.
+// The card is used only while its basis still equals the vendor's starting_price.
+export function offersFromPlanCards(vendor, entry) {
+  if (!entry || entry.basis !== (vendor?.starting_price || '')) return [];
+  const checked = vendor.last_checked || '';
+  const url = (vendor.sources || [])[0] || vendor.website || '';
+  const offers = [];
+  for (const plan of entry.plans || []) {
+    const price = exactMonthlyPrice(plan.price);
+    if (price == null) continue;
+    const label = `${plan.name || ''} ${plan.price || ''}`;
+    const monthly = /\/mo|month|annual/i.test(label);
+    const unitText = /annual/i.test(plan.name || '')
+      ? 'month, billed annually'
+      : /billed monthly|monthly/i.test(plan.name || '')
+        ? 'month, billed monthly'
+        : 'month';
+    const offer = {
+      '@type': 'Offer',
+      name: plan.name ? `${vendor.name}, ${plan.name}` : `${vendor.name} starting price`,
+      price,
+      priceCurrency: 'USD',
+      description: [plan.price, plan.includes, plan.extra].filter(Boolean).join('. '),
+    };
+    if (monthly) {
+      offer.priceSpecification = {
+        '@type': 'UnitPriceSpecification',
+        price,
+        priceCurrency: 'USD',
+        billingDuration: 'P1M',
+        unitText,
+      };
+    }
+    if (url) offer.url = url;
+    if (checked) offer.validFrom = checked;
+    offers.push(offer);
   }
-  return [offer];
+  return offers;
 }
 
 export function comparisonGraph({ vendors = [], providers = [], pageUrl, listName, dateModified, site = 'https://aiphonecompare.com/' }) {

@@ -5,6 +5,7 @@ import VendorMark from '../../components/VendorMark.astro';
 import NextSteps from '../../components/NextSteps.astro';
 import { getAlternatives, budgetPath, BUDGETS, ALTERNATIVES_INDEX } from '../../lib/alternatives.mjs';
 import { articleNode, breadcrumbNode } from '../../lib/answers.mjs';
+import { firstPublished } from '../../lib/first-published.mjs';
 import { formatDate } from '../../lib/stories.mjs';
 import { money, latestChecked } from '../../lib/starting-price.mjs';
 import { DFY_PATH } from '../../lib/offers.mjs';
@@ -17,7 +18,7 @@ const site = new URL('/', Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
-    articleNode({ url: pageUrl, headline: title, description, modified: latest, site }),
+    articleNode({ url: pageUrl, headline: title, description, modified: latest, published: firstPublished('/alternatives/'), site }),
     breadcrumbNode([['Home', site], ['Alternatives', pageUrl]]),
     { '@type': 'ItemList', name: title, ...(latest ? { dateModified: latest } : {}), itemListElement: pages.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: `${p.target.vendor.name} alternatives`, url: new URL(p.path, Astro.site).href })) },
   ],

@@ -73,7 +73,7 @@ if (listedSlugs !== expectedSlugs) {
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
-    articleNode({ url: pageUrl, headline: h1, description, modified: checked, site }),
+    articleNode({ url: pageUrl, headline: h1, description, modified: checked, published: '2026-11-22', basedOn: new URL('/data/#dataset', site).href, site }),
     breadcrumbNode([['Home', site], ['Best', new URL('/best/', site).href], [h1, pageUrl]]),
     { '@type': 'FAQPage', url: pageUrl, mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
     ...comparisonGraph({
@@ -111,6 +111,7 @@ const situationIds = new Set(['lowest-price', 'repeat-callers', 'human', 'indust
       <QuickAnswer text={quick} label="The short answer" />
       <p class="lead">If your calls are short and few, start with the lowest prices on the <a href="/best/under-50/">under-$50</a> and <a href="/best/under-100/">under-$100</a> lists, then confirm the real bill on the <a href="/cost/">cost page</a>. If the same customers call back, look at a unique-caller plan. If a person must be able to take over, look at Smith.ai, Abby Connect, or Ruby, and compare them on the <a href="/cost/ai-vs-live-receptionist/">live-versus-AI page</a>.</p>
       <p class="lead">aiphonecompare is an independent site that compares AI phone receptionists, also called AI answering services. It is not a receptionist you can buy. Prices come straight from each company's pricing page. A starting price is not a quote.</p>
+      <p class="lead"><a href="/cost/billing-models/">How companies charge: by the minute, call or flat fee</a>. <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost at 50, 150 and 300 calls</a>.</p>
     </div>
   </header>
   <div class="wrap stack guide-copy">

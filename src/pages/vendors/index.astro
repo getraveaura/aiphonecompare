@@ -8,6 +8,7 @@ import QuickAnswer from '../../components/QuickAnswer.astro';
 import Faq from '../../components/Faq.astro';
 import data from '../../data/vendors.json';
 import { latestChecked } from '../../lib/schema.mjs';
+import { breadcrumbNode } from '../../lib/answers.mjs';
 import { isSponsored } from '../../lib/spotlight.mjs';
 import AuditCta from '../../components/AuditCta.astro';
 import PricePlans from '../../components/PricePlans.astro';
@@ -20,6 +21,7 @@ const faqs = marketFaqs(market);
 const description = `Directory of ${vendors.length} AI receptionist vendors. ${market.counted} publish a monthly starting price. Sponsored spots are labeled.`;
 const latest = latestChecked(vendors);
 const pageUrl = new URL('/vendors/', Astro.site).href;
+const site = new URL('/', Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -31,6 +33,7 @@ const jsonld = {
       isPartOf: { '@id': new URL('/#website', Astro.site).href },
       ...(latest ? { dateModified: latest } : {}),
     },
+    breadcrumbNode([['Home', site], ['Vendors', pageUrl]]),
     {
       '@type': 'ItemList',
       name: 'AI receptionist vendors',

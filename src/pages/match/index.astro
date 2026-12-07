@@ -1,13 +1,22 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SetupNextStep from '../../components/SetupNextStep.astro';
+import { breadcrumbNode } from '../../lib/answers.mjs';
 const description = 'Pick an industry, a call volume, a budget, and the must-haves you can verify. The three fits come from the published listings. A blank field stays unknown.';
+const pageUrl = new URL('/match/', Astro.site).href;
+const site = new URL('/', Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: 'Match an AI receptionist',
-  url: new URL('/match/', Astro.site).href,
-  description,
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: 'Match an AI receptionist',
+      url: pageUrl,
+      description,
+      isPartOf: { '@id': `${site}#website` },
+    },
+    breadcrumbNode([['Home', site], ['Match', pageUrl]]),
+  ],
 };
 ---
 <Base title="Match an AI receptionist" description={description} jsonld={jsonld} ogImage="/og/match.png">

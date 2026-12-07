@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import AnswerSummary from '../components/AnswerSummary.astro';
 import { articleNode, breadcrumbNode } from '../lib/answers.mjs';
+import { firstPublished } from '../lib/first-published.mjs';
 import states from '../data/recording-consent.json';
 const checked = '2026-11-09';
 const checkedLabel = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${checked}T00:00:00Z`));
@@ -35,7 +36,7 @@ const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebPage', name: title, url: pageUrl, description, dateModified: checked, isPartOf: { '@id': `${site}#website` } },
-    articleNode({ url: pageUrl, headline: pageTitle, description, modified: checked, citations: states.map((s) => s.url), site }),
+    articleNode({ url: pageUrl, headline: pageTitle, description, modified: checked, published: firstPublished('/call-recording-consent-by-state/'), citations: states.map((s) => s.url), site }),
     breadcrumbNode([['Home', site], [title, pageUrl]]),
     { '@type': 'FAQPage', mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
   ],
@@ -55,7 +56,7 @@ const jsonld = {
       <p>This is a reading of public statutes, not advice for your calls. A label is only as good as the sentence linked beside it. Exceptions for emergencies, law enforcement, and unlawful purpose appear in many of these sections and are not a complete list here. A call between two states can raise more than one statute. This page does not choose which one applies.</p>
     </section>
     <p>
-      Related pages: <a href="/industries/medical/">medical</a>, <a href="/industries/dental/">dental</a>, <a href="/industries/legal/">legal</a>, <a href="/industries/plumbing/">plumbing</a>, <a href="/pricing/">pricing</a>, and the <a href="/price-index/">price index</a>.
+      Related pages: <a href="/industries/medical/">medical</a>, <a href="/industries/dental/">dental</a>, <a href="/industries/legal/">legal</a>, <a href="/industries/plumbing/">plumbing</a>, <a href="/pricing/">pricing</a>, the <a href="/price-index/">price index</a>, and <a href="/california-ai-phone-rules-2027/">California's 2027 AI phone rules</a>.
     </p>
     <div class="tablewrap" tabindex="0">
       <table class="compare states">

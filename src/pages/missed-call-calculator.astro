@@ -6,6 +6,7 @@ import { latestChecked } from '../lib/schema.mjs';
 import Faq from '../components/Faq.astro';
 import AnswerSummary from '../components/AnswerSummary.astro';
 import { articleNode, breadcrumbNode } from '../lib/answers.mjs';
+import { firstPublished } from '../lib/first-published.mjs';
 import { formatDate } from '../lib/stories.mjs';
 import AuditCta from '../components/AuditCta.astro';
 import PricePlans from '../components/PricePlans.astro';
@@ -45,7 +46,7 @@ const jsonld = {
       isPartOf: { '@id': `${site}#website` },
       ...(latest ? { dateModified: latest } : {}),
     },
-    articleNode({ url: pageUrl, headline: pageTitle, description, modified: latest, citations: cheapest.map((v) => (v.sources || [])[0]).filter(Boolean), site }),
+    articleNode({ url: pageUrl, headline: pageTitle, description, modified: latest, published: firstPublished('/missed-call-calculator/'), citations: cheapest.map((v) => (v.sources || [])[0]).filter(Boolean), site }),
     breadcrumbNode([['Home', site], [title, pageUrl]]),
     { '@type': 'FAQPage', mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
   ],

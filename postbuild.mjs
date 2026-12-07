@@ -82,7 +82,8 @@ fs.writeFileSync('dist/llms-full.txt',`# aiphonecompare pricing table\n\n> Indep
 // Alternatives and budget pages must reach the sitemap and the IndexNow ping list.
 for(const p of [ALTERNATIVES_INDEX,...altPages.map(x=>x.path),...budgetPages.map(x=>x.path),'/best/multilingual/','/best/under-50/','/price-changes/november-2026/','/industries/property-management/','/after-hours/','/ai-vs-virtual-receptionist/','/cost/billing-models/','/demo-call-test/','/california-ai-phone-rules-2027/']){
  if(!urls.includes(SITE+p))throw new Error(`${p} is missing from the sitemap / IndexNow list`);}
-urls.push(SITE+'/data/vendors.csv',SITE+'/data/vendors.json',SITE+'/llms.txt',SITE+'/llms-full.txt',SITE+'/feed.xml',SITE+'/price-changes/feed.xml');
+// Non-HTML files stay on the site and in llms.txt. They are not sitemap URLs.
+const fileUrls=[SITE+'/data/vendors.csv',SITE+'/data/vendors.json',SITE+'/llms.txt',SITE+'/llms-full.txt',SITE+'/feed.xml',SITE+'/price-changes/feed.xml'];
 // llms files print latestVerifiedDate. Their lastmod follows that date, not the
 // newest vendor listing date, which can be older than the file's own header.
 const datedFiles={[`${SITE}/llms.txt`]:verified,[`${SITE}/llms-full.txt`]:verified};
@@ -117,7 +118,7 @@ fs.writeFileSync('dist/robots.txt',renderRobots(AI_BOTS,SITE));
 const keyFile=fs.readdirSync('public').find(f=>/^[a-f0-9]{16,128}\.txt$/.test(f));
 if(keyFile){
   const key=fs.readFileSync(path.join('public',keyFile),'utf8').trim();
-  fs.writeFileSync('indexnow-payload.json',JSON.stringify({host:'aiphonecompare.com',key,keyLocation:`${SITE}/${key}.txt`,urlList:urls},null,2)+'\n');
+  fs.writeFileSync('indexnow-payload.json',JSON.stringify({host:'aiphonecompare.com',key,keyLocation:`${SITE}/${key}.txt`,urlList:[...urls,...fileUrls]},null,2)+'\n');
 }
 // Every JSON-LD block in the built HTML must parse. Fails the build otherwise.
 let jsonldBlocks=0;const jsonldErrors=[];

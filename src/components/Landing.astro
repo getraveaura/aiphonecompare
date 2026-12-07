@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Faq from './Faq.astro';
 import AnswerSummary from './AnswerSummary.astro';
 import { articleNode } from '../lib/answers.mjs';
+import { firstPublished } from '../lib/first-published.mjs';
 import { comparisonGraph } from '../lib/schema.mjs';
 import vendors from '../data/vendors.json';
 import models from '../data/cost-models.json';
@@ -73,7 +74,8 @@ graph.push(articleNode({
   headline: page.title,
   description: page.description,
   modified,
-  published: page.kind === 'fees' || page.kind === 'worth' ? page.date : '',
+  published: firstPublished(page.path) || (page.kind === 'fees' || page.kind === 'worth' ? page.date : ''),
+  basedOn: new URL('/data/#dataset', Astro.site).href,
   citations: (page.sources || []).map((s) => s.href),
   site: Astro.site.href,
 }));
