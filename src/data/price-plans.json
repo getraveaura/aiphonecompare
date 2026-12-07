@@ -692,6 +692,32 @@
           "extra": "then $0.30 per extra answered minute"
         }
       ]
+    },
+    "ringcentral-ai-receptionist": {
+      "basis": "Standalone $49/mo for 100 minutes, then $0.50/min; RingEX add-on $39/mo for 100 minutes, then $0.50/min, plus a RingEX seat (US Core is $20 a user when billed annually, or $30 a user when you pay each month); Spectrum Business Connect add-on $39 per 100-minute bundle",
+      "from": "$49/mo",
+      "headline": "$49/mo standalone or $39/mo with RingEX",
+      "plans": [
+        {
+          "name": "Standalone AIR",
+          "price": "$49/mo",
+          "includes": "100 minutes",
+          "extra": "then $0.50/min"
+        },
+        {
+          "name": "RingEX add-on",
+          "price": "$39/mo",
+          "includes": "100 minutes, plus a RingEX seat",
+          "extra": "then $0.50/min"
+        },
+        {
+          "name": "Spectrum Connect bundle",
+          "price": "$39 per bundle",
+          "includes": "100 minutes",
+          "extra": "not the same deal as the RingEX add-on"
+        }
+      ],
+      "note": "The $39 prices are not the same deal. Extra bundle prices are not published."
     }
   }
 }

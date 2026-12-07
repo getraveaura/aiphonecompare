@@ -1517,5 +1517,40 @@
       "result": "changed",
       "note": "Read on callflo.ai/pricing on 3 December 2026 (Wayback capture 20261203162147). The Starter ($39/$49) and VIP ($697/$997) plans with 120 and 1,000 minutes and $0.98 per extra minute are gone. The page now sells one app at $4.79 a week billed yearly ($249.99 a year) or $7.99 a week billed weekly, both with 100 minutes of answered calls a month, plus a custom-quoted VIP plan. The old plans were on the page at our 2 December 2026 check."
     }
+  },
+  {
+    "slug": "ringcentral-ai-receptionist",
+    "name": "RingCentral AI Receptionist",
+    "website": "https://www.ringcentral.com/pricing/ai-receptionist",
+    "starting_price": "Standalone $49/mo for 100 minutes, then $0.50/min; RingEX add-on $39/mo for 100 minutes, then $0.50/min, plus a RingEX seat (US Core is $20 a user when billed annually, or $30 a user when you pay each month); Spectrum Business Connect add-on $39 per 100-minute bundle",
+    "billing_model": "Monthly minute licenses, then per-minute overage on direct RingCentral plans (30-second rounding; no rollover). Spectrum Connect is a per 100-minute bundle. RingCentral's December 2, 2026 blog says no overage, and calls fall back to a default auto-attendant.",
+    "free_trial": "14-day free trial on the standalone and RingEX add-on plans. A Spectrum trial is not published on the Connect terms page checked December 7, 2026.",
+    "human_handoff": "Live handoff with context is included. Calls can transfer to users, extensions, queues, or external numbers.",
+    "hipaa_baa": "RingCentral's March 2026 HIPAA overview lists RingCentral AI Receptionist among the services covered by its business associate agreement for paying Covered Entity customers. Support pages say the customer must request RingCentral's BAA. RingCentral does not accept a customer's own BAA. A HIPAA compliant badge is not the signed agreement.",
+    "integrations": "Google, Outlook, and Calendly calendars; Salesforce, Zoho, and HubSpot CRMs. WhatsApp and Shopify are listed as coming soon on the pricing page checked December 7, 2026.",
+    "industries": [
+      "legal",
+      "auto",
+      "property"
+    ],
+    "notes": "The three buying paths are not the same deal. Direct plans charge $0.50/min after 100 minutes, billed in 30-second increments, with no rollover. The Spectrum path is $39 per 100-minute bundle. The no-overage and auto-attendant rule is on RingCentral's December 2, 2026 blog, not on Spectrum's Connect terms. Extra minute-bundle prices are not published. The AI Customer Engagement Bundle includes AIR at 50 minutes per user per month; the dollar price is not published. Official pages also name healthcare, construction and trades, home services, real estate, insurance, retail, and banking. The US pricing page lists Spanish and automatic language switching. The October 2, 2026 intro blog says AIR is generally available as a standalone plan or a RingEX add-on in the US and Canada, and as an add-on in the UK, Australia, and the EU. The pricing page lists 24/7 call handling.",
+    "sponsored": false,
+    "sources": [
+      "https://www.ringcentral.com/pricing/ai-receptionist",
+      "https://www.ringcentral.com/pricing/business-phone",
+      "https://www.ringcentral.com/legal/add-on-services.html",
+      "https://www.ringcentral.com/us/en/blog/spectrum-business-ringcentral-ai-receptionist/",
+      "https://www.spectrum.com/policies/spectrum-business-connect-with-ringcentral-terms-of-service",
+      "https://assets.ringcentral.com/legal/rc-ringcentral-hipaa.pdf",
+      "https://support.ringcentral.com/article-v2/RingCentral-Business-Associate-Agreement-BAA.html?brand=RC_US&language=en_US&product=RingEX",
+      "https://www.ringcentral.com/us/en/blog/introducing-ringcentral-ai-receptionist-business-ready-voice-ai-is-here/",
+      "https://www.spectrum.com/business/enterprise/legal/unified-communications-with-ringcentral-terms-and-conditions"
+    ],
+    "last_checked": "2026-12-07",
+    "price_check": {
+      "date": "2026-12-07",
+      "result": "confirmed",
+      "note": "Read on 7 December 2026. ringcentral.com/pricing/ai-receptionist: standalone starts at $49/month with 100 minutes, RingEX add-on starts at $39/month with 100 minutes and is shown as $39 + $30, then $0.50 a minute rounded up in 30-second increments, 14-day free trial. ringcentral.com/pricing/business-phone: US Core is $20 a user a month billed annually or $30 a user a month billed monthly; AIR is an add-on on Core, Advanced, and Ultra. Spectrum Connect terms: AI Receptionist $39 per bundle of 100 minutes of use. RingCentral's December 2, 2026 Spectrum blog: same $39 bundle, no overage, fallback to a default auto-attendant. Extra minute-bundle prices are not published. ringcentral.com/air returned 404."
+    }
   }
 ]

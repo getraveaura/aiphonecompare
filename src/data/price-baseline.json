@@ -372,6 +372,13 @@
       "starting_price": "CallFlo app: $4.79/week billed yearly ($249.99 once a year, about $20.83/mo) or $7.99/week billed weekly (about $34.62/mo), both with 100 minutes of answered calls a month, billed through the App Store or Google Play; VIP for teams is a custom quote",
       "last_checked": "2026-12-03",
       "source": "https://www.callflo.ai/pricing"
+    },
+    {
+      "slug": "ringcentral-ai-receptionist",
+      "name": "RingCentral AI Receptionist",
+      "starting_price": "Standalone $49/mo for 100 minutes, then $0.50/min; RingEX add-on $39/mo for 100 minutes, then $0.50/min, plus a RingEX seat (US Core is $20 a user when billed annually, or $30 a user when you pay each month); Spectrum Business Connect add-on $39 per 100-minute bundle",
+      "last_checked": "2026-12-07",
+      "source": "https://www.ringcentral.com/pricing/ai-receptionist"
     }
   ]
 }
