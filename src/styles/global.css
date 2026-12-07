@@ -495,6 +495,12 @@ button.btn { border: 1px solid transparent; cursor: pointer; font: 600 1rem/1 va
 }
 .compare.calc-results { width: 100%; min-width: 0; }
 @media (min-width: 881px) {
+  .compare.paths { table-layout: fixed; }
+  .compare.paths tr > :nth-child(1) { width: 18%; }
+  .compare.paths tr > :nth-child(2) { width: 22%; }
+  .compare.paths tr > :nth-child(3) { width: 22%; }
+  .compare.paths tr > :nth-child(4) { width: 20%; }
+  .compare.paths tr > :nth-child(5) { width: 18%; }
   .compare.calc-results { table-layout: fixed; }
   .compare.calc-results tr > :nth-child(1) { width: 20%; }
   .compare.calc-results tr > :nth-child(2) { width: 13%; }
