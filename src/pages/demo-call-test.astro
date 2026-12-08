@@ -196,7 +196,23 @@ const limits = [
   'We have not scored ring time. We recorded how long each call lasted, not how many seconds it took the AI to first say hello.',
 ];
 
-const parts = (text) => String(text).split(/(https:\/\/[^\s)]+)/g);
+const parts = (text) => {
+  const chunks = String(text).split(/(https:\/\/[^\s)]+)/g);
+  const out = [];
+  for (const chunk of chunks) {
+    if (!chunk.startsWith('https://')) {
+      out.push(chunk);
+      continue;
+    }
+    const match = chunk.match(/^(https:\/\/.*?)([.,;:!?]+)$/);
+    if (match) {
+      out.push(match[1], match[2]);
+    } else {
+      out.push(chunk);
+    }
+  }
+  return out;
+};
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
