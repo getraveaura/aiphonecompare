@@ -1,0 +1,95 @@
+---
+// Vendor-specific body for the pages in src/lib/vendor-profiles.mjs. Uses the
+// same cards, section titles, table wrapper and FAQ component as the rest of
+// the site. Prices appear once, in the plan table.
+import Faq from './Faq.astro';
+import PricePlans from './PricePlans.astro';
+import { formatDate } from '../lib/stories.mjs';
+import { AUDIT_PATH, showAuditLinks } from '../lib/audit.mjs';
+const { vendor: v, profile: p, priceChanges = [], checked = '' } = Astro.props;
+const host = (href) => { try { const u = new URL(href); return u.hostname.replace(/^www\./, '') + (u.pathname === '/' ? '' : u.pathname.replace(/\/$/, '')); } catch { return href; } };
+const source = p.plans?.source || v.sources?.[0] || '';
+---
+<div class="facts vp-fit">
+  <section class="fact fact-price">
+    <h2>Starting price</h2>
+    <PricePlans vendor={v} meta />
+  </section>
+  <section class="fact">
+    <h2>Best for</h2>
+    <ul class="vp-list">{p.bestFor.map((line) => <li>{line}</li>)}</ul>
+  </section>
+  <section class="fact">
+    <h2>Not a good fit for</h2>
+    <ul class="vp-list">{p.notFor.map((line) => <li>{line}</li>)}</ul>
+  </section>
+</div>
+
+<section aria-labelledby="vp-plans">
+  <h2 id="vp-plans" class="section-title">{v.name} plans and prices</h2>
+  <div class="tablewrap" tabindex="0">
+    <table class="vp-table">
+      <thead><tr>{p.plans.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+      <tbody>
+        {p.plans.rows.map((row) => (
+          <tr>{row.map((cell, i) => i === 0 ? <th scope="row">{cell}</th> : <td data-label={p.plans.head[i]}>{cell}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {source && checked && <p class="note">From <a href={source} rel="nofollow noopener">{host(source)}</a>, read on <time datetime={checked}>{formatDate(checked)}</time>.</p>}
+</section>
+
+<section aria-labelledby="vp-included">
+  <h2 id="vp-included" class="section-title">What you get, and the limits</h2>
+  <ul class="vp-list">{p.included.map((line) => <li>{line}</li>)}</ul>
+</section>
+
+<section aria-labelledby="vp-privacy">
+  <h2 id="vp-privacy" class="section-title">Integrations and privacy</h2>
+  <ul class="vp-list">{p.privacy.map((line) => <li>{line}</li>)}</ul>
+</section>
+
+<section aria-labelledby="price-changes-heading">
+  <h2 id="price-changes-heading" class="section-title">Price history</h2>
+  <p>{p.historyNote}</p>
+  {priceChanges.length > 0 && (
+    <ul class="vp-list">
+      {priceChanges.map((change) => <li><a href={'/price-changes/' + change.id + '/'}>Logged {formatDate(change.observed)}</a></li>)}
+    </ul>
+  )}
+</section>
+
+<Faq items={p.faqs} />
+
+<section aria-labelledby="vp-ask">
+  <h2 id="vp-ask" class="section-title">Three things to ask {v.name}</h2>
+  <ol class="questions">{p.questions.map((q) => <li>{q}</li>)}</ol>
+  {showAuditLinks() && <p class="note">More questions for any vendor are in our <a href={AUDIT_PATH}>free call coverage check</a>.</p>}
+</section>
+
+<section aria-labelledby="vp-alts">
+  <h2 id="vp-alts" class="section-title">Other options to compare</h2>
+  <ul class="vp-list">{p.alternatives.map((alt) => <li><a href={'/vendors/' + alt.slug + '/'}>{alt.name}</a>: {alt.why}</li>)}</ul>
+  <p>Related: {p.related.map(([href, label], i) => <>{i ? ' · ' : ''}<a href={href}>{label}</a></>)}</p>
+</section>
+
+<p class="vp-offer">{p.offer} <a href="/done-for-you/" data-offer-cta="dfy" data-offer-cta-source={'vendor_' + v.slug}>See the done-for-you setup <span aria-hidden="true">→</span></a></p>
+
+<style>
+  .vp-list { margin: 0.4rem 0 0; padding-left: 1.2rem; display: grid; gap: 6px; }
+  .vp-list li { line-height: 1.5; }
+  .fact .vp-list { font-size: 1rem; }
+  .vp-table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+  .vp-table th, .vp-table td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .vp-table thead th { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--pine-deep); }
+  .vp-offer { padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--pine); background: #fff; border-radius: var(--radius); }
+  @media (max-width: 640px) {
+    .vp-table thead { display: none; }
+    .vp-table, .vp-table tbody, .vp-table tr, .vp-table th, .vp-table td { display: block; width: 100%; }
+    .vp-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .vp-table th, .vp-table td { border: 0; padding: 2px 0; }
+    .vp-table th[scope="row"] { font-size: 1.02rem; color: var(--ink); }
+    .vp-table td::before { content: attr(data-label) ": "; color: var(--muted); font-size: 0.9rem; }
+  }
+</style>
