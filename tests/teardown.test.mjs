@@ -13,7 +13,7 @@ test('teardown offer is the approved $199 with a 14-day refund and a live Stripe
 
 test('check-up page uses the Payment Link, not a mailto, as its main CTA', () => {
   const page = read('src/pages/competitor-check-up.astro');
-  assert.match(page, /href=\{TEARDOWN\.url\}/);
+  assert.match(page, /href=\{checkoutHref\(TEARDOWN\.url, Astro\.url\.pathname, 'check-up'\)\}/);
   assert.ok(!/td-cta"[^>]*mailto:/.test(page));
   assert.match(page, /href="\/refunds\/#competitor-check-up"/);
 });

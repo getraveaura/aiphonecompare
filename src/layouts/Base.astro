@@ -225,7 +225,7 @@ const groupActive = (items) => items.some(([href]) => path === href || (href !==
   </footer>
   <nav class="dock" aria-label="Shortcuts">
     {dock ? (
-      dock.map(([href, label], i) => <a class={i === 0 ? 'btn btn-primary' : 'btn btn-ghost'} href={href}>{label}</a>)
+      dock.map(([href, label], i) => <a class={i === 0 ? 'btn btn-primary' : 'btn btn-ghost'} href={href} rel={href.includes('buy.stripe.com') ? 'nofollow noopener' : undefined}>{label}</a>)
     ) : (
       <>
         <a class="btn btn-primary" href="/match/">Match me</a>

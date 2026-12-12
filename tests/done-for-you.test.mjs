@@ -71,8 +71,8 @@ test('Service JSON-LD has a founding and a standard Offer', () => {
 test('done-for-you page is live: indexable, no draft banner, payment links', () => {
   assert.doesNotMatch(page, /<Base[^>]*\bnoindex\b/);
   assert.doesNotMatch(page, /Pricing pending approval|dfy-draft/);
-  assert.match(page, /href=\{founding\.url\}/);
-  assert.match(page, /href=\{standard\.url\}/);
+  assert.match(page, /href=\{checkoutHref\(founding\.url, Astro\.url\.pathname, 'founding'\)\}/);
+  assert.match(page, /href=\{checkoutHref\(standard\.url, Astro\.url\.pathname, 'standard'\)\}/);
   assert.match(page, /from '\.\.\/lib\/offers\.mjs'/);
   assert.match(page, /Claim a founding spot — \$\{usd\(founding\.price\)\}/);
   assert.match(page, /Questions first\? Email/);
@@ -119,8 +119,8 @@ test('done-for-you page has a two-tier care plan section', () => {
   assert.doesNotMatch(component, /most popular/i);
   assert.doesNotMatch(page, /most popular/i);
   assert.match(component, /The fuller option/);
-  assert.match(component, /href=\{care\.url\}/);
-  assert.match(component, /href=\{plus\.url\}/);
+  assert.match(component, /href=\{checkoutHref\(care\.url, Astro\.url\.pathname, 'care'\)\}/);
+  assert.match(component, /href=\{checkoutHref\(plus\.url, Astro\.url\.pathname, 'care-plus'\)\}/);
   assert.match(component, /usd\(care\.price\)/);
   assert.match(component, /usd\(plus\.price\)/);
 });

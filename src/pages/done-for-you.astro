@@ -6,7 +6,8 @@ import DfyGuarantee from '../components/DfyGuarantee.astro';
 import DfyCarePlans from '../components/DfyCarePlans.astro';
 import DfyIndustryCards from '../components/DfyIndustryCards.astro';
 import DfyMeasure from '../components/DfyMeasure.astro';
-import { SHOW_OFFER_PROOF, DFY_EMAIL, DFY_OFFERS, FOUNDING_SPOTS, dfyServiceJsonld, usd } from '../lib/offers.mjs';
+import NotReadyNote from '../components/NotReadyNote.astro';
+import { SHOW_OFFER_PROOF, DFY_EMAIL, DFY_OFFERS, FOUNDING_SPOTS, CHECKOUT_REL, checkoutHref, dfyServiceJsonld, usd } from '../lib/offers.mjs';
 import { breadcrumbNode } from '../lib/answers.mjs';
 import { AUDIT_PATH, showAuditLinks } from '../lib/audit.mjs';
 import { DFY_CASE_STUDY_NOTE, DFY_QUESTIONS_LINE } from '../lib/dfy-industries.mjs';
@@ -103,7 +104,7 @@ import OtherOffers from '../components/OtherOffers.astro';
       <h1>Every call answered, without you doing the setup.</h1>
       <p class="lead">We choose the right AI receptionist (a phone assistant that answers like your staff), set it up, test it and fine-tune it for 60 days. If it doesn't reach the agreed result, you get our fee back.</p>
       <div class="cta">
-        <a class="btn btn-primary" href={founding.url} data-offer-checkout="dfy_founding">{foundingLabel}</a>
+        <a class="btn btn-primary" href={checkoutHref(founding.url, Astro.url.pathname, 'founding')} rel={CHECKOUT_REL} data-offer-checkout="dfy_founding">{foundingLabel}</a>
         {showAuditLinks() ? <a class="btn btn-ghost" href={AUDIT_PATH}>Get a free call coverage check</a> : <a class="btn btn-ghost" href="/overpaying/">Run the free check first</a>}
       </div>
       <p class="dfy-spots">{spotsNote} Live within 7 business days. Independent: we take no cut of the service you pick.</p>
@@ -141,9 +142,10 @@ import OtherOffers from '../components/OtherOffers.astro';
           <li>Full refund of our fee if neither result is reached by day 60</li>
         </ul>
         <p class="dfy-sub">The AI receptionist subscription is paid directly to the vendor you choose, at its published price. We add no markup.</p>
-        <a class="btn btn-primary" href={founding.url} data-offer-checkout="dfy_founding">{foundingLabel}</a>
+        <a class="btn btn-primary" href={checkoutHref(founding.url, Astro.url.pathname, 'founding')} rel={CHECKOUT_REL} data-offer-checkout="dfy_founding">{foundingLabel}</a>
         <p class="dfy-spots">{spotsNote}</p>
-        <a class="btn btn-ghost" href={standard.url} data-offer-checkout="dfy_standard">{standardLabel}</a>
+        <a class="btn btn-ghost" href={checkoutHref(standard.url, Astro.url.pathname, 'standard')} rel={CHECKOUT_REL} data-offer-checkout="dfy_standard">{standardLabel}</a>
+        <NotReadyNote source="dfy-card" />
         <p class="dfy-mail">Questions first? Email <a href={mailto}>{email}</a> — {DFY_QUESTIONS_LINE}</p>
       </aside>
     </div>
@@ -180,10 +182,11 @@ import OtherOffers from '../components/OtherOffers.astro';
       <h2 id="close-heading">Ready when you are</h2>
       <p>Pay once and we email you a short intake that asks for 4 quick things. We take it from there: pick, setup, testing and 60 days of tuning.</p>
       <div class="cta">
-        <a class="btn btn-primary" href={founding.url} data-offer-checkout="dfy_founding">{foundingLabel}</a>
-        <a class="btn btn-ghost" href={standard.url} data-offer-checkout="dfy_standard">{standardLabel}</a>
+        <a class="btn btn-primary" href={checkoutHref(founding.url, Astro.url.pathname, 'founding')} rel={CHECKOUT_REL} data-offer-checkout="dfy_founding">{foundingLabel}</a>
+        <a class="btn btn-ghost" href={checkoutHref(standard.url, Astro.url.pathname, 'standard')} rel={CHECKOUT_REL} data-offer-checkout="dfy_standard">{standardLabel}</a>
       </div>
       <p class="dfy-spots">{spotsNote}</p>
+      <NotReadyNote source="dfy-close" left />
       <p class="dfy-mail dfy-mail-left">Questions first? Email <a href={mailto}>{email}</a> — {DFY_QUESTIONS_LINE}</p>
     </section>
   </div>
