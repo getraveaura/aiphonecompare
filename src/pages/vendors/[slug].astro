@@ -41,6 +41,9 @@ import DemoCall from '../../components/DemoCall.astro';
 import { demoCallFor, pageModified } from '../../lib/demo-calls.mjs';
 import { demoCallTestFor } from '../../lib/demo-call-test.mjs';
 import { multilingualSlugs } from '../../lib/multilingual.mjs';
+import VendorProfile from '../../components/VendorProfile.astro';
+import { profileFor } from '../../lib/vendor-profiles.mjs';
+import { boldParts } from '../../lib/summary-points.mjs';
 export function getStaticPaths(){ return data.map((v) => ({ params: { slug: v.slug }, props: { v } })); }
 const { v } = Astro.props;
 const call = demoCallFor(v.slug);
@@ -77,8 +80,10 @@ if (bestLinks.length < 2) {
   if (budget && !bestLinks.some((link) => link.href === budget.path)) bestLinks.push({ href: budget.path, label: budget.h1 });
 }
 const isAir = v.slug === RINGCENTRAL_SLUG;
+// Hand-written, vendor-specific copy for the most-seen pages (see vendor-profiles.mjs).
+const profile = isAir ? null : profileFor(v.slug);
 const summary = isAir ? RINGCENTRAL_LEAD : vendorSummary(v, priceLog.changes);
-const faqs = isAir ? RINGCENTRAL_FAQS : vendorFaqs(v, priceLog.changes);
+const faqs = isAir ? RINGCENTRAL_FAQS : profile ? profile.faqs : vendorFaqs(v, priceLog.changes);
 const summarySources = sourceLinks(v.sources, 3);
 // Title and meta for these four pages lead with pricing. Dollar amounts appear
 // only when the same figure is already on this page and on the vendor's own
@@ -187,105 +192,136 @@ const jsonld = {
       <h1 class="with-mark"><VendorMark slug={v.slug} name={v.name} />{v.name}</h1>
       {v.sponsored && <p><span class="badge">Sponsored</span></p>}
       {siteOffline(v) && <p class="offline-note" role="note"><span class="badge badge-warn">{offlineLabel(v)}</span> {v.site_status.note}</p>}
-      <PlainIntro text={isAir ? RINGCENTRAL_INTRO : `What ${v.name} costs, what it does and how it compares, taken from its own public pages.`} secondary={['/vendors/', 'Compare with others']} />
-      <AnswerSummary sentences={summary} verified={v.last_checked} sources={summarySources} />
+      <PlainIntro text={isAir ? RINGCENTRAL_INTRO : profile ? profile.intro : `What ${v.name} costs, what it does and how it compares, taken from its own public pages.`} secondary={['/vendors/', 'Compare with others']} />
+      {profile ? (
+        <div class="answer-box" data-answer-summary>
+          <span class="answer-label">In short</span>
+          <ul class="answer-points">
+            {profile.summary.map((line) => <li>{boldParts(line).map((part) => part.bold ? <strong>{part.text}</strong> : part.text)}</li>)}
+          </ul>
+          <p class="answer-meta">Last checked <time datetime={v.last_checked}>{formatDate(v.last_checked)}</time> on {v.name}’s own pages</p>
+        </div>
+      ) : (
+        <AnswerSummary sentences={summary} verified={v.last_checked} sources={summarySources} />
+      )}
       {outbound && <p class="vendor-visit"><a class="btn btn-ghost" href={outbound.href} rel={outbound.rel} data-vendor-slug={v.slug} data-vendor-referral={outbound.isReferral ? "1" : "0"}>Visit {(v.website || outbound.href).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} <span aria-hidden="true">↗</span></a></p>}
       {outbound?.isReferral && <p class="note referral-note">{REFERRAL_NOTE}</p>}
     </div>
   </header>
   <div class="wrap stack">
-    <div class="facts">
-      {facts.map(([label, val]) => label === 'Starting price' ? (
-        <section class="fact fact-price">
-          <h2>{label}</h2>
-          {isAir && <p>{RINGCENTRAL_ANSWERS.cost}</p>}
-          <PricePlans vendor={v} meta />
-        </section>
-      ) : (
-        <section class="fact">
-          <h2>{label}</h2>
-          <p>{val || <span class="missing">Not verified</span>}</p>
-          {isAir && label.startsWith('HIPAA') && <p>How this site reads a privacy agreement is on <a href="/about/">about</a>. This is not a medical claim.</p>}
-        </section>
-      ))}
-    </div>
-    {isAir && <AirPaths />}
-    <dl class="record">
-      {details.map(([label, val]) => (
-        <div>
-          <dt>{label}</dt>
-          <dd>
-            {label === 'Industries'
-              ? v.industries.map((k, i) => <>{i ? ', ' : ''}{industryHref[k] ? <a href={industryHref[k]}>{industryLabel[k] || k}</a> : (industryLabel[k] || k)}</>)
-              : (val || <span class="missing">Not verified</span>)}
-          </dd>
+    {profile ? (
+      <>
+        <VendorProfile vendor={v} profile={profile} priceChanges={priceChanges} checked={v.last_checked} />
+        <DemoCall slug={v.slug} name={v.name} />
+        {laterCall && (
+          <p>On Saturday night, 5 December 2026, we called this public line and wrote down what happened. <a href={`/demo-call-test/#${laterCall.id}`}>Read that call</a>.</p>
+        )}
+        {relatedStories.length > 0 && (
+          <section aria-labelledby="real-stories">
+            <h2 id="real-stories" class="section-title">Real stories</h2>
+            <StoryCards stories={relatedStories} />
+          </section>
+        )}
+        <Catches groups={catchSet} />
+      </>
+    ) : (
+      <>
+        <div class="facts">
+          {facts.map(([label, val]) => label === 'Starting price' ? (
+            <section class="fact fact-price">
+              <h2>{label}</h2>
+              {isAir && <p>{RINGCENTRAL_ANSWERS.cost}</p>}
+              <PricePlans vendor={v} meta />
+            </section>
+          ) : (
+            <section class="fact">
+              <h2>{label}</h2>
+              <p>{val || <span class="missing">Not verified</span>}</p>
+              {isAir && label.startsWith('HIPAA') && <p>How this site reads a privacy agreement is on <a href="/about/">about</a>. This is not a medical claim.</p>}
+            </section>
+          ))}
         </div>
-      ))}
-    </dl>
-    {hasAlternativesPage(v.slug) && (
-      <p class="vendor-alt"><a class="btn btn-ghost" href={alternativesPath(v.slug)}>Compare {v.name} alternatives <span class="arrow" aria-hidden="true">→</span></a></p>
+        {isAir && <AirPaths />}
+        <dl class="record">
+          {details.map(([label, val]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>
+                {label === 'Industries'
+                  ? v.industries.map((k, i) => <>{i ? ', ' : ''}{industryHref[k] ? <a href={industryHref[k]}>{industryLabel[k] || k}</a> : (industryLabel[k] || k)}</>)
+                  : (val || <span class="missing">Not verified</span>)}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        {hasAlternativesPage(v.slug) && (
+          <p class="vendor-alt"><a class="btn btn-ghost" href={alternativesPath(v.slug)}>Compare {v.name} alternatives <span class="arrow" aria-hidden="true">→</span></a></p>
+        )}
+        <p>All published starting prices are on <a href="/pricing/">the starting-price list</a>. For AI receptionist pricing and cost at your call volume, see the <a href="/cost/">cost page</a>. Phone-recording statutes are on <a href="/call-recording-consent-by-state/">call recording consent by state</a>.</p>
+        <p><a href="/cost/billing-models/">How {v.name} bills, compared with other answering services</a>. <a href="/best/ai-phone-receptionists/">Best AI phone receptionists, compared</a>. <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost at 50, 150 and 300 calls</a>.</p>
+        {isAir && (
+          <p>
+            Other sourced plans, not a ranked list: <a href="/vendors/smith-ai/">Smith.ai</a> and <a href="/vendors/ruby/">Ruby</a>.
+            Languages are on <a href="/best/multilingual/">multilingual and Spanish pricing</a>.
+            See also <a href="/best/ai-phone-receptionists/">best AI phone receptionists</a>, <a href="/ai-answering-service/">AI answering service</a>, <a href="/price-index/">the price index</a>, and <a href="/done-for-you/">done-for-you setup</a>.
+          </p>
+        )}
+        {v.slug === 'smith-ai' && (
+          <p>Call-volume examples are on <a href="/cost/smith-ai/">Smith.ai pricing</a>.</p>
+        )}
+        {multilingualSlugs.has(v.slug) && (
+          <p>What {v.name} says about Spanish and other languages, with the sourced starting price, is on <a href="/best/multilingual/">multilingual and Spanish pricing</a>.</p>
+        )}
+        {v.slug === 'elevenlabs-ai-receptionist' && (
+          <p>The Agents pricing page lists a Multilingual feature and does not name Spanish. Reception.ai is a different product, with its own prices, on <a href="/best/multilingual/">multilingual and Spanish pricing</a>.</p>
+        )}
+        {bestLinks.length > 0 && (
+          <p>
+            Guides this service belongs on:
+            {bestLinks.map((guide, index) => <>{index ? ', ' : ''}<a href={guide.href}>{guide.label}</a></>)}.
+          </p>
+        )}
+        {guides.length > 0 && (
+          <p>
+            Related guides:
+            {guides.map((guide, index) => <>{index ? ', ' : ''}<a href={guide.href}>{guide.label}</a></>)}.
+          </p>
+        )}
+        <DemoCall slug={v.slug} name={v.name} />
+        {laterCall && (
+          <p>On Saturday night, 5 December 2026, we called this public line and wrote down what happened. <a href={`/demo-call-test/#${laterCall.id}`}>Read that call</a>.</p>
+        )}
+        <section aria-labelledby="price-changes-heading">
+          <h2 id="price-changes-heading" class="section-title">Price changes</h2>
+          {priceChanges.length ? priceChanges.map((change) => (
+            <p>
+              <a href={`/price-changes/${change.id}/`}>Logged {formatDate(change.observed)}</a>. {change.summary}
+            </p>
+          )) : (
+            <p>No price change is logged for {v.name}. Tracking started <time datetime={priceLog.trackingStarted}>{formatDate(priceLog.trackingStarted)}</time>. <a href="/price-changes/">Price change log</a>.</p>
+          )}
+        </section>
+        {relatedStories.length > 0 && (
+          <section aria-labelledby="real-stories">
+            <h2 id="real-stories" class="section-title">Real stories</h2>
+            <StoryCards stories={relatedStories} />
+          </section>
+        )}
+        <SetupNextStep source={`vendor_${v.slug}`} />
+        <Catches groups={catchSet} />
+        <Faq items={faqs} />
+        <Checklist catches={vendorCatches} />
+      </>
     )}
-    <p>All published starting prices are on <a href="/pricing/">the starting-price list</a>. For AI receptionist pricing and cost at your call volume, see the <a href="/cost/">cost page</a>. Phone-recording statutes are on <a href="/call-recording-consent-by-state/">call recording consent by state</a>.</p>
-    <p><a href="/cost/billing-models/">How {v.name} bills, compared with other answering services</a>. <a href="/best/ai-phone-receptionists/">Best AI phone receptionists, compared</a>. <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost at 50, 150 and 300 calls</a>.</p>
-    {isAir && (
-      <p>
-        Other sourced plans, not a ranked list: <a href="/vendors/smith-ai/">Smith.ai</a> and <a href="/vendors/ruby/">Ruby</a>.
-        Languages are on <a href="/best/multilingual/">multilingual and Spanish pricing</a>.
-        See also <a href="/best/ai-phone-receptionists/">best AI phone receptionists</a>, <a href="/ai-answering-service/">AI answering service</a>, <a href="/price-index/">the price index</a>, and <a href="/done-for-you/">done-for-you setup</a>.
-      </p>
-    )}
-    {v.slug === 'smith-ai' && (
-      <p>Call-volume examples are on <a href="/cost/smith-ai/">Smith.ai pricing</a>.</p>
-    )}
-    {multilingualSlugs.has(v.slug) && (
-      <p>What {v.name} says about Spanish and other languages, with the sourced starting price, is on <a href="/best/multilingual/">multilingual and Spanish pricing</a>.</p>
-    )}
-    {v.slug === 'elevenlabs-ai-receptionist' && (
-      <p>The Agents pricing page lists a Multilingual feature and does not name Spanish. Reception.ai is a different product, with its own prices, on <a href="/best/multilingual/">multilingual and Spanish pricing</a>.</p>
-    )}
-    {bestLinks.length > 0 && (
-      <p>
-        Guides this service belongs on:
-        {bestLinks.map((guide, index) => <>{index ? ', ' : ''}<a href={guide.href}>{guide.label}</a></>)}.
-      </p>
-    )}
-    {guides.length > 0 && (
-      <p>
-        Related guides:
-        {guides.map((guide, index) => <>{index ? ', ' : ''}<a href={guide.href}>{guide.label}</a></>)}.
-      </p>
-    )}
-    <DemoCall slug={v.slug} name={v.name} />
-    {laterCall && (
-      <p>On Saturday night, 5 December 2026, we called this public line and wrote down what happened. <a href={`/demo-call-test/#${laterCall.id}`}>Read that call</a>.</p>
-    )}
-    <section aria-labelledby="price-changes-heading">
-      <h2 id="price-changes-heading" class="section-title">Price changes</h2>
-      {priceChanges.length ? priceChanges.map((change) => (
-        <p>
-          <a href={`/price-changes/${change.id}/`}>Logged {formatDate(change.observed)}</a>. {change.summary}
-        </p>
-      )) : (
-        <p>No price change is logged for {v.name}. Tracking started <time datetime={priceLog.trackingStarted}>{formatDate(priceLog.trackingStarted)}</time>. <a href="/price-changes/">Price change log</a>.</p>
-      )}
-    </section>
-    {relatedStories.length > 0 && (
-      <section aria-labelledby="real-stories">
-        <h2 id="real-stories" class="section-title">Real stories</h2>
-        <StoryCards stories={relatedStories} />
-      </section>
-    )}
-    <SetupNextStep source={`vendor_${v.slug}`} />
-    <Catches groups={catchSet} />
-    <Faq items={faqs} />
-    <Checklist catches={vendorCatches} />
     <section>
       <h2 class="section-title">Sources</h2>
       <ul class="sources">{v.sources.map((s) => <li><a href={s} rel="nofollow noopener">{shortUrl(s)}</a></li>)}</ul>
-      {v.price_check && (
+      {profile ? (
+        <p class="note">We read {v.name}’s own pages on <time datetime={v.last_checked}>{formatCheck(v.last_checked)}</time>. Prices can change, so confirm on {v.name}’s site before you sign.</p>
+      ) : v.price_check && (
         <p class="note">{v.price_check.result === 'not-confirmed' ? 'Not confirmed on the vendor’s site' : 'Price check'}, <time datetime={v.price_check.date}>{formatCheck(v.price_check.date)}</time>: {v.price_check.note}</p>
       )}
-      <p class="note">Prices change; confirm on the vendor's site.</p>
+      {!profile && <p class="note">Prices change; confirm on the vendor's site.</p>}
     </section>
   </div>
 </Base>
