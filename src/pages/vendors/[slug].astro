@@ -26,6 +26,7 @@ import { outboundLink, REFERRAL_NOTE } from '../../lib/outbound.mjs';
 import { firstPublished } from '../../lib/first-published.mjs';
 import { vendorSummary, vendorFaqs, sourceLinks, articleNode, productNode, breadcrumbNode, vendorMetaDescription, receptionistKind } from '../../lib/answers.mjs';
 import AirPaths from '../../components/AirPaths.astro';
+import CloudtalkBundles from '../../components/CloudtalkBundles.astro';
 import Faq from '../../components/Faq.astro';
 import {
   RINGCENTRAL_ANSWERS,
@@ -37,6 +38,15 @@ import {
   RINGCENTRAL_SLUG,
   RINGCENTRAL_TITLE,
 } from '../../lib/ringcentral.mjs';
+import {
+  CLOUDTALK_ANSWERS,
+  CLOUDTALK_DESCRIPTION,
+  CLOUDTALK_FAQS,
+  CLOUDTALK_INTRO,
+  CLOUDTALK_LEAD,
+  CLOUDTALK_SLUG,
+  CLOUDTALK_TITLE,
+} from '../../lib/cloudtalk.mjs';
 import DemoCall from '../../components/DemoCall.astro';
 import { demoCallFor, pageModified } from '../../lib/demo-calls.mjs';
 import { demoCallTestFor } from '../../lib/demo-call-test.mjs';
@@ -77,8 +87,9 @@ if (bestLinks.length < 2) {
   if (budget && !bestLinks.some((link) => link.href === budget.path)) bestLinks.push({ href: budget.path, label: budget.h1 });
 }
 const isAir = v.slug === RINGCENTRAL_SLUG;
-const summary = isAir ? RINGCENTRAL_LEAD : vendorSummary(v, priceLog.changes);
-const faqs = isAir ? RINGCENTRAL_FAQS : vendorFaqs(v, priceLog.changes);
+const isCloudtalk = v.slug === CLOUDTALK_SLUG;
+const summary = isAir ? RINGCENTRAL_LEAD : isCloudtalk ? CLOUDTALK_LEAD : vendorSummary(v, priceLog.changes);
+const faqs = isAir ? RINGCENTRAL_FAQS : isCloudtalk ? CLOUDTALK_FAQS : vendorFaqs(v, priceLog.changes);
 const summarySources = sourceLinks(v.sources, 3);
 // Title and meta for these four pages lead with pricing. Dollar amounts appear
 // only when the same figure is already on this page and on the vendor's own
@@ -103,6 +114,10 @@ const seoCopy = {
   [RINGCENTRAL_SLUG]: {
     title: RINGCENTRAL_TITLE,
     description: RINGCENTRAL_DESCRIPTION,
+  },
+  [CLOUDTALK_SLUG]: {
+    title: CLOUDTALK_TITLE,
+    description: CLOUDTALK_DESCRIPTION,
   },
 };
 const seo = seoCopy[v.slug];
@@ -187,7 +202,7 @@ const jsonld = {
       <h1 class="with-mark"><VendorMark slug={v.slug} name={v.name} />{v.name}</h1>
       {v.sponsored && <p><span class="badge">Sponsored</span></p>}
       {siteOffline(v) && <p class="offline-note" role="note"><span class="badge badge-warn">{offlineLabel(v)}</span> {v.site_status.note}</p>}
-      <PlainIntro text={isAir ? RINGCENTRAL_INTRO : `What ${v.name} costs, what it does and how it compares, taken from its own public pages.`} secondary={['/vendors/', 'Compare with others']} />
+      <PlainIntro text={isAir ? RINGCENTRAL_INTRO : isCloudtalk ? CLOUDTALK_INTRO : `What ${v.name} costs, what it does and how it compares, taken from its own public pages.`} secondary={['/vendors/', 'Compare with others']} />
       <AnswerSummary sentences={summary} verified={v.last_checked} sources={summarySources} />
       {outbound && <p class="vendor-visit"><a class="btn btn-ghost" href={outbound.href} rel={outbound.rel} data-vendor-slug={v.slug} data-vendor-referral={outbound.isReferral ? "1" : "0"}>Visit {(v.website || outbound.href).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} <span aria-hidden="true">↗</span></a></p>}
       {outbound?.isReferral && <p class="note referral-note">{REFERRAL_NOTE}</p>}
@@ -199,6 +214,7 @@ const jsonld = {
         <section class="fact fact-price">
           <h2>{label}</h2>
           {isAir && <p>{RINGCENTRAL_ANSWERS.cost}</p>}
+          {isCloudtalk && <p>{CLOUDTALK_ANSWERS.cost}</p>}
           <PricePlans vendor={v} meta />
         </section>
       ) : (
@@ -210,6 +226,7 @@ const jsonld = {
       ))}
     </div>
     {isAir && <AirPaths />}
+    {isCloudtalk && <CloudtalkBundles />}
     <dl class="record">
       {details.map(([label, val]) => (
         <div>
@@ -231,7 +248,13 @@ const jsonld = {
       <p>
         Other sourced plans, not a ranked list: <a href="/vendors/smith-ai/">Smith.ai</a> and <a href="/vendors/ruby/">Ruby</a>.
         Languages are on <a href="/best/multilingual/">multilingual and Spanish pricing</a>.
-        See also <a href="/best/ai-phone-receptionists/">best AI phone receptionists</a>, <a href="/ai-answering-service/">AI answering service</a>, <a href="/price-index/">the price index</a>, and <a href="/done-for-you/">done-for-you setup</a>.
+        See also <a href="/best/ai-phone-receptionists/">best AI phone receptionists</a>, <a href="/ai-answering-service/">AI answering service</a>, <a href="/price-index/">the price index</a>, and <a href="/done-for-you/">done-for-you setup</a>. Another phone-system company that sells its AI receptionist by the minute: <a href="/vendors/cloudtalk-ai-receptionist/">CloudTalk</a>.
+      </p>
+    )}
+    {isCloudtalk && (
+      <p>
+        Other minute-based plans with sourced prices, not a ranked list: <a href="/vendors/ringcentral-ai-receptionist/">RingCentral AI Receptionist</a>, <a href="/vendors/skipcalls/">SkipCalls</a> and <a href="/vendors/ai-receptionist/">ai-receptionist.com</a>.
+        See also <a href="/best/ai-phone-receptionists/">best AI phone receptionists</a>, <a href="/price-index/">the price index</a> and <a href="/done-for-you/">done-for-you setup</a>.
       </p>
     )}
     {v.slug === 'smith-ai' && (

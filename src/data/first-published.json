@@ -56,7 +56,8 @@
     "callflo": "2026-11-30",
     "ringcentral-ai-receptionist": "2026-12-07",
     "skipcalls": "2026-12-07",
-    "ai-receptionist": "2026-12-07"
+    "ai-receptionist": "2026-12-07",
+    "cloudtalk-ai-receptionist": "2026-12-12"
   },
   "pages": {
     "/after-hours/": "2026-11-23",
