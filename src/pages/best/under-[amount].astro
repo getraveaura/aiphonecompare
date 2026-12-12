@@ -75,27 +75,37 @@ const jsonld = {
       <ul>{page.rule.map((line) => { const [k, ...rest] = line.split(': '); return <li><strong>{k}:</strong> {rest.join(': ')}</li>; })}</ul>
     </section>
 
-    <section class="alt-group" aria-labelledby="list">
-      <h2 id="list" class="section-title">Starting at or under {page.cap} <span class="alt-count">{page.listed.length}</span></h2>
-      <p class="alt-intro">Lowest first. Each card shows the plan as the company writes it, so you can see what the starting price includes.</p>
-      {page.listed.length
-        ? <AltCards rows={page.listed} label={`Starting at or under ${page.cap}`} />
-        : <p>No company in our directory publishes a starting plan at or under {page.cap} on its own website.</p>}
-    </section>
-
-    {page.addons.length > 0 && (
-      <section class="alt-group" aria-labelledby="addons">
-        <h2 id="addons" class="section-title">Add-ons at or under {page.cap} <span class="alt-count">{page.addons.length}</span></h2>
-        <p class="alt-intro">Good value if you already use the company’s main software. The price is for the add-on only.</p>
-        <AltCards rows={page.addons} compact label="Add-ons" />
+    {page.buys.length > 0 && (
+      <section class="guide" aria-labelledby="buys">
+        <h2 id="buys">What {page.bandLabel} a month buys</h2>
+        <ul>{page.buys.map((line) => <li>{line}</li>)}</ul>
       </section>
     )}
 
-    {page.notCounted.length > 0 && (
+    <section class="alt-group" aria-labelledby="list">
+      <h2 id="list" class="section-title">{page.prev ? <>Starting at {page.bandLabel}</> : <>Starting at or under {page.cap}</>} <span class="alt-count">{page.band.length}</span></h2>
+      <p class="alt-intro">Lowest first. Each card shows the plan as the company writes it, so you can see what the starting price includes.</p>
+      {page.band.length
+        ? <AltCards rows={page.band} label={page.prev ? `Starting at ${page.bandLabel}` : `Starting at or under ${page.cap}`} />
+        : <p>No company in our directory publishes a starting plan in this range on its own website.</p>}
+      {page.cheaper.length > 0 && (
+        <p class="good-to-know"><strong>Also under {page.cap}:</strong> {page.cheaper.length} cheaper plans, with full cards on the <a href={`/best/under-${page.prev}/`}>under ${page.prev} page</a>: {page.cheaper.map((r, i) => <>{i ? ', ' : ''}<a href={`/vendors/${r.vendor.slug}/`}>{r.vendor.name}</a> ({r.status.display})</>)}.</p>
+      )}
+    </section>
+
+    {page.bandAddons.length > 0 && (
+      <section class="alt-group" aria-labelledby="addons">
+        <h2 id="addons" class="section-title">Add-ons at {page.prev ? page.bandLabel : `or under ${page.cap}`} <span class="alt-count">{page.bandAddons.length}</span></h2>
+        <p class="alt-intro">Good value if you already use the company’s main software. The price is for the add-on only.</p>
+        <AltCards rows={page.bandAddons} compact label="Add-ons" />
+      </section>
+    )}
+
+    {page.bandNotCounted.length > 0 && (
       <section class="alt-group" aria-labelledby="not-counted">
-        <h2 id="not-counted" class="section-title">Close, but not counted <span class="alt-count">{page.notCounted.length}</span></h2>
+        <h2 id="not-counted" class="section-title">Close, but not counted <span class="alt-count">{page.bandNotCounted.length}</span></h2>
         <p class="alt-intro">A dollar figure at or under {page.cap} appears in these records, but it does not meet the rule above. Here is why.</p>
-        <AltCards rows={page.notCounted} compact label="Not counted" />
+        <AltCards rows={page.bandNotCounted} compact label="Not counted" />
       </section>
     )}
     <SetupNextStep source={`best_under_${page.amount}`} title="Want the best fit for your budget, set up for you?" />

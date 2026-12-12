@@ -146,7 +146,8 @@ const jsonld = {
         {called.length > 0 && calledDate && (
           <p class="note">We called the public demo {called.length === 1 ? 'line' : 'lines'} for {called.map((c, i) => <><a href={`/vendors/${c.slug}/#we-called-them`}>{c.name}</a>{i < called.length - 1 ? (i === called.length - 2 ? ' and ' : ', ') : ''}</>)} on <time datetime={calledDate}>{formatDate(calledDate)}</time> (Pacific Time). Those tests are on each company's page, labeled as public demo-line tests.</p>
         )}
-        <VendorTable vendors={page.vendors} industry={page.industryKey} />
+        <VendorTable vendors={page.vendors} industry={page.industryKey} columns={['starting_price', 'billing_model', 'free_trial']} caption="Plans, billing and free trials as each vendor publishes them. Blank means not verified." />
+        {page.industryPath && <p class="good-to-know"><strong>Setting one up?</strong> Human handoff, privacy (HIPAA) and software connections for each listing are on the <a href={page.industryPath}>{industryLabel(page.industryKey).toLowerCase()} set-up comparison</a>.</p>}
       </section>
     ) : (
       <section>

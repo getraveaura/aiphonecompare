@@ -65,9 +65,13 @@ test('the 3-tech HVAC shop page reuses home-services plans and does not invent a
   assert.equal(page.h1, 'AI receptionist cost for a 3-tech HVAC shop');
   assert.match(page.answer.join(' '), /do not have a published typical call volume/i);
   assert.doesNotMatch(page.answer.join(' '), /typically (gets|receives|handles) \d+ calls/i);
+  // The HVAC page shows the single cheapest plan at each call count, taken from
+  // the same plan rows as the home-services table, so its body is not a copy.
   const pageTable = page.blocks.find((block) => block.type === 'table');
   const homeTable = home.blocks.find((block) => block.type === 'table');
-  assert.deepEqual(pageTable.rows, homeTable.rows);
+  assert.notDeepEqual(pageTable.rows, homeTable.rows);
+  const homeFigures = new Set(homeTable.rows.flatMap((row) => row.slice(2, 5).map((c) => c.text)));
+  for (const row of pageTable.rows) if (row[2].text !== 'Not verified') assert.ok(homeFigures.has(row[2].text), row[2].text);
   assert.ok(page.related.some((link) => link.href === '/done-for-you/home-services/'));
   assert.ok(page.related.some((link) => link.href === '/audit/'));
   assert.ok(page.related.some((link) => link.href === '/best/hvac-plumbing/'));
