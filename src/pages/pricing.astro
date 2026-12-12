@@ -49,6 +49,15 @@ const jsonld = {
   </header>
   <div class="wrap stack">
     <AuditCta />
-    <VendorTable vendors={v}/>
+    <section class="guide" aria-labelledby="read-price">
+      <h2 id="read-price">How to read a price on this page</h2>
+      <ul>
+        <li><strong>The plan list:</strong> each row shows the plans as the company prints them, with what each one includes.</li>
+        <li><strong>The billing column:</strong> it tells you what you pay for after the included amount runs out, such as minutes, calls or different callers.</li>
+        <li><strong>The real bill:</strong> multiply your own call count by the billing unit, or let the <a href="/cost/calculator/">calculator</a> do it.</li>
+        <li><strong>Features and set-up:</strong> human handoff and software connections are on the <a href="/ai-answering-service/">AI answering service</a> page. Free trials and budgets for small teams are on the <a href="/small-business/">small business</a> page.</li>
+      </ul>
+    </section>
+    <VendorTable vendors={v} columns={['starting_price', 'billing_model']} caption="Every published plan and how it bills. Blank means not verified. Open a vendor for sources and the date we checked."/>
   </div>
 </Base>

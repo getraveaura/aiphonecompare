@@ -288,6 +288,103 @@ function industryPage({ models, vendors, key, path, h1, phrase, description, led
   };
 }
 
+// The 3-tech HVAC shop page: same published home-services plans, but answered
+// as "which single plan fits at each call count", plus the field-service
+// software tools an HVAC shop already runs. No typical shop volume is assumed.
+function hvacShopPage({ models, vendors, path, h1, phrase, description }) {
+  const providers = providersFor(models, vendors, 'plumbing');
+  const rows = planRows(providers);
+  const fitRows = CALL_VOLUMES.map((calls) => {
+    const best = cheapestRows(rows, calls)
+      .sort((a, b) => a.estimates[calls].scenarioCents - b.estimates[calls].scenarioCents || a.provider.localeCompare(b.provider))[0];
+    return { calls, best };
+  });
+  const software = /ServiceTitan|Housecall|Jobber|FieldEdge/i;
+  const fieldTools = vendors
+    .filter((vendor) => vendor.industries?.includes('plumbing') && software.test(vendor.integrations || ''))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const lede = 'We do not have a published typical call volume for a 3-tech HVAC shop, so this page answers one question at 50, 150, and 300 calls a month: which single published plan costs least at that count. HVAC tools on this site are filed with the home-services (plumbing) listings.';
+  const answer = [
+    lede,
+    ...CALL_VOLUMES.map((calls) => likeForLikeSentence(rows, calls).replace(' The table lists every published plan.', '')),
+    `Plans that charge by the minute assume ${ASSUMED_MINUTES}-minute calls (our guess, not the company's). Prices checked ${formatDate(models.checked)}. Every plan, with one-time fees, is on the home-services cost page.`,
+    `${fieldTools.length} home-services listings name ServiceTitan, Housecall Pro, Jobber or FieldEdge, the job software many HVAC shops already use.`,
+  ];
+  const summary = [
+    likeForLikeSentence(rows, 150).replace(' The table lists every published plan.', ''),
+    `${fieldTools.length} listings say they connect to HVAC job software such as ServiceTitan, Housecall Pro or Jobber.`,
+    'A no-heat or no-cool call at night is the one to test before you buy.',
+  ];
+  return {
+    summary,
+    verified: models.checked,
+    sources: sourceLinks(providers.flatMap((provider) => provider.sources.map((source) => source.href)), 4),
+    kind: 'industry',
+    topic: path.split('/').filter(Boolean).at(-1),
+    path,
+    phrase,
+    title: `${h1} (${models.checked.slice(0, 4)})`,
+    h1,
+    description,
+    date: models.checked,
+    answer,
+    blocks: [
+      {
+        type: 'table',
+        caption: `The single cheapest published plan at each call count for an HVAC shop. Minute plans assume ${ASSUMED_MINUTES}-minute calls. Checked ${formatDate(models.checked)}.`,
+        headers: ['Calls a month', 'Cheapest plan that fits', 'Monthly figure', 'One-time'],
+        rows: fitRows.map(({ calls, best }) => best
+          ? [cell(`${calls} calls`), cell(`${best.provider} ${best.plan}`, { href: `/vendors/${best.slug}/` }), estimateCell(best.estimates[calls]), cell(best.oneTime)]
+          : [cell(`${calls} calls`), cell('No complete figure'), cell('Not verified'), cell('Not verified')]),
+      },
+      {
+        type: 'table',
+        caption: 'Home-services listings that name HVAC job software. Quoted from each listing; a connection named here is what the company publishes, not something we tested.',
+        headers: ['Vendor', 'Job software it names', 'Starting price'],
+        rows: fieldTools.map((vendor) => [
+          cell(vendor.name, { href: `/vendors/${vendor.slug}/`, visit: visitFor(vendor) }),
+          cell(vendor.integrations),
+          cell(vendor.starting_price, vendor.starting_price ? { price: priceVendor(vendor), meta: true } : {}),
+        ]),
+      },
+      {
+        type: 'list',
+        heading: 'What to test before an HVAC shop signs up',
+        items: [
+          { text: 'Call at night as a customer with no heat in winter or no cooling in summer, and see who gets the job and how fast.' },
+          { text: 'Ask it to book a maintenance visit and check that the job lands in your job software, not only in an email.' },
+          { text: 'Ask for a price on a repair and make sure it says a tech will confirm, instead of quoting a number.' },
+          { text: 'If your phones get busier in a heat wave or cold snap, check what the plan charges once the included minutes or calls run out.' },
+          { text: 'See every plan and one-time fee on the home-services cost page', href: '/cost/home-services/' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the cheapest plan for a 3-tech HVAC shop at 150 calls a month?',
+        a: `${likeForLikeSentence(rows, 150).replace(' The table lists every published plan.', '')} That is simple math on printed prices, not a ranking.`,
+      },
+      {
+        q: 'Which AI receptionists connect to ServiceTitan, Housecall Pro or Jobber?',
+        a: fieldTools.length ? `These home-services listings name at least one of them: ${fieldTools.map((vendor) => vendor.name).join(', ')}. Test the connection in a trial before you rely on it.` : 'No home-services listing names that software yet.',
+      },
+      {
+        q: 'How many calls does a 3-tech HVAC shop get?',
+        a: 'We do not have a published figure, so we do not guess. Count a normal week and a busy week from your phone bill, then enter that number in the calculator.',
+      },
+    ],
+    vendorSlugs: providers.map((provider) => provider.slug),
+    referrals: referralNames(fieldTools),
+    industries: ['plumbing'],
+    dollars: `${moneyFacts(rows)} ${answer.join(' ')}`,
+    crumbs: [
+      { name: 'Home', href: '/' },
+      { name: 'Cost', href: '/cost/' },
+      { name: h1, href: path },
+    ],
+  };
+}
+
 function vendorCostPage({ models, slug, h1, phrase, description }) {
   const provider = models.providers.find((item) => item.slug === slug);
   const rows = planRows([provider]);
@@ -907,8 +1004,8 @@ export function buildLandings(data) {
       description: 'AI receptionist cost for a medical office at 50, 150, and 300 calls, from published plans. A HIPAA line on a vendor page is not a price.',
       lede: 'For a medical office, this page prices only the plans whose own price pages say how much is included and what extra use costs. A HIPAA line on the vendor page is not a price.',
     }),
-    industryPage({
-      models, vendors, key: 'plumbing', path: '/cost/hvac-shop/',
+    hvacShopPage({
+      models, vendors, path: '/cost/hvac-shop/',
       h1: 'AI receptionist cost for a 3-tech HVAC shop',
       phrase: 'ai receptionist cost for a 3 tech hvac shop',
       description: 'AI receptionist cost for a 3-tech HVAC shop at 50, 150, and 300 calls, from the same published home-services plans. No typical shop volume is assumed.',

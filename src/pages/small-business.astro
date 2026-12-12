@@ -9,6 +9,10 @@ import { byPublishedMonthlyPrice, lowestMonthly, lowestMonthlyListing } from '..
 import { formatDate } from '../lib/stories.mjs';
 import { latestChecked } from '../lib/schema.mjs';
 import { breadcrumbNode } from '../lib/answers.mjs';
+import { buildBudget } from '../lib/alternatives.mjs';
+const under50 = buildBudget(50)?.count || 0;
+const under100 = buildBudget(100)?.count || 0;
+const tryFirst = data.filter((x) => { const t = String(x.free_trial || ''); return /free|trial|\b\d+\s*days?\b/i.test(t) && !/^no\b/i.test(t.trim()); }).length;
 const vendors = byPublishedMonthlyPrice(data);
 const low = lowestMonthlyListing(data);
 const lowAmount = low ? lowestMonthly(low.starting_price) : null;
@@ -20,9 +24,10 @@ const priceAnswer = low
   ? `The lowest monthly amount written in a listing is ${lowText}/mo, for ${low.name}.${checked ? ` That figure was checked on ${checked}.` : ''} Where no monthly amount is published, the table says Not verified.`
   : 'No listing currently publishes a monthly starting price. Those rows say Not verified.';
 const faqs = [
-  { q: 'What can a small business compare here?', a: 'The published starting price, whether the listing names a human handoff, and the source on the vendor page. If a field is blank, we have not verified it.' },
+  { q: 'What can a small business compare here?', a: 'The lowest monthly amount each company prints, the free trial it offers, and the industries it serves. Each name opens the full listing with sources. If a field is blank, we have not verified it.' },
   { q: 'What is the lowest published monthly price in this directory?', a: priceAnswer },
-  { q: 'Are these tools ranked for small businesses?', a: 'No. The table sorts by the lowest monthly dollar amount written in each listing. That is not a quality score. Sponsored listings are labeled, and payment does not change the price text.' },
+  { q: 'Can a small business try one before paying?', a: 'Many can. The free trial column quotes what each company offers, such as a set number of free days or calls, and whether a card is needed. Blank means we have not seen a trial on the company site.' },
+  { q: 'How long does setup take for a small team?', a: 'Most self-serve tools let you forward your business number and record your hours, services and common answers in an afternoon. Booking into a calendar or job software takes longer, so test it during the trial.' },
   { q: 'Which small-business industries are covered?', a: 'Dental practices, law firms, plumbing companies, medical practices, and property managers. Each industry has its own page listing only the tools that name that industry. After-hours coverage and the choice between a person and software are on their own pages.' },
 ];
 const latest = latestChecked(data);
@@ -52,6 +57,14 @@ const caption = 'Sorted by the lowest monthly dollar amount written in each list
         </p>
       )}
       <p class="lead">Start with the starting price each vendor publishes, then open the listing for the source and the date we checked it. This directory covers tools listed for dental practices, law firms, plumbing companies, medical practices, and property managers. For nights and weekends, see <a href="/after-hours/">after hours answering</a>. To choose between a person and software, see <a href="/ai-vs-virtual-receptionist/">virtual receptionist vs AI</a>.</p>
+      <section class="guide" aria-labelledby="start-small">
+        <h2 id="start-small">Start small, in three steps</h2>
+        <ol>
+          <li><strong>Pick a budget:</strong> {under50} services print a starting plan at or under $50 a month (<a href="/best/under-50/">see them</a>), and {under100} at or under $100 (<a href="/best/under-100/">see them</a>).</li>
+          <li><strong>Try it free:</strong> {tryFirst} listings mention a free trial, free calls or a free period. Call your own number during the trial and listen.</li>
+          <li><strong>Skip what a small team does not need:</strong> multi-location plans, per-seat pricing for staff you don't have, and custom builds that need a developer.</li>
+        </ol>
+      </section>
       <NextSteps
         cards={[
           { href: '/match/', title: 'Find my best match', text: 'Pick your industry, call volume and must-haves' },
@@ -66,8 +79,8 @@ const caption = 'Sorted by the lowest monthly dollar amount written in each list
   </header>
   <div class="wrap stack">
     <section aria-labelledby="compare-heading">
-      <h2 id="compare-heading" class="section-title">Comparison table</h2>
-      <VendorTable vendors={vendors} caption={caption}/>
+      <h2 id="compare-heading" class="section-title">Budget and trial table</h2>
+      <VendorTable vendors={vendors} caption="Lowest monthly start first, with the free trial each company offers and the industries it serves. Blank means not verified." columns={['starting_price', 'free_trial', 'industries']} shortPrice/>
       <p class="good-to-know"><strong>Good to know:</strong> recording a call has rules that differ by state. See <a href="/call-recording-consent-by-state/">call recording consent by state</a> (not legal advice). <a href="/cost/billing-models/">Answering service pricing by billing model</a>.</p>
     </section>
     <AuditCta />

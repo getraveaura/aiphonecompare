@@ -4,16 +4,38 @@ import { outboundLink } from '../lib/outbound.mjs';
 import PricePlans from './PricePlans.astro';
 import VendorMark from './VendorMark.astro';
 import { offlineLabel } from '../lib/site-status.mjs';
-const { vendors, industry = '', caption = 'Blank means not verified. Open a vendor for sources and the date we checked.' } = Astro.props;
+import { KIND, priceStatus } from '../lib/starting-price.mjs';
+import pricePlans from '../data/price-plans.json';
+import { industryLabel } from '../lib/stories.mjs';
+// columns: optional list of keys to show, so pages with different jobs show different facts.
+// shortPrice: show only the lowest published monthly amount instead of the full plan list.
+const { vendors, industry = '', caption = 'Blank means not verified. Open a vendor for sources and the date we checked.', columns = null, shortPrice = false } = Astro.props;
 const spotlightLink = (v) => (/^https:\/\//.test(v.spotlight?.href || '') ? v.spotlight.href : '');
-const cols = [
+const allCols = [
   ['starting_price', 'Starting price'],
   ['billing_model', 'Billing'],
   ['free_trial', 'Trial'],
   ['human_handoff', 'Human handoff'],
   ['hipaa_baa', 'HIPAA privacy agreement (BAA)'],
   ['integrations', 'Integrations'],
+  ['industries', 'Built for'],
 ];
+const cols = (columns || allCols.slice(0, 6).map(([k]) => k)).map((k) => allCols.find(([key]) => key === k)).filter(Boolean);
+const hasPrice = cols.some(([k]) => k === 'starting_price');
+const moreCols = cols.filter(([k]) => k !== 'starting_price');
+const SHORT = { billing_model: 'billing', free_trial: 'trial', human_handoff: 'handoff', hipaa_baa: 'HIPAA', integrations: 'integrations', industries: 'industries' };
+const moreLabel = columns
+  ? moreCols.map(([k]) => SHORT[k]).join(', ').replace(/, ([^,]*)$/, ' and $1').replace(/^./, (c) => c.toUpperCase())
+  : 'Billing, trial, handoff, HIPAA and integrations';
+// Short price uses the same rule as the budget pages: only a monthly plan printed on the
+// company's own site shows as "From $X/mo"; a third-party figure is never shown as a price.
+const shortText = (v) => {
+  const st = priceStatus(v, pricePlans);
+  if (st.kind === KIND.monthly && st.display) return `From ${st.display}`;
+  if (st.kind === KIND.notPublished) return v.starting_price ? 'Not published on its site' : '';
+  return v.starting_price ? 'See plans' : '';
+};
+const cellText = (v, key) => key === 'industries' ? (v.industries || []).map(industryLabel).join(', ') : v[key];
 ---
 <div class="tablewrap vt-table" tabindex="0" aria-labelledby="vendor-compare-caption">
   <table class="compare">
@@ -39,7 +61,7 @@ const cols = [
             )}
           </th>
           {cols.map(([key, label]) => (
-            <td data-label={label} class={key !== 'starting_price' && String(v[key] || '').length <= 48 ? 'kv' : undefined}>{key === 'starting_price' ? <PricePlans vendor={v} meta size="sm" /> : (v[key] || <span class="missing">Not verified</span>)}</td>
+            <td data-label={label} class={key !== 'starting_price' && String(cellText(v, key) || '').length <= 48 ? 'kv' : undefined}>{key === 'starting_price' ? (shortPrice ? (shortText(v) ? <a href={`/vendors/${v.slug}/`}>{shortText(v)}</a> : <span class="missing">Not verified</span>) : <PricePlans vendor={v} meta size="sm" />) : (cellText(v, key) || <span class="missing">Not verified</span>)}</td>
           ))}
         </tr>
       ))}
@@ -58,15 +80,19 @@ const cols = [
           {offlineLabel(v) && <span class="badge badge-warn">{offlineLabel(v)}</span>}
         </div>
         {industry && sponsoredLabel(v, industry) && v.spotlight.line && <p class="spotlight-line">{v.spotlight.line}</p>}
-        <PricePlans vendor={v} meta tags={!industry} size="sm" max={3} />
+        {hasPrice && (shortPrice
+          ? <p class="vt-short-price"><strong>{shortText(v) || 'Price not verified'}</strong></p>
+          : <PricePlans vendor={v} meta tags={!industry} size="sm" max={3} />)}
+        {moreCols.length > 0 && (
         <details class="vt-more">
-          <summary>Billing, trial, handoff, HIPAA and integrations</summary>
+          <summary>{moreLabel}</summary>
           <dl class="vt-dl">
-            {cols.slice(1).map(([key, label]) => (
-              <div><dt>{label}</dt><dd>{v[key] || <span class="missing">Not verified</span>}</dd></div>
+            {moreCols.map(([key, label]) => (
+              <div><dt>{label}</dt><dd>{cellText(v, key) || <span class="missing">Not verified</span>}</dd></div>
             ))}
           </dl>
         </details>
+        )}
         <p class="price-card-more">
           <a href={`/vendors/${v.slug}/`}>See details<span class="vh"> for {v.name}</span><span class="arrow" aria-hidden="true"> →</span></a>
           {(spotlightLink(v) && industry && sponsoredLabel(v, industry))

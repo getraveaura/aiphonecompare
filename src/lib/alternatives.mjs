@@ -234,6 +234,38 @@ export function buildBudget(amount, list = VENDORS, plans = PLANS) {
       a: 'No. It is sorted by published starting price, lowest first, with ties in alphabetical order. A sponsored listing is labeled and keeps its place.',
     },
   ];
+  // Each budget page leads with its own price band, so the three pages do not
+  // repeat the same cards. Cheaper plans are linked by name only.
+  const prev = BUDGETS.filter((b) => b < amount).at(-1) || 0;
+  const band = prev ? listed.filter((r) => r.status.amount > prev) : listed;
+  const cheaper = prev ? listed.filter((r) => r.status.amount <= prev) : [];
+  const bandAddons = prev ? addons.filter((r) => r.status.amount > prev) : addons;
+  const bandNotCounted = prev ? notCounted.filter((r) => r.status.amount > prev) : notCounted;
+  const bandLabel = prev ? `${money(prev + 0.01).replace('.01', '')} to ${money(amount)}` : `${money(amount)} or less`;
+  const trialCount = band.filter((r) => { const t = String(r.vendor.free_trial || ''); return /free|trial|\b\d+\s*days?\b/i.test(t) && !/^no\b/i.test(t.trim()); }).length;
+  const perMinute = band.filter((r) => /minute/i.test(r.vendor.billing_model || '')).length;
+  const perCall = band.filter((r) => /\bcalls?\b/i.test(r.vendor.billing_model || '') && !/minute/i.test(r.vendor.billing_model || '')).length;
+  const buys = band.length ? [
+    `${plural(band.length, 'service')} ${band.length === 1 ? 'starts' : 'start'} ${prev ? `above ${money(prev)} and at or under ${money(amount)}` : `at or under ${money(amount)}`} a month${band[0] ? `, from ${band[0].status.display} (${band[0].vendor.name})` : ''}${band.length > 1 ? ` to ${band.at(-1).status.display} (${band.at(-1).vendor.name})` : ''}.`,
+    `By each listing's billing note, ${perMinute} of them charge mainly by the minute and ${perCall} by the call.`,
+    `${trialCount} of them list a free trial, free calls or a free period.`,
+  ] : [];
+  if (prev) {
+    faqs.splice(1, faqs.length - 1,
+      {
+        q: `What does a ${bandLabel} plan buy that a cheaper one does not?`,
+        a: band.length ? `${buys.join(' ')} Open each card to see how many calls or minutes the starting plan includes; that is usually what the extra money buys.` : `No service in this directory starts between ${money(prev)} and ${money(amount)} a month.`,
+      },
+      {
+        q: `Are the plans under ${money(prev)} on this page too?`,
+        a: `Yes, they count toward the ${listed.length} services at or under ${cap}, but their cards are on the under-${money(prev)} page, so this page can focus on the ${bandLabel} band.`,
+      },
+      {
+        q: `Is the under-${money(amount)} list ranked or paid?`,
+        a: `No. It is sorted by the published starting price, lowest first, with ties in alphabetical order. A sponsored listing is labeled and keeps its place.`,
+      },
+    );
+  }
   const others = BUDGETS.filter((b) => b !== amount).map((b) => ({ href: budgetPath(b), label: `Under ${money(b)}/mo` }));
   const referral = [...listed, ...addons].some((r) => outboundLink(r.vendor)?.isReferral);
   return {
@@ -243,6 +275,13 @@ export function buildBudget(amount, list = VENDORS, plans = PLANS) {
     listed,
     addons,
     notCounted,
+    prev,
+    band,
+    cheaper,
+    bandAddons,
+    bandNotCounted,
+    bandLabel,
+    buys,
     noPrice,
     lowest,
     latest,

@@ -130,9 +130,10 @@ const jsonld = {
       {['dental', 'legal', 'medical'].includes(key) && <p><a href="/california-ai-phone-rules-2027/">California's 2027 AI phone rules</a> discuss health and law practices. This is not legal advice.</p>}
     </section>
     <section>
-      <h2 class="section-title">Comparison table</h2>
+      <h2 class="section-title">Set-up comparison</h2>
+      <p>This table is about setting a service up: who can pass a call to a person, what software it connects to, and what it says about patient or client privacy. The starting amount links to each listing. {bestGuide ? <>Full plan prices, billing and free trials are on the <a href={bestGuide.href}>{industryLabel(key).toLowerCase()} buying guide</a>.</> : <>Full plan prices are on the <a href="/pricing/">pricing page</a>.</>}</p>
       {hasReferral && <p class="note referral-note">{REFERRAL_NOTE} A Visit link is that referral link.</p>}
-      <VendorTable vendors={vendors} industry={key}/>
+      <VendorTable vendors={vendors} industry={key} columns={['starting_price', 'human_handoff', 'hipaa_baa', 'integrations']} shortPrice caption="Set-up facts as each vendor publishes them. Blank means not verified. Open a vendor for sources and the date we checked."/>
     </section>
     {relatedStories.length > 0 && (
       <section aria-labelledby="real-stories">

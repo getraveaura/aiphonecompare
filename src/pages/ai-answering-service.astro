@@ -25,6 +25,8 @@ const faqs = [
   { q: 'Do you rank these services?', a: 'No. The table sorts by the lowest monthly dollar amount written in each listing. That is not a quality score. Sponsored listings are labeled, and payment does not change the price text.' },
   { q: 'Where are prices checked?', a: 'Each price is copied from the vendor site or from a cited source, and the vendor page shows the date we checked it. A blank price means we have not verified one.' },
 ];
+const handoff = data.filter((x) => String(x.human_handoff || '').trim()).length;
+const connects = data.filter((x) => String(x.integrations || '').trim()).length;
 const latest = latestChecked(data);
 const latestLabel = latest ? formatDate(latest) : '';
 const title = 'AI answering service comparison';
@@ -39,7 +41,7 @@ const jsonld = {
     { '@type': 'FAQPage', mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
   ],
 };
-const caption = 'Sorted by the lowest monthly dollar amount written in each listing. Per-minute rates are not converted into a monthly price. Not verified means no starting price was published. This is not a quality ranking.';
+const caption = 'Handoff and software connections, quoted from each listing. Sorted by the lowest monthly dollar amount written in each listing. Per-minute rates are not converted into a monthly price. Not verified means no starting price was published. This is not a quality ranking.';
 ---
 <Base title={title} description={description} jsonld={jsonld}>
   <header class="page-intro">
@@ -65,9 +67,19 @@ const caption = 'Sorted by the lowest monthly dollar amount written in each list
     </div>
   </header>
   <div class="wrap stack">
+    <section class="guide" aria-labelledby="on-a-call">
+      <h2 id="on-a-call">What happens when it answers</h2>
+      <ul>
+        <li><strong>It picks up:</strong> software answers every inbound call, day or night, so nobody hears voicemail.</li>
+        <li><strong>It handles the ask:</strong> it takes a message and, on some products, books the job or answers common questions.</li>
+        <li><strong>It hands off:</strong> {handoff} of the {data.length} listings say how a call reaches a real person. The table quotes each one.</li>
+        <li><strong>It writes it down:</strong> {connects} listings name the calendars or business software the call notes go into.</li>
+      </ul>
+      <p>Plan prices are on the <a href="/pricing/">pricing page</a>. This page is about what the service does once a caller is on the line.</p>
+    </section>
     <section aria-labelledby="compare-heading">
       <h2 id="compare-heading" class="section-title">Comparison table</h2>
-      <VendorTable vendors={vendors} caption={caption}/>
+      <VendorTable vendors={vendors} caption={caption} columns={['starting_price', 'human_handoff', 'integrations']} shortPrice/>
       <p class="good-to-know"><strong>Good to know:</strong> recording a call has rules that differ by state. See <a href="/call-recording-consent-by-state/">call recording consent by state</a> (not legal advice). <a href="/cost/billing-models/">Answering service pricing by billing model</a>.</p>
     </section>
     <AuditCta />
