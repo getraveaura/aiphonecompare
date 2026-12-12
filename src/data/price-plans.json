@@ -199,12 +199,12 @@
         {
           "name": "Professional",
           "price": "$399/mo",
-          "includes": "Phone system and call insights. Aimee voice is not on this plan"
+          "includes": "Phone system, AI call transcription and call insights. No Aimee voice assistant on this plan"
         },
         {
           "name": "Premium",
           "price": "$699/mo",
-          "includes": "Aimee voice, text, and chat"
+          "includes": "Adds the Aimee voice assistant, text and chat"
         }
       ],
       "note": "Enterprise is custom."

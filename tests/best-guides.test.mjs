@@ -152,7 +152,7 @@ test('the multilingual page keeps one URL and uses only the 5 December 2026 answ
   assert.equal(page.h1, 'Multilingual and Spanish AI receptionist pricing');
   assert.equal(page.title, 'Multilingual & Spanish AI prices compared');
   assert.ok((`${page.title} | aiphonecompare`).length <= 60);
-  assert.equal(page.date, '2026-12-07');
+  assert.equal(page.date, '2026-12-12');
   assert.equal(page.faqs.length, 6);
   assert.ok(page.faqs.every((item) => words(item.a) >= 40 && words(item.a) <= 60), page.faqs.map((item) => words(item.a)).join(','));
   assert.match(page.answer, /\$29/);
