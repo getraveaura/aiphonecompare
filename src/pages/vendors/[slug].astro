@@ -301,7 +301,7 @@ const jsonld = {
                 <div><dt>Before</dt><dd>{change.before}</dd></div>
                 <div><dt>After</dt><dd>{change.after}</dd></div>
               </dl>
-              <p class="story-meta">Source: {change.sources.map((source, i) => <>{i ? '; ' : ''}<a href={source.url} rel="nofollow noopener">{source.title}</a> ({source.publisher}, <time datetime={source.date}>{formatDate(source.date)}</time>)</>)}</p>
+              <p><small>Source: {change.sources.map((source, i) => <>{i ? '; ' : ''}<a href={source.url} rel="nofollow noopener">{source.title}</a> ({source.publisher}, <time datetime={source.date}>{formatDate(source.date)}</time>)</>)}</small></p>
             </div>
           ) : (
             <p>
