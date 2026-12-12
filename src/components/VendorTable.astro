@@ -4,7 +4,8 @@ import { outboundLink } from '../lib/outbound.mjs';
 import PricePlans from './PricePlans.astro';
 import VendorMark from './VendorMark.astro';
 import { offlineLabel } from '../lib/site-status.mjs';
-import { lowestMonthly } from '../lib/price.mjs';
+import { KIND, priceStatus } from '../lib/starting-price.mjs';
+import pricePlans from '../data/price-plans.json';
 import { industryLabel } from '../lib/stories.mjs';
 // columns: optional list of keys to show, so pages with different jobs show different facts.
 // shortPrice: show only the lowest published monthly amount instead of the full plan list.
@@ -26,7 +27,14 @@ const SHORT = { billing_model: 'billing', free_trial: 'trial', human_handoff: 'h
 const moreLabel = columns
   ? moreCols.map(([k]) => SHORT[k]).join(', ').replace(/, ([^,]*)$/, ' and $1').replace(/^./, (c) => c.toUpperCase())
   : 'Billing, trial, handoff, HIPAA and integrations';
-const shortText = (v) => { const n = lowestMonthly(v.starting_price); return n != null ? `From ${n}/mo` : (v.starting_price ? 'See plans' : ''); };
+// Short price uses the same rule as the budget pages: only a monthly plan printed on the
+// company's own site shows as "From $X/mo"; a third-party figure is never shown as a price.
+const shortText = (v) => {
+  const st = priceStatus(v, pricePlans);
+  if (st.kind === KIND.monthly && st.display) return `From ${st.display}`;
+  if (st.kind === KIND.notPublished) return v.starting_price ? 'Not published on its site' : '';
+  return v.starting_price ? 'See plans' : '';
+};
 const cellText = (v, key) => key === 'industries' ? (v.industries || []).map(industryLabel).join(', ') : v[key];
 ---
 <div class="tablewrap vt-table" tabindex="0" aria-labelledby="vendor-compare-caption">
