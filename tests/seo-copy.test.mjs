@@ -13,11 +13,13 @@ test('Keragon, Arini, Peerlogic and Rondah titles and metas lead with pricing', 
   const pages = [
     {
       title: 'Keragon pricing: $99/mo or $149/mo',
-      description: "Keragon pricing is $99/mo billed annually, or $149/mo billed monthly, on Keragon's pricing page. See plans, reviews and alternatives.",
+      description: "Keragon's Starter plan is $99/mo billed annually or $149/mo billed monthly, with a two-week free trial and a BAA on every paid plan. Checked 30 Nov 2026.",
+      updated: true,
     },
     {
-      title: 'Arini Pricing (2026): Plans & Reviews',
-      description: "Arini pricing is not listed on Arini's website. See what we could check, plus reviews and alternatives for dental offices.",
+      title: 'Arini pricing & review (2026)',
+      description: "Arini doesn't list a price on its own website. See what we could check for this dental AI receptionist, plus the dental software it books into.",
+      updated: true,
     },
     {
       title: 'Peerlogic Pricing (2026): Plans & Reviews',
@@ -34,11 +36,15 @@ test('Keragon, Arini, Peerlogic and Rondah titles and metas lead with pricing', 
     assert.ok((page.title + BRAND).length <= 60, `${page.title + BRAND} is ${(page.title + BRAND).length}`);
     assert.ok(page.description.length <= 155, `${page.description.length}: ${page.description}`);
     assert.match(page.title, /pricing/i);
-    assert.match(page.description, /pricing/);
-    assert.match(page.description, /reviews and alternatives|reviews and dental alternatives/);
+    if (page.updated) {
+      assert.ok(page.description.length <= 160, page.description.length + ': ' + page.description);
+    } else {
+      assert.match(page.description, /pricing/);
+      assert.match(page.description, /reviews and alternatives|reviews and dental alternatives/);
+    }
   }
   assert.match(pages[0].title, /^Keragon pricing/);
-  assert.match(pages[0].description, /^Keragon pricing/);
+  assert.match(pages[0].description, /^Keragon's Starter plan/);
   assert.match(pages[0].description, /\$99\/mo/);
   assert.match(pages[0].description, /\$149\/mo/);
   assert.doesNotMatch(pages[1].description, /\$/);

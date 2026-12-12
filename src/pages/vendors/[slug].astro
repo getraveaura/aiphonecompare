@@ -86,11 +86,11 @@ const summarySources = sourceLinks(v.sources, 3);
 const seoCopy = {
   keragon: {
     title: 'Keragon pricing: $99/mo or $149/mo',
-    description: "Keragon pricing is $99/mo billed annually, or $149/mo billed monthly, on Keragon's pricing page. See plans, reviews and alternatives.",
+    description: "Keragon's Starter plan is $99/mo billed annually or $149/mo billed monthly, with a two-week free trial and a BAA on every paid plan. Checked 30 Nov 2026.",
   },
   arini: {
-    title: 'Arini Pricing (2026): Plans & Reviews',
-    description: "Arini pricing is not listed on Arini's website. See what we could check, plus reviews and alternatives for dental offices.",
+    title: 'Arini pricing & review (2026)',
+    description: "Arini doesn't list a price on its own website. See what we could check for this dental AI receptionist, plus the dental software it books into.",
   },
   peerlogic: {
     title: 'Peerlogic Pricing (2026): Plans & Reviews',
@@ -146,6 +146,8 @@ const webPage = {
 if (modified) webPage.dateModified = modified;
 const pageYear = (v.last_checked || '').slice(0, 4);
 const pageTitle = seo?.title || `${v.name} pricing & review${pageYear ? ` (${pageYear})` : ''}`;
+// Keragon and Arini share cards use the full page title, including " | aiphonecompare".
+const socialTitleMatchesPage = v.slug === 'keragon' || v.slug === 'arini';
 const datasetId = new URL('/data/#dataset', Astro.site).href;
 const jsonld = {
   '@context': 'https://schema.org',
@@ -171,7 +173,7 @@ const jsonld = {
 };
 
 ---
-<Base title={pageTitle} description={description} jsonld={jsonld} modified={modified}>
+<Base title={pageTitle} description={description} jsonld={jsonld} modified={modified} socialTitleMatchesPage={socialTitleMatchesPage}>
   <header class="page-intro">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
