@@ -5,6 +5,7 @@
 import Faq from './Faq.astro';
 import PricePlans from './PricePlans.astro';
 import { formatDate } from '../lib/stories.mjs';
+import { isMergedChange, changePath } from '../lib/price-changes.mjs';
 import { AUDIT_PATH, showAuditLinks } from '../lib/audit.mjs';
 const { vendor: v, profile: p, priceChanges = [], checked = '' } = Astro.props;
 const host = (href) => { try { const u = new URL(href); return u.hostname.replace(/^www\./, '') + (u.pathname === '/' ? '' : u.pathname.replace(/\/$/, '')); } catch { return href; } };
@@ -55,7 +56,18 @@ const source = p.plans?.source || v.sources?.[0] || '';
   <p>{p.historyNote}</p>
   {priceChanges.length > 0 && (
     <ul class="vp-list">
-      {priceChanges.map((change) => <li><a href={'/price-changes/' + change.id + '/'}>Logged {formatDate(change.observed)}</a></li>)}
+      {[...priceChanges].sort((a, b) => b.observed.localeCompare(a.observed)).map((change) => isMergedChange(change) ? (
+        <li class="price-history-item" id={change.id}>
+          <strong><time datetime={change.observed}>{formatDate(change.observed)}</time>.</strong> {change.summary}
+          <dl class="record">
+            <div><dt>Before</dt><dd>{change.before}</dd></div>
+            <div><dt>After</dt><dd>{change.after}</dd></div>
+          </dl>
+          <p class="story-meta">Source: {change.sources.map((source, i) => <>{i ? '; ' : ''}<a href={source.url} rel="nofollow noopener">{source.title}</a> ({source.publisher}, <time datetime={source.date}>{formatDate(source.date)}</time>)</>)}</p>
+        </li>
+      ) : (
+        <li><a href={changePath(change)}>Logged {formatDate(change.observed)}</a></li>
+      ))}
     </ul>
   )}
 </section>

@@ -1,4 +1,4 @@
-import { priceChangeHeadline } from './price-changes.mjs';
+import { changePath, priceChangeHeadline } from './price-changes.mjs';
 
 function esc(value) {
   return String(value ?? '').replace(/[&<>'"]/g, (char) => ({
@@ -13,7 +13,7 @@ function esc(value) {
 export function priceFeedItems(changes, site) {
   return (changes.changes || []).map((change) => ({
     title: priceChangeHeadline(change) || `${change.vendorSlug} price change`,
-    link: `${site}/price-changes/${change.id}/`,
+    link: `${site}${changePath(change)}`,
     date: change.observed,
     description: change.summary,
     category: 'Price change',

@@ -1,6 +1,30 @@
 import { firstSentence } from './schema.mjs';
 import { changesNewestFirst } from './price-index.mjs';
 
+// Short price-change notes folded into their vendor page's "Price history"
+// section (Dec 2026 thin-page clean-up). The old /price-changes/<id>/ URL
+// forwards to /vendors/<slug>/#<id>, the same way /teardown/ forwards.
+export const MERGED_CHANGES = new Set([
+  'oncrew-business-plan-name',
+  'oncrew-minutes-and-overage-rates',
+  'oncrew-per-call-to-per-minute',
+  'smith-ai-basic-plan-50',
+  'smith-ai-pro-monthly-totals-printed',
+  'upfirst-extra-call-rate',
+  'rondah-ai-single-location-price',
+  'viva-ai-unlimited-plan-added',
+  'jobber-ai-receptionist-addon-99',
+]);
+
+export function isMergedChange(change) {
+  return MERGED_CHANGES.has(change?.id);
+}
+
+// Where a logged change lives on the site: its own page, or its vendor page.
+export function changePath(change) {
+  return isMergedChange(change) ? `/vendors/${change.vendorSlug}/#${change.id}` : `/price-changes/${change.id}/`;
+}
+
 // Headline is the first sentence of the logged summary. Never invent wording.
 export function priceChangeHeadline(change) {
   return firstSentence(change?.summary || '');

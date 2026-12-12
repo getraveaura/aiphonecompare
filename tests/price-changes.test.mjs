@@ -7,6 +7,19 @@ import {
   priceChangeHeadline, summaryRest, mondayOf, sundayOf, weekRangeLabel, changesByWeek,
 } from '../src/lib/price-changes.mjs';
 import { renderPriceFeed } from '../src/lib/feed.mjs';
+import { MERGED_CHANGES, changePath } from '../src/lib/price-changes.mjs';
+
+test('merged price-change notes point at their vendor page and keep a forwarding stub', () => {
+  assert.equal(MERGED_CHANGES.size, 9);
+  const log = JSON.parse(fs.readFileSync('src/data/price-changes.json', 'utf8'));
+  for (const id of MERGED_CHANGES) {
+    const change = log.changes.find((c) => c.id === id);
+    assert.ok(change, id);
+    assert.equal(changePath(change), `/vendors/${change.vendorSlug}/#${id}`);
+  }
+  const other = log.changes.find((c) => !MERGED_CHANGES.has(c.id));
+  assert.equal(changePath(other), `/price-changes/${other.id}/`);
+});
 
 const log = JSON.parse(fs.readFileSync('src/data/price-changes.json', 'utf8'));
 
@@ -91,7 +104,7 @@ test('the price-change RSS feed lists each logged change with its summary', () =
   assert.match(xml, /<title>aiphonecompare price changes<\/title>/);
   assert.match(xml, /<link>https:\/\/aiphonecompare\.com\/price-changes\/<\/link>/);
   for (const change of log.changes) {
-    assert.match(xml, new RegExp(`<link>https://aiphonecompare\\.com/price-changes/${change.id}/</link>`));
+    assert.ok(xml.includes(`<link>https://aiphonecompare.com${changePath(change)}</link>`));
     assert.ok(xml.includes(`<title>${escXml(priceChangeHeadline(change))}</title>`));
     assert.ok(xml.includes(escXml(change.summary.slice(0, 40))));
   }

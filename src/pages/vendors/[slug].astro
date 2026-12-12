@@ -14,6 +14,7 @@ import models from '../../data/cost-models.json';
 import data from '../../data/vendors.json';
 import stories from '../../data/stories.json';
 import priceLog from '../../data/price-changes.json';
+import { isMergedChange, changePath } from '../../lib/price-changes.mjs';
 import { catchGroups, formatDate, storiesForVendor } from '../../lib/stories.mjs';
 import { linksForVendor } from '../../lib/landings.mjs';
 import { bestGuidesForVendor } from '../../lib/best-guides.mjs';
@@ -292,10 +293,19 @@ const jsonld = {
           <p>On Saturday night, 5 December 2026, we called this public line and wrote down what happened. <a href={`/demo-call-test/#${laterCall.id}`}>Read that call</a>.</p>
         )}
         <section aria-labelledby="price-changes-heading">
-          <h2 id="price-changes-heading" class="section-title">Price changes</h2>
-          {priceChanges.length ? priceChanges.map((change) => (
+          <h2 id="price-changes-heading" class="section-title">{priceChanges.some(isMergedChange) ? 'Price history' : 'Price changes'}</h2>
+          {priceChanges.length ? [...priceChanges].sort((a, b) => b.observed.localeCompare(a.observed)).map((change) => isMergedChange(change) ? (
+            <div class="price-history-item" id={change.id}>
+              <p><strong><time datetime={change.observed}>{formatDate(change.observed)}</time>.</strong> {change.summary}</p>
+              <dl class="record">
+                <div><dt>Before</dt><dd>{change.before}</dd></div>
+                <div><dt>After</dt><dd>{change.after}</dd></div>
+              </dl>
+              <p class="story-meta">Source: {change.sources.map((source, i) => <>{i ? '; ' : ''}<a href={source.url} rel="nofollow noopener">{source.title}</a> ({source.publisher}, <time datetime={source.date}>{formatDate(source.date)}</time>)</>)}</p>
+            </div>
+          ) : (
             <p>
-              <a href={`/price-changes/${change.id}/`}>Logged {formatDate(change.observed)}</a>. {change.summary}
+              <a href={changePath(change)}>Logged {formatDate(change.observed)}</a>. {change.summary}
             </p>
           )) : (
             <p>No price change is logged for {v.name}. Tracking started <time datetime={priceLog.trackingStarted}>{formatDate(priceLog.trackingStarted)}</time>. <a href="/price-changes/">Price change log</a>.</p>

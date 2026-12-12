@@ -1,4 +1,5 @@
 ---
+import { changePath } from '../lib/price-changes.mjs';
 import GridCta from '../components/GridCta.astro';
 import { homePicks } from '../lib/home-picks.mjs';
 import pricePlans from '../data/price-plans.json';
@@ -40,7 +41,7 @@ const latestItems = [...freshStories.map((story) => ({
   date: sourceDate(story),
   kind: 'Story',
 })), ...freshPrices.map((change) => ({
-  href: `/price-changes/${change.id}/`,
+  href: changePath(change),
   label: change.title,
   date: change.observed,
   kind: 'Price change',
