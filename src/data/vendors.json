@@ -1598,5 +1598,32 @@
       "result": "confirmed",
       "note": "Read on ai-receptionist.com/pricing on 7 December 2026. Essential is $14 a month for 75 voice minutes, Starter $39 for 200, Solopreneur $99 for 350, and Business $199 for 1,000. Each plan prints extra minutes at $0.25 a minute."
     }
+  },
+  {
+    "slug": "merrows",
+    "name": "Merrows",
+    "website": "https://merrows.ai",
+    "starting_price": "Starter $99/mo or $79/mo billed annually, 250 credits, then 45¢ a credit; Growth $399/mo or $319/mo billed annually, 1,200 credits, then 38¢ a credit; Scale $999/mo or $799/mo billed annually, 3,500 credits, then 32¢ a credit; phone needs a paid plan plus Voice +$49/mo or Phone line (voice and SMS) +$69/mo; Free plan is $0 for 100 web chat or email conversations a month (chat and email only)",
+    "billing_model": "Monthly plan with a pool of credits, then a per-credit rate. Phone and SMS are optional monthly channel fees on paid plans",
+    "free_trial": "Free plan with 100 web chat or email conversations a month, no card. Every paid plan starts with a 14-day free trial. Adding a local number for voice or SMS asks for a card at signup, and the add-on fee starts after the trial ends",
+    "human_handoff": "The homepage says Merrows transfers the call or opens a helpdesk ticket with full context when a customer asks for a person. If nobody on staff can pick up a live call transfer, it sends the summary by email or ticket",
+    "hipaa_baa": "",
+    "integrations": "The integrations page lists Square, Toast, Shopify, Recharge, TikTok Shop, Redo, Judge.me, Shopmonkey, Tekmetric, Mindbody, the Gladly, Gorgias, Kustomer, Zammad, Zendesk and Zoho Desk helpdesks, and chat embeds for WordPress, Wix, Squarespace and Webflow",
+    "industries": [
+      "auto"
+    ],
+    "notes": "One AI rep answers phone, web chat, SMS and email. Credits: a resolved or warmly handed-off web chat or email uses 1 credit, an SMS thread uses 2, and a phone call uses 3 credits per started 10-minute block. Quick hang-ups and errors use 0 credits. Website chat and email are included on every plan; the Free plan is chat and email only and pauses at 100 conversations. SMS alone is +$29/mo. The Free plan covers web chat and email only, not phone, so the listing starts with the paid plans. Channel add-ons bill monthly even on an annual plan. Annual billing takes 20 percent off the plan price. No setup fee. Reload packs: 100 credits for $39, 300 for $99, 1,000 for $290. Enterprise is quoted. The pricing page title says phone from $148, which is Starter at $99 plus the $49 Voice add-on. The homepage says it answers in 13 customer languages. Merrows' own site lists restaurants, ecommerce and retail, and automotive.",
+    "sponsored": false,
+    "sources": [
+      "https://www.merrows.ai/en/pricing",
+      "https://www.merrows.ai/",
+      "https://www.merrows.ai/en/integrations"
+    ],
+    "last_checked": "2026-12-12",
+    "price_check": {
+      "date": "2026-12-12",
+      "result": "confirmed",
+      "note": "Read on merrows.ai/en/pricing on 12 December 2026. Free is $0 for 100 web chat or email conversations. Starter is $99 a month or $79 a month billed annually for 250 credits, then 45 cents a credit. Growth is $399 or $319 billed annually for 1,200 credits, then 38 cents. Scale is $999 or $799 billed annually for 3,500 credits, then 32 cents. Voice is +$49 a month, SMS +$29 a month, and the Phone line with voice and SMS is +$69 a month. Phone calls use 3 credits per started 10-minute block. Every paid plan has a 14-day free trial."
+    }
   }
 ]

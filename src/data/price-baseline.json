@@ -393,6 +393,13 @@
       "starting_price": "Essential $14/mo for 75 voice minutes ($140/year); Starter $39/mo for 200 voice minutes ($399/year); Solopreneur $99/mo for 350 voice minutes ($999/year); Business $199/mo for 1,000 voice minutes ($1,999/year); extra minutes $0.25/min",
       "last_checked": "2026-12-07",
       "source": "https://ai-receptionist.com/pricing"
+    },
+    {
+      "slug": "merrows",
+      "name": "Merrows",
+      "starting_price": "Starter $99/mo or $79/mo billed annually, 250 credits, then 45¢ a credit; Growth $399/mo or $319/mo billed annually, 1,200 credits, then 38¢ a credit; Scale $999/mo or $799/mo billed annually, 3,500 credits, then 32¢ a credit; phone needs a paid plan plus Voice +$49/mo or Phone line (voice and SMS) +$69/mo; Free plan is $0 for 100 web chat or email conversations a month (chat and email only)",
+      "last_checked": "2026-12-12",
+      "source": "https://www.merrows.ai/en/pricing"
     }
   ]
 }
