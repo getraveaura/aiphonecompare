@@ -1,5 +1,6 @@
 ---
-import { CARE_PLANS, DFY_EMAIL, usd } from '../lib/offers.mjs';
+import NotReadyNote from './NotReadyNote.astro';
+import { CARE_PLANS, DFY_EMAIL, CHECKOUT_REL, checkoutHref, usd } from '../lib/offers.mjs';
 
 const email = DFY_EMAIL;
 const mailto = `mailto:${email}?subject=${encodeURIComponent('Care plan question')}`;
@@ -25,7 +26,7 @@ const shared = [
         {shared.map((item) => <li>{item}</li>)}
       </ul>
       <p class="dfy-care-note">Your receptionist bill is still paid directly to the company you chose. We add no markup.</p>
-      <a class="btn btn-primary" href={care.url} data-offer-checkout="care">{`Start Care — ${usd(care.price)}/month`}</a>
+      <a class="btn btn-primary" href={checkoutHref(care.url, Astro.url.pathname, 'care')} rel={CHECKOUT_REL} data-offer-checkout="care">{`Start Care — ${usd(care.price)}/month`}</a>
     </article>
     <article class="dfy-care-card dfy-care-plus">
       <p class="dfy-care-badge">The fuller option</p>
@@ -37,8 +38,9 @@ const shared = [
         <li>An optional 20-minute monthly call</li>
       </ul>
       <p class="dfy-care-note">Same cancel-anytime terms. Vendor fees stay with the vendor.</p>
-      <a class="btn btn-primary" href={plus.url} data-offer-checkout="care_plus">{`Start Care Plus — ${usd(plus.price)}/month`}</a>
+      <a class="btn btn-primary" href={checkoutHref(plus.url, Astro.url.pathname, 'care-plus')} rel={CHECKOUT_REL} data-offer-checkout="care_plus">{`Start Care Plus — ${usd(plus.price)}/month`}</a>
     </article>
   </div>
+  <NotReadyNote source="dfy-care" left />
   <p class="dfy-care-foot">Not included: the vendor's own fees, and any new setup (a second location, a new booking system, or a switch to a different company). Those are quoted separately. The 60-day results guarantee applies only to the one-time setup fee. <a href="/refunds/#care-plan">Refund and cancel terms</a>. Questions? Email <a href={mailto}>{email}</a>.</p>
 </section>

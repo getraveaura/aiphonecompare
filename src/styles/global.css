@@ -1787,3 +1787,7 @@ html { scroll-padding-top: 96px; }
 .demo-call-quirk { margin-top: 12px; border-left: 4px solid var(--pine); }
 .demo-call .note { margin-top: 12px; font-size: 0.9rem; }
 @media (max-width: 800px) { .demo-call-checks { grid-template-columns: 1fr; } }
+
+/* "Not ready to buy yet?" line under a buy button or offer group */
+.not-ready { margin: 0.75rem 0 0; text-align: center; color: var(--muted); font-size: 0.92rem; }
+.not-ready.not-ready-left { text-align: left; }

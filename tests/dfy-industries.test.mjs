@@ -66,8 +66,8 @@ test('industry pages map to the matching done-for-you version', () => {
 
 test('industry page uses the approved offer, guarantee and contact line, with no calendar button', () => {
   assert.match(page, /from '\.\.\/\.\.\/lib\/offers\.mjs'/);
-  assert.match(page, /href=\{founding\.url\}/);
-  assert.match(page, /href=\{standard\.url\}/);
+  assert.match(page, /href=\{checkoutHref\(founding\.url, Astro\.url\.pathname, 'founding'\)\}/);
+  assert.match(page, /href=\{checkoutHref\(standard\.url, Astro\.url\.pathname, 'standard'\)\}/);
   assert.match(page, /dfyServiceJsonld\(/);
   assert.match(page, /'@type': 'FAQPage'/);
   assert.match(page, /<Faq items=\{item\.faqs\}\/>/);

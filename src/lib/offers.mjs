@@ -20,6 +20,26 @@ export const DFY_OFFERS = {
   },
 };
 
+// Stripe buy links: tag each one with the page and offer it sits on, so a checkout in
+// Stripe shows where it came from (Payment Links accept ?client_reference_id=, letters,
+// numbers, "_" and "-" only, up to 200 characters). Opening a Payment Link starts a Stripe
+// checkout, so pages also mark these links rel="nofollow noopener" (CHECKOUT_REL).
+export const CHECKOUT_REL = 'nofollow noopener';
+
+// "/done-for-you/dental/" -> "done-for-you-dental"
+export function pageSlug(pathname) {
+  const slug = String(pathname || '')
+    .replace(/^\/+|\/+$/g, '')
+    .replace(/[^A-Za-z0-9_-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return slug || 'home';
+}
+
+export function checkoutHref(url, pathname, offer) {
+  const ref = `${pageSlug(pathname)}_${String(offer).replace(/[^A-Za-z0-9_-]+/g, '-')}`.slice(0, 200);
+  return `${url}?client_reference_id=${ref}`;
+}
+
 // "$1,500"
 export const usd = (n) => `$${n.toLocaleString('en-US')}`;
 

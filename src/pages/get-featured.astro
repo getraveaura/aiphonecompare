@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import OfferProof from '../components/OfferProof.astro';
 import OtherOffers from '../components/OtherOffers.astro';
 import data from '../data/vendors.json';
-import { SHOW_OFFER_PROOF, SPOTLIGHT } from '../lib/offers.mjs';
+import NotReadyNote from '../components/NotReadyNote.astro';
+import { SHOW_OFFER_PROOF, SPOTLIGHT, CHECKOUT_REL, checkoutHref } from '../lib/offers.mjs';
 import { breadcrumbNode } from '../lib/answers.mjs';
 const pageUrl = new URL('/get-featured/', Astro.site).href;
 const site = new URL('/', Astro.site).href;
@@ -43,14 +44,14 @@ const faqs = [
   ['Can you remove an ad?', 'We may remove an ad that is misleading. If we do, we refund it in full.'],
 ];
 ---
-<Base title="Get featured: the top spot on an industry page for $49" description="You sell an AI phone answering service. For $49, your company shows first on one industry page for 30 days, labeled Sponsored, in front of business owners who are comparing options. No contract." jsonld={jsonld} ogImage="/og/get-featured.png" dock={[[SPOTLIGHT.url, `Buy for $${SPOTLIGHT.price}`], ['#how-it-looks', 'See an example']]}>
+<Base title="Get featured: the top spot on an industry page for $49" description="You sell an AI phone answering service. For $49, your company shows first on one industry page for 30 days, labeled Sponsored, in front of business owners who are comparing options. No contract." jsonld={jsonld} ogImage="/og/get-featured.png" dock={[[checkoutHref(SPOTLIGHT.url, Astro.url.pathname, 'spotlight-dock'), `Buy for $${SPOTLIGHT.price}`], ['#how-it-looks', 'See an example']]}>
   <header class="offer-hero">
     <div class="wrap">
       <p class="eyebrow">For companies that sell AI phone answering</p>
       <h1>Be the first company business owners see when they compare</h1>
       <p class="lead">Your company shows at the top of one industry page, like Dental or Legal, for 30 days. It's clearly labeled Sponsored, so buyers trust it.</p>
       <div class="cta">
-        <a class="btn btn-primary btn-lg" href={SPOTLIGHT.url} data-offer-checkout="spotlight">Get featured for ${SPOTLIGHT.price} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-lg" href={checkoutHref(SPOTLIGHT.url, Astro.url.pathname, 'spotlight')} rel={CHECKOUT_REL} data-offer-checkout="spotlight">Get featured for ${SPOTLIGHT.price} <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-secondary btn-lg" href="#how-it-looks">See how it looks</a>
       </div>
       <ul class="offer-points">
@@ -81,8 +82,9 @@ const faqs = [
           <li>Pay once, no contract</li>
           <li>Doesn't change rankings</li>
         </ul>
-        <a class="btn btn-primary btn-lg btn-block" href={SPOTLIGHT.url} data-offer-checkout="spotlight">Pay $49 for a 30-day industry spotlight</a>
+        <a class="btn btn-primary btn-lg btn-block" href={checkoutHref(SPOTLIGHT.url, Astro.url.pathname, 'spotlight')} rel={CHECKOUT_REL} data-offer-checkout="spotlight">Pay $49 for a 30-day industry spotlight</a>
         <p class="assure"><strong>Full refund</strong> before it goes live, or in the first {SPOTLIGHT.refundDays} days after. <a href="/refunds/">Refund policy</a></p>
+        <NotReadyNote audience="vendor" left />
         <p class="note" style="margin-top:.85rem; font-size:.92rem;">After paying, email <a href="mailto:timothy@aiphonecompare.com?subject=Industry%20spotlight">timothy@aiphonecompare.com</a> with your company name and the industry you want.</p>
       </aside>
     </div>

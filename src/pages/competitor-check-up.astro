@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SHOW_OFFER_PROOF, TEARDOWN } from '../lib/offers.mjs';
+import NotReadyNote from '../components/NotReadyNote.astro';
+import { SHOW_OFFER_PROOF, TEARDOWN, CHECKOUT_REL, checkoutHref } from '../lib/offers.mjs';
 import { breadcrumbNode } from '../lib/answers.mjs';
 import OfferProof from '../components/OfferProof.astro';
 import OtherOffers from '../components/OtherOffers.astro';
@@ -39,7 +40,7 @@ const faqs = [
   ['What if it is not useful?', `Tell us within ${TEARDOWN.refundDays} days and we refund you in full. No questions asked.`],
 ];
 ---
-<Base title="Competitor check-up for AI phone answering companies" description={`You sell an AI phone answering service. See how your prices compare with your rivals, whether ChatGPT and Google recommend you, and 5 clear fixes. $${price}, ready within 24 hours, full refund if it's not useful.`} jsonld={jsonld} ogImage="/og/competitor-check-up.png" dock={[[TEARDOWN.url, `Buy for $${price}`], ['#sample', 'See a sample']]}>
+<Base title="Competitor check-up for AI phone answering companies" description={`You sell an AI phone answering service. See how your prices compare with your rivals, whether ChatGPT and Google recommend you, and 5 clear fixes. $${price}, ready within 24 hours, full refund if it's not useful.`} jsonld={jsonld} ogImage="/og/competitor-check-up.png" dock={[[checkoutHref(TEARDOWN.url, Astro.url.pathname, 'check-up-dock'), `Buy for $${price}`], ['#sample', 'See a sample']]}>
   <div class="dfy-paid" id="td-paid" role="status" hidden>
     <div class="wrap"><strong>Payment received, thank you.</strong> Your intake email from timothy@aiphonecompare.com is on its way; it asks for 3 quick things.</div>
   </div>
@@ -50,7 +51,7 @@ const faqs = [
       <h1>See why customers pick your rivals, and how to win them back</h1>
       <p class="lead">Competitor check-up: a short report that shows how you stack up against 3 to 5 rivals on price, whether ChatGPT and Google recommend you, and 5 clear fixes to win more customers.</p>
       <div class="cta">
-        <a class="btn btn-primary btn-lg td-hero-cta" href={TEARDOWN.url} data-offer-checkout="teardown">Get my check-up for ${price} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-lg td-hero-cta" href={checkoutHref(TEARDOWN.url, Astro.url.pathname, 'check-up')} rel={CHECKOUT_REL} data-offer-checkout="teardown">Get my check-up for ${price} <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-secondary btn-lg" href="#sample">See an example</a>
       </div>
       <ul class="offer-points">
@@ -81,8 +82,9 @@ const faqs = [
         <li><strong>Web page + PDF</strong> you can share with your team.</li>
         <li><strong>Private.</strong> Buying never changes your listing or ranking.</li>
       </ul>
-      <a class="btn btn-primary td-cta" href={TEARDOWN.url} data-offer-checkout="teardown">Get my check-up for ${price}</a>
+      <a class="btn btn-primary td-cta" href={checkoutHref(TEARDOWN.url, Astro.url.pathname, 'check-up')} rel={CHECKOUT_REL} data-offer-checkout="teardown">Get my check-up for ${price}</a>
       <p class="td-refund"><strong>Full refund if it's not useful.</strong> Just tell us within {TEARDOWN.refundDays} days. <a href="/refunds/#competitor-check-up">Refund policy</a></p>
+      <NotReadyNote audience="vendor" left />
       <p class="td-mail">Questions first? Email <a href="mailto:timothy@aiphonecompare.com?subject=Competitor%20check-up">timothy@aiphonecompare.com</a></p>
     </aside>
   </div>

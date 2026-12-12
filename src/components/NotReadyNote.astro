@@ -1,0 +1,14 @@
+---
+// A small "not ready to buy yet?" line under a buy button or offer group, pointing
+// to a free next step. Business owners get the free call coverage check; vendors
+// (the Competitor check-up and Industry spotlight pages) get the free badge.
+import { AUDIT_PATH, showAuditLinks } from '../lib/audit.mjs';
+const { audience = 'business', source = 'not-ready', left = false } = Astro.props;
+const showAudit = audience === 'business' && showAuditLinks();
+---
+{showAudit && (
+  <p class:list={['not-ready', { 'not-ready-left': left }]}>Not ready to buy yet? <a href={AUDIT_PATH} data-audit-link data-offer-cta="audit" data-offer-cta-source={source}>Get a free call coverage check</a>. It's free, with no obligation.</p>
+)}
+{audience === 'vendor' && (
+  <p class:list={['not-ready', { 'not-ready-left': left }]}>Not ready yet? <a href="/badge/">Get the free “Listed on” badge</a> for your site, and come back any time.</p>
+)}
