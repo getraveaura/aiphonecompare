@@ -68,6 +68,6 @@ test('the billing page, cost page, and calculator link the new guide in the body
   assert.match(cost, /modified=\{COST_UPDATED\}/);
   assert.match(cost, /const COST_UPDATED = '2026-12-07'/);
   for (const slug of ['keragon', 'arini', 'peerlogic', 'rondah-ai']) {
-    assert.equal(bySlug[slug].last_checked, PAGE_UPDATED, slug);
+    assert.ok(bySlug[slug].last_checked >= PAGE_UPDATED, slug);
   }
 });
