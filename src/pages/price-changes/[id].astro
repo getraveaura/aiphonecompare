@@ -6,11 +6,13 @@ import vendors from '../../data/vendors.json';
 import { formatDate } from '../../lib/stories.mjs';
 import { priceChangeLead } from '../../lib/schema.mjs';
 import { breadcrumbNode } from '../../lib/answers.mjs';
-import { priceChangeHeadline } from '../../lib/price-changes.mjs';
+import { priceChangeHeadline, isMergedChange, changePath } from '../../lib/price-changes.mjs';
+import RedirectStub from '../../components/RedirectStub.astro';
 export function getStaticPaths() {
   return log.changes.map((change) => ({ params: { id: change.id }, props: { change } }));
 }
 const { change } = Astro.props;
+const merged = isMergedChange(change);
 const vendor = vendors.find((item) => item.slug === change.vendorSlug);
 const name = vendor?.name || change.vendorSlug;
 const headline = priceChangeHeadline(change);
@@ -42,6 +44,7 @@ const jsonld = {
   ],
 };
 ---
+{merged ? <RedirectStub to={changePath(change)} label={`This ${name} price change`} /> : (
 <Base title={title} description={description} jsonld={jsonld}>
   <header class="page-intro">
     <div class="wrap">
@@ -81,3 +84,4 @@ const jsonld = {
     </section>
   </div>
 </Base>
+)}

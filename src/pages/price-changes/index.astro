@@ -1,4 +1,5 @@
 ---
+import { changePath } from '../../lib/price-changes.mjs';
 import Base from '../../layouts/Base.astro';
 import Share from '../../components/Share.astro';
 import log from '../../data/price-changes.json';
@@ -44,7 +45,7 @@ const jsonld = {
         .map(({ change }, position) => ({
           '@type': 'ListItem',
           position: position + 1,
-          url: new URL(`/price-changes/${change.id}/`, Astro.site).href,
+          url: new URL(changePath(change), Astro.site).href,
           name: priceChangeHeadline(change),
         })),
     },
@@ -77,7 +78,7 @@ const jsonld = {
           </h2>
           {week.changes.map((change) => {
             const name = names[change.vendorSlug] || change.vendorSlug;
-            const url = new URL(`/price-changes/${change.id}/`, Astro.site).href;
+            const url = new URL(changePath(change), Astro.site).href;
             const headline = priceChangeHeadline(change);
             const rest = summaryRest(change.summary);
             return (
@@ -86,7 +87,7 @@ const jsonld = {
                   <a href={`/vendors/${change.vendorSlug}/`}>{name}</a>
                   <time datetime={change.observed}>Observed {formatDate(change.observed)}</time>
                 </p>
-                <h3><a href={`/price-changes/${change.id}/`}>{headline}</a></h3>
+                <h3><a href={changePath(change)}>{headline}</a></h3>
                 {rest && <p>{rest}</p>}
                 <ul class="sources">
                   {change.sources.map((source) => (

@@ -1,0 +1,26 @@
+---
+// A moved page. GitHub Pages has no server redirects, so an old URL keeps a tiny
+// page that forwards at once (meta refresh plus script) and names the new URL as
+// canonical, the same way /teardown/ forwards to /competitor-check-up/.
+// noindex keeps the stub itself out of the sitemap and IndexNow payload.
+const { to, label } = Astro.props;
+const target = new URL(to, Astro.site).href;
+const canonical = target.split('#')[0];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{label} has moved</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    <meta http-equiv="refresh" content={`0; url=${to}`} />
+    <script is:inline define:vars={{ to }}>
+      location.replace(to);
+    </script>
+  </head>
+  <body>
+    <p>{label} has moved to <a href={to}>{target}</a>.</p>
+  </body>
+</html>

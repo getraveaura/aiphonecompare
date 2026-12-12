@@ -1,4 +1,5 @@
 ---
+import { changePath } from '../../lib/price-changes.mjs';
 import Base from '../../layouts/Base.astro';
 import Signup from '../../components/Signup.astro';
 import log from '../../data/price-changes.json';
@@ -55,8 +56,8 @@ const jsonld = {
               <a href={`/vendors/${change.vendorSlug}/`}>{name}</a>
               <time datetime={change.observed}>Observed {formatDate(change.observed)}</time>
             </p>
-            <h2><a href={`/price-changes/${change.id}/`}>{change.summary}</a></h2>
-            <p><a href={`/price-changes/${change.id}/`}>Read what changed</a></p>
+            <h2><a href={changePath(change)}>{change.summary}</a></h2>
+            <p><a href={changePath(change)}>Read what changed</a></p>
             <ul class="sources">
               {change.sources.map((source) => (
                 <li>
