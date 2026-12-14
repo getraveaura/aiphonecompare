@@ -251,7 +251,7 @@
       "slug": "jobber-ai-receptionist",
       "name": "Jobber AI Receptionist",
       "starting_price": "Jobber AI Receptionist add-on $99/mo for 100 conversations, then $0.79 each, on Core, Connect, and Grow, on top of a Jobber plan; included on Plus with unlimited conversations",
-      "last_checked": "2026-11-20",
+      "last_checked": "2026-12-14",
       "source": "https://help.getjobber.com/en/articles/receptionistpowered-by-jobber-ai/"
     },
     {
@@ -393,6 +393,20 @@
       "starting_price": "Essential $14/mo for 75 voice minutes ($140/year); Starter $39/mo for 200 voice minutes ($399/year); Solopreneur $99/mo for 350 voice minutes ($999/year); Business $199/mo for 1,000 voice minutes ($1,999/year); extra minutes $0.25/min",
       "last_checked": "2026-12-07",
       "source": "https://ai-receptionist.com/pricing"
+    },
+    {
+      "slug": "merrows",
+      "name": "Merrows",
+      "starting_price": "Starter $99/mo or $79/mo billed annually, 250 credits, then 45¢ a credit; Growth $399/mo or $319/mo billed annually, 1,200 credits, then 38¢ a credit; Scale $999/mo or $799/mo billed annually, 3,500 credits, then 32¢ a credit; phone needs a paid plan plus Voice +$49/mo or Phone line (voice and SMS) +$69/mo; Free plan is $0 for 100 web chat or email conversations a month (chat and email only)",
+      "last_checked": "2026-12-14",
+      "source": "https://www.merrows.ai/en/pricing"
+    },
+    {
+      "slug": "cloudtalk-ai-receptionist",
+      "name": "CloudTalk AI Receptionist",
+      "starting_price": "First 50 minutes free, once. Then 200 minutes for $79/mo billed annually or $99/mo billed monthly; 500 minutes for $159/mo billed annually or $199/mo billed monthly; 1,000 minutes for $239/mo billed annually or $299/mo billed monthly; 2,500 minutes for $559/mo billed annually or $699/mo billed monthly. Extra minutes are $0.50/min, or $0.35/min on the 2,500-minute bundle.",
+      "last_checked": "2026-12-14",
+      "source": "https://www.cloudtalk.io/pricing"
     }
   ]
 }

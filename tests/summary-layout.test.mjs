@@ -6,7 +6,9 @@ import { industrySummary } from '../src/lib/answers.mjs';
 import { lowestMonthly, lowestMonthlyListing } from '../src/lib/price.mjs';
 import { ctaSpan } from '../src/lib/grid.mjs';
 import { matchVendors } from '../src/lib/match.mjs';
+import { getBudgets } from '../src/lib/alternatives.mjs';
 import { siteOffline, offlineLabel } from '../src/lib/site-status.mjs';
+import { cheapestVolumes } from '../src/lib/cheapest-volume.mjs';
 
 const vendors = JSON.parse(readFileSync(new URL('../src/data/vendors.json', import.meta.url)));
 const models = JSON.parse(readFileSync(new URL('../src/data/cost-models.json', import.meta.url)));
@@ -55,6 +57,17 @@ test('PickupBell is kept, labeled offline and left out of match suggestions', ()
   const result = matchVendors(vendors, models, { industry: 'plumbing', mode: 'calls', amount: 150, must: {} });
   const slugs = JSON.stringify(result);
   assert.ok(!slugs.includes('"pickupbell"'));
+  assert.match(pb.site_status.note, /30 November, 7 December, and 14 December 2026/);
+  assert.match(pb.site_status.note, /DEPLOYMENT_PAUSED/);
+  assert.equal(pb.starting_price, '$199/mo, unlimited calls and minutes');
+  for (const page of getBudgets()) {
+    const picks = [...page.listed, ...page.addons].map((row) => row.vendor.slug);
+    assert.ok(!picks.includes('pickupbell'), page.path);
+  }
+  for (const volume of cheapestVolumes(models)) {
+    assert.ok(!volume.ties.some((tie) => tie.slug === 'pickupbell'));
+    assert.ok(!volume.priced.some((row) => row.slug === 'pickupbell'));
+  }
 });
 
 test('Allo trial is 3 days with a card on file, cited to its FAQ', () => {

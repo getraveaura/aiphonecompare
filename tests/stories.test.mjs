@@ -133,7 +133,7 @@ test('the feed lists stories and price changes', () => {
     updated: '2026-11-09',
   });
   assert.match(xml, /<link>https:\/\/aiphonecompare\.com\/stories\/good-guy-plumbing-housecall-pro\/<\/link>/);
-  assert.match(xml, /<link>https:\/\/aiphonecompare\.com\/price-changes\/agentzap-per-call-to-per-minute\/<\/link>/);
+  assert.match(xml, /<link>https:\/\/aiphonecompare\.com\/vendors\/agentzap\/#agentzap-per-call-to-per-minute<\/link>/);
   assert.match(xml, /<lastBuildDate>2026-11-09<\/lastBuildDate>/);
 });
 

@@ -5,6 +5,7 @@ import Share from '../../components/Share.astro';
 import Checklist from '../../components/Checklist.astro';
 import stories from '../../data/stories.json';
 import { caseStudyFields, formatDate, industryHref, industryLabel, NOT_REPORTED } from '../../lib/stories.mjs';
+import { NOINDEX_STORY_SLUGS } from '../../lib/thin-pages.mjs';
 import { breadcrumbNode } from '../../lib/answers.mjs';
 export function getStaticPaths() {
   return stories.map((story) => ({ params: { slug: story.slug }, props: { story } }));
@@ -35,7 +36,7 @@ const jsonld = {
   ],
 };
 ---
-<Base title={story.title} description={description} jsonld={jsonld} modified={story.added || ''}>
+<Base title={story.title} description={description} jsonld={jsonld} modified={story.added || ''} robots={NOINDEX_STORY_SLUGS.has(story.slug) ? 'noindex,follow' : ''}>
   <header class="page-intro">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">

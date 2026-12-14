@@ -1,0 +1,45 @@
+---
+import { CLOUDTALK_ANSWERS, CLOUDTALK_BUNDLES, CLOUDTALK_SOURCES } from '../lib/cloudtalk.mjs';
+const { overage, minutes } = CLOUDTALK_ANSWERS;
+---
+<section aria-labelledby="ct-bundles">
+  <h3 id="ct-bundles">Every bundle, side by side</h3>
+  <p>CloudTalk prices the AI Receptionist by minutes for the whole account, not by person. Pick a bundle, then pay the extra-minute rate for anything over it.</p>
+  <div class="tablewrap">
+    <table class="compare paths">
+      <caption>US dollar prices from <a href={CLOUDTALK_SOURCES.pricing} rel="nofollow noopener">cloudtalk.io/pricing</a>, checked December 14, 2026. Prices are before tax. CloudTalk says the US and Canada add an 11% cost recovery fee.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Minutes a month</th>
+          <th scope="col">Billed annually</th>
+          <th scope="col">Billed monthly</th>
+          <th scope="col">Extra minutes</th>
+          <th scope="col">CloudTalk's cost per minute, monthly billing</th>
+        </tr>
+      </thead>
+      <tbody>
+        {CLOUDTALK_BUNDLES.map((row) => (
+          <tr>
+            <th scope="row">{row.minutes}</th>
+            <td data-label="Billed annually">{row.annual}</td>
+            <td data-label="Billed monthly">{row.monthly}</td>
+            <td data-label="Extra minutes">{row.extra}</td>
+            <td data-label="CloudTalk's cost per minute, monthly billing">{row.rate}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <h3 id="ct-minutes">What counts as a minute</h3>
+  <p>{minutes}</p>
+  <h3 id="ct-over">If you use more than your bundle</h3>
+  <p>{overage}</p>
+  <h3 id="ct-examples">What a month can cost</h3>
+  <p>These examples use the same assumption as our <a href="/cost/calculator/">cost calculator</a>: calls of exactly 3 minutes. They are our arithmetic from the bundle prices above, not a quote. A call that runs a few seconds past 3 minutes counts as 4, so a real bill can be higher. CloudTalk is not in the cost calculator yet, so that page does not show these bills.</p>
+  <ul>
+    <li>50 calls is 150 minutes, which fits the 200-minute bundle: $99 billed monthly, or $79 billed annually.</li>
+    <li>150 calls is 450 minutes, which fits the 500-minute bundle: $199 billed monthly, or $159 billed annually.</li>
+    <li>300 calls is 900 minutes, which fits the 1,000-minute bundle: $299 billed monthly, or $239 billed annually.</li>
+  </ul>
+  <p>The first 50 minutes are free and you can test them before paying. See <a href="/cost/billing-models/">billing models</a> for how bundles differ from per-call plans.</p>
+</section>

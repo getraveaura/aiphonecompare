@@ -1,0 +1,215 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import NextSteps from '../../components/NextSteps.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import { formatDate } from '../../lib/stories.mjs';
+import { money } from '../../lib/starting-price.mjs';
+import { articleNode, breadcrumbNode } from '../../lib/answers.mjs';
+import {
+  STATS_PATH,
+  STATS_TITLE,
+  buildPricingStats,
+  statsCitation,
+  statsDescription,
+  statsFaqs,
+  statsKeyFacts,
+} from '../../lib/pricing-stats.mjs';
+
+const stats = buildPricingStats();
+const title = STATS_TITLE;
+const description = statsDescription(stats);
+const faqs = statsFaqs(stats);
+const citation = statsCitation(stats);
+const facts = statsKeyFacts(stats);
+const pageUrl = new URL(STATS_PATH, Astro.site).href;
+const site = new URL('/', Astro.site).href;
+const asOf = stats.asOf ? formatDate(stats.asOf) : '';
+const answer = facts[0] + (stats.lowest && stats.median != null
+  ? ` ${stats.monthlyComparable} publish a monthly starting price, from ${stats.lowest.status.display} to ${stats.highest.status.display}, with a middle price of ${money(stats.median)}/mo.`
+  : '');
+const figures = [
+  ['Services tracked', String(stats.tracked), 'Every record in the public vendor file.'],
+  ['Publish a price', String(stats.pricedOnOwnSite), 'A dollar amount we read on the company’s own website, with the check marked confirmed or changed.'],
+  ['Monthly starts we can compare', String(stats.monthlyComparable), 'A standalone monthly plan. Add-ons, per-seat prices, and prices with no monthly fee are left out.'],
+  ['Middle monthly start', stats.median != null ? `${money(stats.median)}/mo` : '', 'The lower middle price when the count is even, so the figure is a real published price.'],
+].filter(([, value]) => value);
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: title,
+      url: pageUrl,
+      description,
+      isPartOf: { '@id': `${site}#website` },
+      ...(stats.asOf ? { dateModified: stats.asOf } : {}),
+    },
+    articleNode({
+      url: pageUrl,
+      headline: title,
+      description,
+      modified: stats.asOf,
+      published: stats.asOf,
+      citations: [new URL('/data/vendors.json', Astro.site).href],
+      site,
+      basedOn: new URL('/data/#dataset', Astro.site).href,
+    }),
+    breadcrumbNode([
+      ['Home', site],
+      ['Pricing and cost', new URL('/cost/', Astro.site).href],
+      [title, pageUrl],
+    ]),
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+<Base title={title} description={description} jsonld={jsonld} modified={stats.asOf}>
+  <header class="page-intro">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/cost/">Pricing and cost</a></li>
+          <li><span aria-current="page">Pricing statistics</span></li>
+        </ol>
+      </nav>
+      <h1>AI receptionist pricing statistics</h1>
+      <QuickAnswer text={answer} />
+      {asOf && <p class="byline">Figures counted <time datetime={stats.asOf}>{asOf}</time> from the vendor file. Each price below keeps the date we checked that company’s own page.</p>}
+      <p class="cite-note" data-cite><strong>How to cite this data:</strong> <span class="cite-text">{citation}</span></p>
+    </div>
+  </header>
+  <div class="wrap stack">
+    <section aria-labelledby="figures-h">
+      <h2 id="figures-h" class="section-title">The numbers</h2>
+      <dl class="stats pindex-figures report-figures">
+        {figures.map(([label, value]) => (
+          <div><dt>{label}</dt><dd>{value}</dd></div>
+        ))}
+      </dl>
+      <ul class="lang-list">
+        {figures.map(([label, , how]) => (
+          <li><strong>{label}.</strong> {how}{asOf ? ` As of ${asOf}.` : ''}</li>
+        ))}
+      </ul>
+      {stats.lowest && stats.highest && stats.median != null && (
+        <p>
+          Published monthly starting prices run from {stats.lowest.status.display} (<a href={`/vendors/${stats.lowest.vendor.slug}/`}>{stats.lowest.vendor.name}</a>, checked {formatDate(stats.lowest.vendor.last_checked)}) to {stats.highest.status.display} (<a href={`/vendors/${stats.highest.vendor.slug}/`}>{stats.highest.vendor.name}</a>, checked {formatDate(stats.highest.vendor.last_checked)}).
+          The typical band is {money(stats.lowQuartile)}/mo to {money(stats.highQuartile)}/mo. That band is the 25th and 75th prices in the sorted list of {stats.monthlyComparable} monthly starts, each one a price a company printed, not an average.
+        </p>
+      )}
+    </section>
+
+    <section aria-labelledby="shares-h">
+      <h2 id="shares-h" class="section-title">What the listings say</h2>
+      <p>Each share is a count divided by the {stats.tracked} services in the file.{asOf ? ` As of ${asOf}.` : ''}</p>
+      <div class="tablewrap">
+        <table class="compare">
+          <caption>Counted from the vendor file. A blank field is not a yes.</caption>
+          <thead>
+            <tr>
+              <th scope="col">What we counted</th>
+              <th scope="col">Share</th>
+              <th scope="col">How</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Free trial, free calls, or a free period</th>
+              <td>{stats.trial.label}</td>
+              <td>The free-trial field mentions a trial, free use, or a number of days, and does not start with “no”.</td>
+            </tr>
+            <tr>
+              <th scope="row">Can hand the caller to a person</th>
+              <td>{stats.handoff.label}</td>
+              <td>The human-handoff field is not blank.</td>
+            </tr>
+            <tr>
+              <th scope="row">Says it signs a HIPAA BAA</th>
+              <td>{stats.baa.label}</td>
+              <td>The record says they sign a business associate agreement. “HIPAA compliant” alone, or a note that a BAA is not stated, does not count.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="billing-h">
+      <h2 id="billing-h" class="section-title">How they charge</h2>
+      <p>Each service is in one bucket. The bucket is the first match in the billing note: credits, then add-on, then per user or seat, then per call, then per minute, then flat monthly, then custom or not published, then other. A blank billing note stays in “No billing model stated”.</p>
+      <div class="tablewrap">
+        <table class="compare">
+          <caption>One billing bucket per service, from the billing note on each listing.{asOf ? ` As of ${asOf}.` : ''}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Billing</th>
+              <th scope="col">Services</th>
+              <th scope="col">Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            {stats.billing.map((row) => (
+              <tr>
+                <th scope="row">{row.name}</th>
+                <td>{row.count}</td>
+                <td>{row.percent}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {stats.volumes.length > 0 && (
+      <section aria-labelledby="volume-h">
+        <h2 id="volume-h" class="section-title">Lowest bill at 50, 150 and 300 calls</h2>
+        <p>These are the same lowest ready-made bills as the <a href="/cost/#cheapest-by-volume">cost page</a>. Each call is counted as 3 minutes. A company whose website was unavailable is left out. A low start is not always this bill.</p>
+        <div class="tablewrap">
+          <table class="compare">
+            <caption>Lowest complete published plan at each call count. The check date is the plan’s own date.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Calls a month</th>
+                <th scope="col">Lowest bill</th>
+                <th scope="col">Plan</th>
+              </tr>
+            </thead>
+            <tbody>
+              {stats.volumes.map((row) => (
+                <tr>
+                  <th scope="row">{row.calls}</th>
+                  <td>{row.bill}</td>
+                  <td>{row.names.join(', ')}{row.checked ? `. Checked ${row.checked}` : ''}{row.source ? <> . <a href={row.source} rel="nofollow noopener">{row.sourceLabel || 'Source'}</a></> : ''}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    <section aria-labelledby="data-h">
+      <h2 id="data-h" class="section-title">Use the data</h2>
+      <p>The open dataset is on <a href="/data/">the data page</a> (<a href="/data/vendors.csv">CSV</a> and <a href="/data/vendors.json">JSON</a>, CC BY 4.0). Every price links back to the company’s page from the <a href="/price-index/">price index</a> and the <a href="/vendors/">vendor pages</a>.</p>
+      <p class="cite-note"><strong>How to cite this data:</strong> {citation} Permanent URL: <a href={STATS_PATH}>{pageUrl}</a></p>
+    </section>
+
+    <Faq items={faqs} />
+    <NextSteps
+      cards={[
+        { href: '/cost/calculator/', title: 'Cost calculator', text: 'See a monthly bill at your own call count' },
+        { href: '/match/', title: 'Find my match', text: 'Pick an industry, a call volume, and what you need' },
+        { href: '/cost/', title: 'What it really costs', text: 'Worked bills at 50, 150, and 300 calls' },
+        { href: '/data/', title: 'Download the data', text: 'CSV and JSON, with the check date on every row' },
+      ]}
+    />
+  </div>
+</Base>

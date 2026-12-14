@@ -4,6 +4,11 @@
 import { billsByKind, TABLE_CALLS, TABLE_MINUTES } from './cost-table.mjs';
 import { formatDate } from './stories.mjs';
 import { hostLabel } from './source-label.mjs';
+import vendors from '../data/vendors.json' with { type: 'json' };
+
+// A vendor whose own site is down stays in the directory, but it is not a
+// cheapest-plan pick until the site can be read again.
+const offlineSlugs = new Set(vendors.filter((vendor) => vendor.site_status?.status === 'offline').map((vendor) => vendor.slug));
 
 const NOTES = {
   'skipcalls:Starter': {
@@ -58,7 +63,7 @@ export function cheapestVolumes(models) {
   const rows = billsByKind(models, 'ready');
   return TABLE_CALLS.map((calls) => {
     const priced = rows
-      .filter((row) => row.at[calls]?.estimate.status === 'estimate' && row.at[calls].estimate.scenarioCents != null)
+      .filter((row) => !offlineSlugs.has(row.slug) && row.at[calls]?.estimate.status === 'estimate' && row.at[calls].estimate.scenarioCents != null)
       .map((row) => planRow(row, calls))
       .sort((a, b) => a.cents - b.cents || a.name.localeCompare(b.name) || a.plan.localeCompare(b.plan));
     const low = priced[0]?.cents;

@@ -136,7 +136,7 @@ const jsonld = {
 
     <section aria-labelledby="changes-h">
       <h2 id="changes-h" class="section-title">Price changes in November 2026</h2>
-      <p>{report.changeCount} logged {report.changeCount === 1 ? 'change' : 'changes'}. This is the same list as the <a href={report.roundupPath}>November 2026 price-changes roundup</a>.</p>
+      <p>{report.changeCount} logged {report.changeCount === 1 ? 'change' : 'changes'}. This is the same list as the <a href={report.roundupPath}>price-change log</a>.</p>
       <ul class="lang-list">
         {report.changes.map((change) => (
           <li class="story-card">
@@ -157,6 +157,6 @@ const jsonld = {
     </section>
 
     <Faq items={faqs} />
-    <p class="index-link"><a href="/price-changes/">All price changes</a> · <a href={report.roundupPath}>November 2026 roundup</a> · <a href="/cost/">What a monthly bill looks like</a></p>
+    <p class="index-link"><a href="/price-changes/">All price changes</a> · <a href={report.roundupPath}>price-change log</a> · <a href="/cost/">What a monthly bill looks like</a></p>
   </div>
 </Base>

@@ -87,7 +87,6 @@ export const CARE_PLANS = {
 
 // Service JSON-LD with one Offer per price.
 export function dfyServiceJsonld({ name, description, pageUrl, orgId }) {
-  const { founding, standard } = DFY_OFFERS;
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -96,22 +95,6 @@ export function dfyServiceJsonld({ name, description, pageUrl, orgId }) {
     url: pageUrl,
     serviceType: 'AI receptionist setup',
     provider: { '@id': orgId },
-    offers: [
-      {
-        '@type': 'Offer',
-        name: `${founding.name} (first ${FOUNDING_SPOTS} businesses)`,
-        price: String(founding.price),
-        priceCurrency: 'USD',
-        url: pageUrl,
-      },
-      {
-        '@type': 'Offer',
-        name: standard.name,
-        price: String(standard.price),
-        priceCurrency: 'USD',
-        url: pageUrl,
-      },
-    ],
   };
 }
 

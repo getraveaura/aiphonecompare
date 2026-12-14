@@ -730,6 +730,44 @@
         }
       ],
       "note": "The $39 prices are not the same deal. Extra bundle prices are not published."
+    },
+    "cloudtalk-ai-receptionist": {
+      "basis": "First 50 minutes free, once. Then 200 minutes for $79/mo billed annually or $99/mo billed monthly; 500 minutes for $159/mo billed annually or $199/mo billed monthly; 1,000 minutes for $239/mo billed annually or $299/mo billed monthly; 2,500 minutes for $559/mo billed annually or $699/mo billed monthly. Extra minutes are $0.50/min, or $0.35/min on the 2,500-minute bundle.",
+      "from": "$79/mo",
+      "headline": "$79/mo billed annually, or $99/mo billed monthly",
+      "plans": [
+        {
+          "name": "First 50 minutes",
+          "price": "Free",
+          "includes": "once, no minimum term",
+          "extra": "then $0.50/min"
+        },
+        {
+          "name": "200 minutes",
+          "price": "$79/mo",
+          "includes": "billed annually, or $99/mo billed monthly",
+          "extra": "then $0.50/min"
+        },
+        {
+          "name": "500 minutes",
+          "price": "$159/mo",
+          "includes": "billed annually, or $199/mo billed monthly",
+          "extra": "then $0.50/min"
+        },
+        {
+          "name": "1,000 minutes",
+          "price": "$239/mo",
+          "includes": "billed annually, or $299/mo billed monthly",
+          "extra": "then $0.50/min"
+        },
+        {
+          "name": "2,500 minutes",
+          "price": "$559/mo",
+          "includes": "billed annually, or $699/mo billed monthly",
+          "extra": "then $0.35/min"
+        }
+      ],
+      "note": "Prices exclude tax. Annual billing is a one-year commitment; monthly billing is rolling."
     }
   }
 }

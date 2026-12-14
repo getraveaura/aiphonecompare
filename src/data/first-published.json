@@ -56,7 +56,9 @@
     "callflo": "2026-11-30",
     "ringcentral-ai-receptionist": "2026-12-07",
     "skipcalls": "2026-12-07",
-    "ai-receptionist": "2026-12-07"
+    "ai-receptionist": "2026-12-07",
+    "merrows": "2026-12-14",
+    "cloudtalk-ai-receptionist": "2026-12-14"
   },
   "pages": {
     "/after-hours/": "2026-11-23",
@@ -93,6 +95,7 @@
     "/cost/dental/": "2026-11-09",
     "/cost/hidden-fees/": "2026-11-09",
     "/cost/missed-call/": "2026-11-14",
-    "/worth-it/": "2026-11-09"
+    "/worth-it/": "2026-11-09",
+    "/reports/ai-receptionist-pricing-statistics/": "2026-12-14"
   }
 }

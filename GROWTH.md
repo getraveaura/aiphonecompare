@@ -368,6 +368,131 @@ Nov 30–Dec 6 numbers. Search Console: 0 clicks, 52 impressions, average positi
 
 ---
 
+
+## Week 7 log (Dec 14–20, 2026)
+
+Shipped in this pass (Dec 14, 2026), pull request #113:
+
+- Merrows is a free listing at /vendors/merrows/. Prices re-read on https://www.merrows.ai/en/pricing on 14 December 2026 and are unchanged (Starter $99/mo or $79/mo billed annually). The starting price is Starter, not the phone-less Free plan. The billing note says channel fees. This is the work from pull request 107, brought onto current main.
+- CloudTalk AI Receptionist is at /vendors/cloudtalk-ai-receptionist/. cloudtalk.io/pricing (USD option; the page defaults to euros with the same amounts) and cloudtalk.io/ai-receptionist were re-read on 14 December 2026. Prices are unchanged ($79/mo billed annually or $99/mo billed monthly for 200 minutes, after 50 free minutes). This is the work from pull request 108.
+- Jobber AI Receptionist was re-read on help.getjobber.com (article updated 10 December 2026) and getjobber.com/pricing on 14 December 2026. The add-on is still $99/mo for 100 conversations, then $0.79, included on Plus. Check date is 2026-12-14.
+- PickupBell still returned HTTP 503, body DEPLOYMENT_PAUSED, on 14 December 2026. The $199 price stays as last reported. The vendor page says the site was unavailable on 30 November, 7 December, and 14 December 2026. It is left out of cheapest-plan and under-$X picks. The page stays up.
+- Nine vendors with no comparable price were checked on their own pages on 14 December 2026. None printed a product price, so those records are unchanged: dental-intelligence, lexidesk, avoca, the-dbt-ai, housecall-pro-csr-ai, servicetitan-ai-voice-agent, assort-health, synthflow, parakeet-health.
+- Industry, best-of, budget, compare, and alternatives pages now emit an ItemList of vendor URLs. They no longer emit Product or Offer nodes. FAQPage and BreadcrumbList stay. Vendor pages still carry their own price markup. The build fails if a non-vendor page contains a Product, Offer, or AggregateOffer node.
+- /reports/ai-receptionist-pricing-statistics/ counts every figure from the vendor file at build time, with the method and the as-of date, a cite box, Article and FAQPage markup, and links from /cost/, /data/, the homepage guide list, the footer, llms.txt, llms-full.txt, the sitemap, and IndexNow.
+- Titles and descriptions: /vendors/ruby/ "Ruby live receptionist from $255/mo"; /small-business/ "Small-business AI receptionist from $0/mo"; /vendors/viva-ai/ "Viva AI for dental offices from $349/mo". Prices were already on those pages. No price was changed for the titles.
+
+Thin-page copy was measured on the build of main before this batch. Unique words are words inside `<main>` in sentences that do not also appear on 5 or more pages in /stories/, /price-changes/, /compare/, /alternatives/, and /cost/ (shared blocks). A page under about 300 unique words, or with 70 percent or more of those words also on one other page, was folded with the existing redirect stub or marked noindex,follow and dropped from the sitemap. Core pages (home, /cost/, /cost/calculator/, industries, best-of, budget, vendor pages, /data/, /pricing/) were not removed. Sitemap URLs went from 188 to 166.
+
+| URL | Unique words | Action |
+|---|---:|---|
+| /price-changes/upfirst-extra-call-rate/ | 15 | Already a redirect stub from #110 |
+| /price-changes/oncrew-business-plan-name/ | 15 | Already a redirect stub from #110 |
+| /price-changes/oncrew-minutes-and-overage-rates/ | 15 | Already a redirect stub from #110 |
+| /price-changes/oncrew-per-call-to-per-minute/ | 15 | Already a redirect stub from #110 |
+| /price-changes/smith-ai-basic-plan-50/ | 15 | Already a redirect stub from #110 |
+| /price-changes/smith-ai-pro-monthly-totals-printed/ | 15 | Already a redirect stub from #110 |
+| /price-changes/rondah-ai-single-location-price/ | 17 | Already a redirect stub from #110 |
+| /price-changes/viva-ai-unlimited-plan-added/ | 17 | Already a redirect stub from #110 |
+| /price-changes/jobber-ai-receptionist-addon-99/ | 19 | Already a redirect stub from #110 |
+| /alternatives/ | 83 | noindex,follow. Link list. Detail pages stay indexed |
+| /price-changes/oncrew-business-2500-minutes/ | 159 | Redirect to the OnCrew vendor price history |
+| /price-changes/justcall-monthly-39/ | 164 | Redirect to the JustCall vendor price history |
+| /stories/opticall-healio-eye-care/ | 184 | noindex,follow |
+| /stories/geek-window-zyratalk/ | 191 | noindex,follow |
+| /stories/davis-ac-nell/ | 193 | noindex,follow |
+| /price-changes/agentzap-per-call-to-per-minute/ | 203 | Redirect to the AgentZap vendor price history |
+| /stories/duckworth-after-hours/ | 212 | noindex,follow |
+| /price-changes/bland-ai-healthcare-faq-range-removed/ | 220 | Redirect to the Bland AI vendor price history |
+| /stories/ghaffari-eve-intake/ | 222 | noindex,follow |
+| /stories/bill-joplins-karen/ | 224 | noindex,follow |
+| /stories/red-dogs-roofing-stopped-ai/ | 228 | noindex,follow |
+| /stories/blissful-clean-removed-ai/ | 232 | noindex,follow |
+| /price-changes/abby-connect-ai-plans-merged/ | 232 | Redirect to the Abby Connect vendor price history |
+| /stories/carolina-pines-allie/ | 235 | noindex,follow |
+| /stories/eagle-creek-soccer-brantheo/ | 238 | noindex,follow |
+| /stories/truchoice-roofing-after-hours-ai/ | 256 | noindex,follow |
+| /stories/good-guy-plumbing-housecall-pro/ | 265 | noindex,follow |
+| /stories/stg-divorce-lexidesk/ | 268 | noindex,follow |
+| /stories/neurology-center-new-england-healow-genie/ | 270 | noindex,follow |
+| /stories/bluebells-takeaway-mangia-mangia-ai/ | 283 | noindex,follow |
+| /stories/tri-city-aria/ | 288 | noindex,follow |
+| /stories/plunkett-breezy-after-hours/ | 288 | noindex,follow |
+| /cost/smith-ai/ | 291 | Kept. About 300 unique words, 18% overlap, worked bills |
+| /price-changes/oncrew-pro-1000-minutes/ | 291 | Redirect to the OnCrew vendor price history |
+| /stories/echo-janitorial-jobber/ | 300 | Kept |
+| /stories/air-one-jenny-after-hours/ | 311 | Kept |
+| /price-changes/turnkey-dispatch-solo-plans-dec-2026/ | 319 | Kept |
+| /price-changes/callpad-starting-price-150/ | 337 | Kept |
+| /price-changes/callpad-starting-price-200/ | 338 | Kept |
+| /price-changes/callflo-app-subscription-dec-2026/ | 340 | Kept |
+| /stories/crosby-roofing-callrail-labor-day-storm/ | 344 | Kept |
+| /stories/kings-head-tealby-porchlight-thomas/ | 369 | Kept |
+| /stories/warner-super-service-podium-replaces-answering-service/ | 381 | Kept |
+| /stories/usave-pharmacy-thinkrr/ | 385 | Kept |
+| /stories/el-jannah-aircall-elly/ | 405 | Kept |
+| /stories/la-dental-call-log/ | 406 | Kept |
+| /stories/home-services-review-roundup/ | 414 | Kept |
+| /stories/kent-heating-firm-90-day-test/ | 456 | Kept |
+| /stories/hearthstone-animal-clinic-upfirst-greeting/ | 467 | Kept |
+| /compare/smith-ai-vs-dialzara/ | 472 | Kept |
+| /compare/smith-ai-vs-rosie/ | 473 | Kept |
+| /compare/goodcall-vs-rosie/ | 479 | Kept |
+| /stories/teesside-gp-surgeries-ai-emma-scrutiny/ | 491 | Kept |
+| /price-changes/ruby-call-bundles-dec-2026/ | 491 | Kept |
+| /stories/pain-specialists-of-america-alice/ | 492 | Kept |
+| /stories/american-family-care-flip-urgent-care/ | 497 | Kept |
+| /stories/hoffmann-brothers-netic-first-touch/ | 503 | Kept |
+| /stories/findlay-automotive-flai-service-calls/ | 505 | Kept |
+| /stories/thorpe-practice-sheffield-emma-switched-off/ | 512 | Kept |
+| /cost/elevenlabs/ | 536 | Kept |
+| /compare/dialzara-vs-upfirst/ | 559 | Kept |
+| /compare/smith-ai-vs-goodcall/ | 564 | Kept |
+| /compare/rosie-vs-my-ai-front-desk/ | 643 | Kept |
+| /compare/jobber-vs-housecall-pro/ | 686 | Kept |
+| /compare/jobber-vs-servicetitan/ | 696 | Kept |
+| /compare/oncrew-vs-nextphone/ | 751 | Kept |
+| /compare/smith-ai-vs-ruby/ | 779 | Kept |
+| /alternatives/my-ai-front-desk/ | 897 | Kept |
+| /alternatives/rosie/ | 915 | Kept. 66% overlap with the Smith.ai alternatives page, under the 70% line |
+| /cost/legal/ | 964 | Kept |
+| /compare/bland-ai-vs-elevenlabs/ | 985 | Kept |
+| /cost/hvac-shop/ | 1067 | Kept |
+| /price-changes/november-2026/ | 1075 | Redirect to /price-changes/. 83% of the copy also sits on the log |
+| /cost/missed-call/ | 1107 | Kept |
+| /alternatives/goodcall/ | 1181 | Kept |
+| /cost/medical/ | 1221 | Kept |
+| /cost/dental/ | 1256 | Kept |
+| /alternatives/ruby/ | 1268 | Kept |
+| /alternatives/smith-ai/ | 1364 | Kept |
+| /cost/ai-vs-live-receptionist/ | 1473 | Kept |
+| /cost/billing-models/ | 1479 | Kept |
+| /cost/home-services/ | 2007 | Kept |
+| /price-changes/ | 2234 | Kept |
+| /cost/hidden-fees/ | 2585 | Kept |
+| /cost/calculator/ | 3691 | Kept |
+| /stories/ | 4897 | Kept |
+| /cost/ | 9107 | Kept |
+
+Goals this week:
+
+- Get /industries/dental/, /best/ai-phone-receptionists/ and /cost/ai-vs-live-receptionist/ indexed.
+- Zero rich-result errors on list pages.
+- Get the statistics page cited and indexed.
+- Restore daily impressions above the Dec 7–13 levels.
+
+Testing:
+
+- (1) Do list-page rich-result errors clear on re-crawl (URL Inspection)?
+- (2) After the thin-page cleanup, do the unknown or discovered core pages get crawled and indexed within 2 weeks?
+- (3) Does the statistics page get impressions for "ai receptionist statistics" or "ai receptionist cost per month"?
+- (4) Do the retitled Ruby, small-business, and Viva AI pages earn a first click?
+
+Dec 7–13 numbers. Search Console (sc-domain:aiphonecompare.com, data including fresh): 0 clicks, 8 impressions, average position 41.5. Pages: homepage 2 impressions position 49.5; /vendors/arini/ 2 position 42.5; /vendors/weave/ 2 position 63.5; /small-business/ 1 position 4; /vendors/ruby/ 1 position 17; /vendors/viva-ai/ 1 position 2. Queries reported: "weave dental phone system" 1 position 60, "weave salt lake city" 1 position 67. Daily impressions fell from 10–20/day (Nov 30–Dec 3) to 0–3/day from Dec 4. "ai receptionist cost" homepage query: no impressions this week (was about 76). /cost/ai-vs-live-receptionist/: 0 impressions; URL Inspection Dec 14 "Discovered - currently not indexed". URL Inspection Dec 14: /best/under-50/ "Submitted and indexed" (crawled Dec 12), goal met; /industries/dental/ "URL is unknown to Google", goal not met; /best/ai-phone-receptionists/ unknown; /cost/dental/ discovered not indexed; homepage indexed (last crawl Nov 21); /industries/legal/, /industries/plumbing/, /industries/medical/, /cost/, /cost/calculator/, /best/dentists/, /vendors/ruby/ indexed. Sitemap: 186 submitted, last downloaded Dec 14. PostHog (project 713104, test accounts filtered, Dec 7–13): 16 pageviews, 16 visitors, 16 sessions, bounce rate 87.5%, average session 25 s. Referrers: direct 11, internal 5, Google 0, Bing 0, AI assistants 0. Top pages: / 6, /cost/calculator/ 2, /get-featured/ 2, then 1 each for /cost/, /done-for-you/, /price-changes/smith-ai-basic-plan-50/, /stories/red-dogs-roofing-stopped-ai/, /stories/stg-divorce-lexidesk/, /vendors/rosie/. The 129 pageviews logged for Nov 30–Dec 6 were mostly Dec 1–6 spikes of 21–47/day; Dec 7–13 had 0–2/day. Stripe (aiphonecompare account, live): 0 charges. Inbox: FreshBooks (Sal Martorano) approved the affiliate partnership on Dec 6 and asked us to apply via PartnerStack, pending Nataya's decision; Merrows answered Dec 12. Newsletter subscribers, referring domains, and AI citations were not measured this run.
+
+---
+
+
 ## 10. Metrics (weekly, in growth/metrics.csv)
 
 - **Search:** indexed pages, impressions and clicks (Search Console).
