@@ -811,7 +811,7 @@
     "slug": "turnkey-dispatch",
     "name": "Turnkey Dispatch",
     "website": "https://turnkeydispatch.com",
-    "starting_price": "From $299/mo with 300 minutes, then $1/min",
+    "starting_price": "Solo $29/mo for 50 AI minutes; Busy Solo $49/mo for 110 AI minutes; Small Team $99/mo for 250 AI minutes; then $0.39 per extra minute",
     "billing_model": "Per minute",
     "free_trial": "",
     "human_handoff": "",
@@ -823,14 +823,13 @@
     "notes": "Done-for-you setup.",
     "sponsored": false,
     "sources": [
-      "https://turnkeydispatch.com/",
-      "https://www.tradesanswered.com/blog/best-ai-receptionist-for-plumbers/"
+      "https://turnkeydispatch.com/"
     ],
-    "last_checked": "2026-11-13",
+    "last_checked": "2026-12-14",
     "price_check": {
-      "date": "2026-11-13",
-      "result": "confirmed",
-      "note": "Starting price read on the vendor's own page on 13 November 2026. Re-checked 7 December 2026: turnkeydispatch.com returned HTTP 403, a Cloudflare check, so the price was not re-read."
+      "date": "2026-12-14",
+      "result": "changed",
+      "note": "Read on the vendor’s own page on 14 December 2026: Solo $29/mo for 50 AI minutes, Busy Solo $49/mo for 110, Small Team $99/mo for 250, each then $0.39 per extra minute. This replaces the $299/mo Call Capture plan recorded on 13 and 22 November 2026."
     }
   },
   {

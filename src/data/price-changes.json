@@ -2,7 +2,7 @@
   "trackingStarted": "2026-11-09",
   "changes": [
     {
-"id": "oncrew-business-2500-minutes",
+      "id": "oncrew-business-2500-minutes",
       "vendorSlug": "oncrew",
       "added": "2026-12-07",
       "observed": "2026-12-07",
@@ -447,6 +447,29 @@
           "title": "CallPad pricing",
           "date": "2026-12-04",
           "publisher": "CallPad"
+        }
+      ]
+    },
+    {
+      "id": "turnkey-dispatch-solo-plans-dec-2026",
+      "vendorSlug": "turnkey-dispatch",
+      "added": "2026-12-14",
+      "observed": "2026-12-14",
+      "summary": "Turnkey Dispatch replaced its three plans with cheaper, smaller ones. The old entry plan, Call Capture, was $299 a month for 300 AI answering minutes, then $1 a minute. The page now starts with Solo at $29 a month for 50 AI minutes, then $0.39 per extra minute. Busy Solo is $49 a month for 110 minutes and Small Team is $99 a month for 250 minutes, both also $0.39 per extra minute. The page says Solo costs least up to 101 minutes, Busy Solo from 102 to 238 and Small Team from 239. The first 30 days are still free, with a card collected at checkout. The old plans were on the page at our 22 November 2026 check and the new ones were there on 14 December 2026, so the change happened between those dates; the exact day is not known. Turnkey does not say whether existing customers keep their old plans. A setup fee is not printed.",
+      "before": "Turnkey Dispatch page as recorded at our 22 November 2026 check: Call Capture $299/mo for 300 AI answering minutes, then $1/min; Front Desk $499/mo for 1,000 minutes, then $0.75/min; Growth Desk $999/mo for 2,000 minutes, then $0.50/min. First 30 days free.",
+      "after": "Turnkey Dispatch page checked 14 December 2026: Solo $29/mo for 50 AI minutes; Busy Solo (marked Recommended) $49/mo for 110 AI minutes; Small Team $99/mo for 250 AI minutes; $0.39 per extra minute on every plan. 30 days free from checkout, card required, plans renew monthly. Spam calls and hangups under 15 seconds do not count. Website builds ($299 one-time plus hosting) and Local SEO ($99/month) are separate services.",
+      "sources": [
+        {
+          "url": "https://turnkeydispatch.com/",
+          "title": "Turnkey Dispatch (as recorded 22 November 2026)",
+          "date": "2026-11-22",
+          "publisher": "Turnkey Dispatch"
+        },
+        {
+          "url": "https://turnkeydispatch.com/",
+          "title": "Turnkey Dispatch pricing",
+          "date": "2026-12-14",
+          "publisher": "Turnkey Dispatch"
         }
       ]
     }

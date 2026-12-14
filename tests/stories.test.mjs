@@ -88,7 +88,7 @@ test('shared catches count independent source URLs', () => {
   const rejected = groups.find((group) => group.id === 'callers-reject-ai');
   assert.equal(rejected.sources.length, 6);
   const transfer = groups.find((group) => group.id === 'no-transfer-to-person');
-  assert.equal(transfer.sources.length, 2);
+  assert.equal(transfer.sources.length, 3);
   assert.equal(catchGroups(stories, { industry: 'roofing' }).some((group) => group.id === 'callers-reject-ai'), false);
   assert.equal(catchGroups(stories, { vendorSlug: 'housecall-pro-csr-ai' }).length, 0);
 });
