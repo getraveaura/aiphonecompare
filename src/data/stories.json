@@ -1616,5 +1616,77 @@
     "told_by": "Told by Podium (the vendor), quoting office manager Danielle Stewardson",
     "archive_url": null,
     "verified_claims": "Podium case study (page published 2026-12-04 per its page metadata; no visible date): Warner Super Service, plumbing and HVAC; office manager Danielle Stewardson; previous per-minute answering service bills $800 to $1,500 a month; lost an HVAC sale over a weekend; Podium AI Employee answers after hours and high-volume calls, and rolled-over calls during the day; answering service eliminated; two fewer technicians (headline says 1 to 2) with the same volume; Google rating 4.1 to 4.4 to 4.6 to 4.7, with Podium already used for reputation management before the AI. No Podium price stated. Wayback was offline on 2026-12-09, so archive_url is null."
+  },
+  {
+    "slug": "teesside-gp-surgeries-ai-emma-scrutiny",
+    "title": "A councillor told NHS bosses that GP surgeries’ AI receptionist on Teesside is a barrier for patients",
+    "added": "2026-12-14",
+    "industries": [
+      "medical"
+    ],
+    "business": null,
+    "vendorSlug": null,
+    "vendorName": null,
+    "vendorPublished": false,
+    "sourceLabel": "Press",
+    "whatTheyDid": "GP surgeries on Teesside, England, put callers straight through to an AI phone receptionist called Emma, which handles appointments, prescriptions, test results and other routine requests. At the Tees Valley Joint Health Scrutiny Committee in Middlesbrough on 10 December 2026, Redcar and Cleveland councillor Ceri Cawley raised patients’ problems with it. The surgeries are not named in the report.",
+    "cost": null,
+    "outcome": "The councillor said Emma answers within seconds, but that patients cannot get past it, many have given up calling their GP and go to urgent care instead. When she asked for a doctor, it repeated her request three times, and she was then 13th in the queue and waited 44 minutes and six seconds. A director at the regional NHS board (the North East and North Cumbria ICB) said the practices follow NHS England guidance, keep lists of patients with communication difficulties whose numbers skip Emma, and now let callers ask for a receptionist during the call.",
+    "catches": [
+      {
+        "id": "no-transfer-to-person",
+        "label": "Callers could not be transferred to a person",
+        "summary": "The councillor said none of the patients she spoke to could bypass Emma. Callers have to say the word “receptionist” to reach a person, and she said the system does not tell them that.",
+        "sources": [
+          {
+            "url": "https://www.gazettelive.co.uk/news/teesside-news/emma-ai-phone-receptionist-doctor-35037226",
+            "title": "AI receptionist 'Emma' is driving people away from their doctors' surgeries, NHS bosses are told",
+            "date": "2026-12-10",
+            "publisher": "Teesside Live"
+          }
+        ]
+      },
+      {
+        "id": "staff-hold-still-applies",
+        "label": "Callers who ask for a person may still wait on hold",
+        "summary": "After getting through and asking for a doctor, the councillor said she was 13th in the queue and waited 44 minutes and six seconds.",
+        "sources": [
+          {
+            "url": "https://www.gazettelive.co.uk/news/teesside-news/emma-ai-phone-receptionist-doctor-35037226",
+            "title": "AI receptionist 'Emma' is driving people away from their doctors' surgeries, NHS bosses are told",
+            "date": "2026-12-10",
+            "publisher": "Teesside Live"
+          }
+        ]
+      },
+      {
+        "id": "callers-hang-up-on-ai",
+        "label": "Some callers hung up once they realised it was AI",
+        "summary": "The councillor said constituents tell her they no longer ring because they do not want to speak to a robot and give personal information. She also said Emma does not understand accents, and that one resident took a taxi to the surgery after two weeks of trying to find out what a text was about; it was a CT scan appointment they almost missed.",
+        "sources": [
+          {
+            "url": "https://www.gazettelive.co.uk/news/teesside-news/emma-ai-phone-receptionist-doctor-35037226",
+            "title": "AI receptionist 'Emma' is driving people away from their doctors' surgeries, NHS bosses are told",
+            "date": "2026-12-10",
+            "publisher": "Teesside Live"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.gazettelive.co.uk/news/teesside-news/emma-ai-phone-receptionist-doctor-35037226",
+        "title": "AI receptionist 'Emma' is driving people away from their doctors' surgeries, NHS bosses are told",
+        "date": "2026-12-10",
+        "publisher": "Teesside Live",
+        "archive_url": null
+      }
+    ],
+    "evidence": "independent",
+    "source_type": "press",
+    "source_publisher": "Teesside Live",
+    "told_by": "Reported by Teesside Live (Local Democracy Reporting Service), from a councillor’s account at a public meeting",
+    "archive_url": null,
+    "verified_claims": "Teesside Live (Gareth Lightfoot, Local Democracy Reporter, 10 Dec 2026): Tees Valley Joint Health Scrutiny Committee, Middlesbrough, 10 Dec 2026; Cllr Ceri Cawley on AI receptionist Emma at Teesside GP surgeries (no bypass, does not understand accents, repeated request three times, 13th in queue, 44 min 6 s wait, resident nearly missed CT scan, patients going to urgent care); Craig Blair, North East and North Cumbria ICB, on NHS England guidance, bypass lists and the option to ask for a receptionist. No vendor, practice name or price stated."
   }
 ]

@@ -182,7 +182,7 @@ test('reconfirmed plans still produce the 23 November 2026 monthly totals', () =
     assert.equal(row.monthlyCents, [4900, 14700, 14900][index], `oncrew at ${calls} calls`);
   }
   assert.equal(models.providers.find((item) => item.slug === 'autoleap-air').checked, '2026-12-07');
-  assert.equal(models.providers.find((item) => item.slug === 'turnkey-dispatch').checked, '2026-11-22');
+  assert.equal(models.providers.find((item) => item.slug === 'turnkey-dispatch').checked, '2026-12-14');
 });
 
 test('Avec Peanut at 150 three-minute calls is the printed monthly price, with setup separate', () => {

@@ -24,7 +24,7 @@ test('merged price-change notes point at their vendor page and keep a forwarding
 const log = JSON.parse(fs.readFileSync('src/data/price-changes.json', 'utf8'));
 
 test('headlines are the first sentence of each logged summary, nothing added', () => {
-  assert.equal(log.changes.length, 19);
+  assert.equal(log.changes.length, 20);
   for (const change of log.changes) {
     const headline = priceChangeHeadline(change);
     assert.equal(headline, firstSentence(change.summary));
@@ -42,13 +42,15 @@ test('logged changes are grouped by week, with the first four in 9–15 November
   assert.equal(sundayOf('2026-11-09'), '2026-11-15');
   assert.equal(weekRangeLabel('2026-11-09', formatDate), '9–15 November 2026');
   const weeks = changesByWeek(log, { todayIso: '2026-11-14' });
-  assert.equal(weeks.length, 4);
-  assert.equal(weeks[0].monday, '2026-12-07');
-  assert.equal(weeks[0].isThisWeek, false);
-assert.deepEqual(weeks[0].changes.map((c) => c.id), ['oncrew-business-2500-minutes', 'justcall-monthly-39']);
-  assert.equal(weeks[1].monday, '2026-11-30');
+  assert.equal(weeks.length, 5);
+  assert.equal(weeks[0].monday, '2026-12-14');
+  assert.deepEqual(weeks[0].changes.map((c) => c.id), ['turnkey-dispatch-solo-plans-dec-2026']);
+  assert.equal(weeks[1].monday, '2026-12-07');
   assert.equal(weeks[1].isThisWeek, false);
-  assert.deepEqual(weeks[1].changes.map((c) => c.id), [
+assert.deepEqual(weeks[1].changes.map((c) => c.id), ['oncrew-business-2500-minutes', 'justcall-monthly-39']);
+  assert.equal(weeks[2].monday, '2026-11-30');
+  assert.equal(weeks[2].isThisWeek, false);
+  assert.deepEqual(weeks[2].changes.map((c) => c.id), [
     'smith-ai-basic-plan-50',
     'upfirst-extra-call-rate',
     'callpad-starting-price-150',
@@ -59,30 +61,30 @@ assert.deepEqual(weeks[0].changes.map((c) => c.id), ['oncrew-business-2500-minut
     'oncrew-pro-1000-minutes',
     'bland-ai-healthcare-faq-range-removed',
   ]);
-  assert.equal(weeks[2].monday, '2026-11-16');
-  assert.equal(weeks[2].isThisWeek, false);
-  assert.deepEqual(weeks[2].changes.map((c) => c.id), [
+  assert.equal(weeks[3].monday, '2026-11-16');
+  assert.equal(weeks[3].isThisWeek, false);
+  assert.deepEqual(weeks[3].changes.map((c) => c.id), [
     'smith-ai-pro-monthly-totals-printed',
     'oncrew-business-plan-name',
     'jobber-ai-receptionist-addon-99',
     'oncrew-minutes-and-overage-rates',
   ]);
-  assert.equal(weeks[3].monday, '2026-11-09');
-  assert.equal(weeks[3].isThisWeek, true);
-  assert.deepEqual(weeks[3].changes.map((c) => c.id), [
+  assert.equal(weeks[4].monday, '2026-11-09');
+  assert.equal(weeks[4].isThisWeek, true);
+  assert.deepEqual(weeks[4].changes.map((c) => c.id), [
     'abby-connect-ai-plans-merged',
     'viva-ai-unlimited-plan-added',
     'oncrew-per-call-to-per-minute',
     'agentzap-per-call-to-per-minute',
   ]);
   const later = changesByWeek(log, { todayIso: '2026-11-16' });
-  assert.equal(later[0].monday, '2026-12-07');
-  assert.equal(later[0].isThisWeek, false);
-  assert.equal(later[1].monday, '2026-11-30');
+  assert.equal(later[1].monday, '2026-12-07');
   assert.equal(later[1].isThisWeek, false);
-  assert.equal(later[2].monday, '2026-11-16');
-  assert.equal(later[2].isThisWeek, true);
-  assert.equal(later[3].isThisWeek, false);
+  assert.equal(later[2].monday, '2026-11-30');
+  assert.equal(later[2].isThisWeek, false);
+  assert.equal(later[3].monday, '2026-11-16');
+  assert.equal(later[3].isThisWeek, true);
+  assert.equal(later[4].isThisWeek, false);
 });
 
 function escXml(value) {

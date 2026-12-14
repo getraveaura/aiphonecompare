@@ -1053,49 +1053,49 @@
       "unit": "minute",
       "productKind": "ready",
       "bestFor": "Bills by the minute",
-      "checked": "2026-11-22",
+      "checked": "2026-12-14",
       "sources": [
         {
           "href": "https://turnkeydispatch.com/",
           "label": "turnkeydispatch.com"
         }
       ],
-      "booking": "Front Desk and Growth Desk capture an appointment request and text it. The page says you confirm it. A separate booking fee is not printed.",
+      "booking": "Busy Solo and Small Team list appointment requests. Solo does not list them. A separate booking fee is not printed.",
       "transfer": "Not verified as a live handoff. The page says the AI texts you and you call back. If the AI fails, the call can forward to your cell.",
       "caveats": [
-        "The first 30 days are free. The card is collected and not charged for 30 days. This row uses the monthly price after that, not $0.",
+        "The first 30 days are free. The card is collected at checkout. This row uses the monthly price after that, not $0.",
         "A setup fee is not printed as a dollar amount. It is not treated as $0.",
-        "Website Build ($299 one-time plus hosting) and Local SEO ($99/month) are separate and are not included.",
-        "Spam and hangups under 15 seconds are not billed. This estimate does not subtract them.",
+        "Website builds ($299 one-time plus hosting) and Local SEO ($99/month) are separate and are not included.",
+        "Spam calls and hangups under 15 seconds are not billed. This estimate does not subtract them.",
         "Partial minutes are not described as rounded up. This estimate does not round them up."
       ],
       "plans": [
         {
-          "id": "capture",
-          "name": "Call Capture",
-          "publishedMonthly": 299,
-          "included": 300,
-          "overage": 1,
+          "id": "solo",
+          "name": "Solo",
+          "publishedMonthly": 29,
+          "included": 50,
+          "overage": 0.39,
           "setupFee": null,
-          "publishedLabel": "$299/month for 300 AI answering minutes, then $1/min"
+          "publishedLabel": "$29/month for 50 AI minutes, then $0.39/min"
         },
         {
-          "id": "front-desk",
-          "name": "Front Desk",
-          "publishedMonthly": 499,
-          "included": 1000,
-          "overage": 0.75,
+          "id": "busy-solo",
+          "name": "Busy Solo",
+          "publishedMonthly": 49,
+          "included": 110,
+          "overage": 0.39,
           "setupFee": null,
-          "publishedLabel": "$499/month for 1,000 minutes, then $0.75/min"
+          "publishedLabel": "$49/month for 110 AI minutes, then $0.39/min"
         },
         {
-          "id": "growth",
-          "name": "Growth Desk",
-          "publishedMonthly": 999,
-          "included": 2000,
-          "overage": 0.5,
+          "id": "small-team",
+          "name": "Small Team",
+          "publishedMonthly": 99,
+          "included": 250,
+          "overage": 0.39,
           "setupFee": null,
-          "publishedLabel": "$999/month for 2,000 minutes, then $0.50/min"
+          "publishedLabel": "$99/month for 250 AI minutes, then $0.39/min"
         }
       ]
     },
