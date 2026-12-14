@@ -371,7 +371,7 @@ Nov 30–Dec 6 numbers. Search Console: 0 clicks, 52 impressions, average positi
 
 ## Week 7 log (Dec 14–20, 2026)
 
-Shipped in this pass (Dec 14, 2026):
+Shipped in this pass (Dec 14, 2026), pull request #113:
 
 - Merrows is a free listing at /vendors/merrows/. Prices re-read on https://www.merrows.ai/en/pricing on 14 December 2026 and are unchanged (Starter $99/mo or $79/mo billed annually). The starting price is Starter, not the phone-less Free plan. The billing note says channel fees. This is the work from pull request 107, brought onto current main.
 - CloudTalk AI Receptionist is at /vendors/cloudtalk-ai-receptionist/. cloudtalk.io/pricing (USD option; the page defaults to euros with the same amounts) and cloudtalk.io/ai-receptionist were re-read on 14 December 2026. Prices are unchanged ($79/mo billed annually or $99/mo billed monthly for 200 minutes, after 50 free minutes). This is the work from pull request 108.
