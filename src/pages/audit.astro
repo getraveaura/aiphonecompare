@@ -37,7 +37,6 @@ const jsonld = {
       serviceType: 'Call coverage check',
       provider: { '@id': new URL('/#organization', Astro.site).href },
       isAccessibleForFree: true,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: pageUrl },
     },
     { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     breadcrumbNode([['Home', site], ['Call coverage check', pageUrl]]),

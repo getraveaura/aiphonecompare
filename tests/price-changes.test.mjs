@@ -10,7 +10,7 @@ import { renderPriceFeed } from '../src/lib/feed.mjs';
 import { MERGED_CHANGES, changePath } from '../src/lib/price-changes.mjs';
 
 test('merged price-change notes point at their vendor page and keep a forwarding stub', () => {
-  assert.equal(MERGED_CHANGES.size, 9);
+  assert.equal(MERGED_CHANGES.size, 15);
   const log = JSON.parse(fs.readFileSync('src/data/price-changes.json', 'utf8'));
   for (const id of MERGED_CHANGES) {
     const change = log.changes.find((c) => c.id === id);

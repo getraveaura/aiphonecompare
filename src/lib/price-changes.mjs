@@ -14,6 +14,12 @@ export const MERGED_CHANGES = new Set([
   'rondah-ai-single-location-price',
   'viva-ai-unlimited-plan-added',
   'jobber-ai-receptionist-addon-99',
+  'oncrew-business-2500-minutes',
+  'justcall-monthly-39',
+  'agentzap-per-call-to-per-minute',
+  'bland-ai-healthcare-faq-range-removed',
+  'abby-connect-ai-plans-merged',
+  'oncrew-pro-1000-minutes',
 ]);
 
 export function isMergedChange(change) {

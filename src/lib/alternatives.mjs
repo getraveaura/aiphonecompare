@@ -302,6 +302,7 @@ export function buildBudget(amount, list = VENDORS, plans = PLANS) {
       'Counts: plans with included minutes or calls and a per-minute or per-call charge after that, when the monthly fee is at or under the budget.',
       'Does not count: a price we only found on another website, per-user or per-seat pricing, and add-ons that need another paid plan (add-ons are shown separately).',
       'Does not count: free or pay-as-you-go plans with no monthly fee. They are mentioned in the plan text where a company offers one.',
+      'Does not count: a company whose own website was unavailable on the last check. The listing stays up, and the price is left out of this list until the site can be read again.',
     ],
     referralNote: referral ? REFERRAL_NOTE : '',
   };

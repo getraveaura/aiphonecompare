@@ -12,19 +12,11 @@ const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'Product',
+      '@type': 'WebPage',
       name: 'Industry spotlight',
       description: 'Top spot on one industry page for 30 days, labeled Sponsored. No contract. Early-bird price is $49.',
-      image: new URL('/og/get-featured.png', Astro.site).href,
-      brand: { '@type': 'Brand', name: 'aiphonecompare' },
       url: pageUrl,
-      offers: {
-        '@type': 'Offer',
-        price: '49',
-        priceCurrency: 'USD',
-        availability: 'https://schema.org/InStock',
-        url: pageUrl,
-      },
+      isPartOf: { '@id': `${site}#website` },
     },
     breadcrumbNode([['Home', site], ['Get featured', pageUrl]]),
   ],

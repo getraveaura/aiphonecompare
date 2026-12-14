@@ -42,11 +42,14 @@ test('comparison offers use published plan prices and never add a rating', () =>
     pageUrl: 'https://aiphonecompare.com/compare/x/',
     listName: 'Dialzara and Ruby',
   });
-  assert.equal(graph.find((node) => node.name === 'Ruby')['@type'], 'Product');
-  assert.equal(graph.find((node) => node.name === 'Dialzara')['@type'], 'SoftwareApplication');
-  assert.equal(graph.some((node) => node['@type'] === 'ItemList'), true);
+  assert.equal(graph.length, 1);
+  assert.equal(graph[0]['@type'], 'ItemList');
+  assert.deepEqual(graph[0].itemListElement.map((item) => item.name), ['Dialzara', 'Ruby']);
+  assert.deepEqual(graph[0].itemListElement.map((item) => item.position), [1, 2]);
+  assert.equal(graph[0].itemListElement[1].url, 'https://aiphonecompare.com/vendors/ruby/');
+  assert.equal(JSON.stringify(graph).includes('Product'), false);
+  assert.equal(JSON.stringify(graph).includes('Offer'), false);
   assert.equal(JSON.stringify(graph).includes('reviewRating'), false);
-  assert.equal(JSON.stringify(graph).includes('aggregateRating'), false);
   JSON.parse(JSON.stringify(graph));
 });
 

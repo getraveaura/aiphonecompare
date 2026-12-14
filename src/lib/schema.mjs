@@ -104,44 +104,23 @@ export function offersFromPlanCards(vendor, entry) {
   return offers;
 }
 
-export function comparisonGraph({ vendors = [], providers = [], pageUrl, listName, dateModified, site = 'https://aiphonecompare.com/' }) {
-  const bySlug = new Map(providers.map((provider) => [provider.slug, provider]));
-  const products = [];
-  for (const vendor of vendors) {
-    const provider = bySlug.get(vendor.slug);
-    const offers = comparisonOffers(vendor, provider);
-    if (!offers.length) continue;
-    const live = provider?.productKind === 'live';
-    const node = {
-      '@type': live ? 'Product' : 'SoftwareApplication',
-      '@id': `${pageUrl}#${vendor.slug}`,
-      name: vendor.name,
-      brand: { '@type': 'Brand', name: vendor.name },
-      offers: offers.length === 1 ? offers[0] : offers,
-    };
-    if (!live) node.applicationCategory = 'BusinessApplication';
-    if (vendor.website) node.url = vendor.website;
-    products.push(node);
-  }
+// List pages (industry, best-of, budget, compare, alternatives) point at vendor
+// pages. They do not repeat each vendor as a Product or Offer. That merchant
+// markup belongs on the vendor page, where the price is the page's subject.
+export function comparisonGraph({ vendors = [], pageUrl: _pageUrl, listName, dateModified, site = 'https://aiphonecompare.com/' }) {
   const itemList = {
     '@type': 'ItemList',
     name: listName,
     numberOfItems: vendors.length,
-    itemListElement: vendors.map((vendor, index) => {
-      const item = {
-        '@type': 'ListItem',
-        position: index + 1,
-        name: vendor.name,
-        url: new URL(`/vendors/${vendor.slug}/`, site).href,
-      };
-      if (products.some((product) => product['@id'] === `${pageUrl}#${vendor.slug}`)) {
-        item.item = { '@id': `${pageUrl}#${vendor.slug}` };
-      }
-      return item;
-    }),
+    itemListElement: vendors.map((vendor, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: vendor.name,
+      url: new URL(`/vendors/${vendor.slug}/`, site).href,
+    })),
   };
   if (dateModified) itemList.dateModified = dateModified;
-  return [...products, itemList];
+  return [itemList];
 }
 
 // First sentence of a text, or the whole text when it has no sentence break.

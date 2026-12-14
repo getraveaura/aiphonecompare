@@ -62,6 +62,16 @@ export function publishedOnOwnSite(vendor) {
 // amount: the monthly dollar figure read from the text (null when none).
 // counted: true only for a standalone monthly plan published on the vendor's own site.
 export function priceStatus(vendor, plans) {
+  if (vendor?.site_status?.status === 'offline') {
+    return {
+      kind: KIND.notPublished,
+      amount: null,
+      counted: false,
+      reason: 'The company’s website was unavailable on the last check, so this price is not used in cheapest-plan or under-$X lists.',
+      short: 'Website unavailable on the last check',
+      display: 'Not published',
+    };
+  }
   const text = String(vendor?.starting_price || '').trim();
   const billing = String(vendor?.billing_model || '');
   const hasDollar = /\$\d/.test(text);

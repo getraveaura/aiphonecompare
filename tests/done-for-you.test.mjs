@@ -60,11 +60,12 @@ test('isCarePaidReturn only matches paid=care', () => {
   assert.equal(isCarePaidReturn('?paid=careless'), false);
 });
 
-test('Service JSON-LD has a founding and a standard Offer', () => {
+test('Service JSON-LD names the setup and does not add a merchant Offer', () => {
   const ld = dfyServiceJsonld({ name: 'n', description: 'd', pageUrl: 'https://aiphonecompare.com/done-for-you/', orgId: 'https://aiphonecompare.com/#organization' });
   assert.equal(ld['@type'], 'Service');
   assert.equal(ld.url, 'https://aiphonecompare.com/done-for-you/');
-  assert.deepEqual(ld.offers.map((o) => [o['@type'], o.price, o.priceCurrency]), [['Offer', '1000', 'USD'], ['Offer', '1500', 'USD']]);
+  assert.equal(ld.offers, undefined);
+  assert.equal(JSON.stringify(ld).includes('Offer'), false);
   assert.doesNotThrow(() => JSON.parse(JSON.stringify(ld)));
 });
 

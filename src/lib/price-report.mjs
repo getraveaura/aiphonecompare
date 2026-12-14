@@ -75,7 +75,7 @@ export function buildPriceReport({ vendors, plans, log, month = REPORT_MONTH } =
     asOf: latestChecked(vendors),
     checkedFrom: checked[0] || '',
     checkedTo: checked.at(-1) || '',
-    roundupPath: '/price-changes/november-2026/',
+    roundupPath: '/price-changes/',
   };
 }
 
@@ -117,7 +117,7 @@ export function reportFaqs(report = buildPriceReport()) {
   items.push({
     q: 'How many prices changed in November 2026?',
     a: report.changeCount
-      ? `${report.changeCount} price ${plural(report.changeCount, 'change').replace(/^\d+ /, '')} ${report.changeCount === 1 ? 'is' : 'are'} logged with an observed date in November 2026. The list matches the November price-changes roundup.`
+      ? `${report.changeCount} price ${plural(report.changeCount, 'change').replace(/^\d+ /, '')} ${report.changeCount === 1 ? 'is' : 'are'} logged with an observed date in November 2026. The list matches the price-change log.`
       : 'No price change with an observed date in November 2026 is logged.',
   });
   if (report.cheapest[0]) {
@@ -144,7 +144,7 @@ export function reportMethodology(report = buildPriceReport()) {
     span
       ? `Each starting price keeps the date we checked it. Those dates run from ${span}. The “as of” date on this page is the newest of them.`
       : 'Each starting price keeps the date we checked it.',
-    `A November price change is a log entry whose observed date falls in November 2026. This page lists the same ${report.changeCount} ${report.changeCount === 1 ? 'entry' : 'entries'} as the November roundup. It is not a ranking, and a company cannot pay to be left out or moved.`,
+    `A November price change is a log entry whose observed date falls in November 2026. This page lists the same ${report.changeCount} ${report.changeCount === 1 ? 'entry' : 'entries'} as the price-change log. It is not a ranking, and a company cannot pay to be left out or moved.`,
     'If a company does not publish a number, this page does not estimate one.',
   ];
 }

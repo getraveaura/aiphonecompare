@@ -20,6 +20,9 @@ const lowText = lowAmount == null ? null : (Number.isInteger(lowAmount) ? `$${lo
 const checked = low?.last_checked
   ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${low.last_checked}T00:00:00Z`))
   : '';
+const checkedShort = low?.last_checked
+  ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${low.last_checked}T00:00:00Z`))
+  : '';
 const priceAnswer = low
   ? `The lowest monthly amount written in a listing is ${lowText}/mo, for ${low.name}.${checked ? ` That figure was checked on ${checked}.` : ''} Where no monthly amount is published, the table says Not verified.`
   : 'No listing currently publishes a monthly starting price. Those rows say Not verified.';
@@ -32,8 +35,10 @@ const faqs = [
 ];
 const latest = latestChecked(data);
 const latestLabel = latest ? formatDate(latest) : '';
-const title = 'AI receptionist for small business';
-const description = 'Compare AI receptionists for small businesses by the monthly starting price published in each listing. Unknown prices are marked Not verified.';
+const title = lowText ? `Small-business AI receptionist from ${lowText}/mo` : 'AI receptionist for small business';
+const description = low
+  ? `For a small business, the lowest published monthly price here is ${lowText}/mo (${low.name}), checked ${checkedShort}. Unknown prices say Not verified.`
+  : 'Compare AI receptionists for small businesses by the monthly starting price published in each listing. Unknown prices are marked Not verified.';
 const pageUrl = new URL('/small-business/', Astro.site).href;
 const site = new URL('/', Astro.site).href;
 const jsonld = {
