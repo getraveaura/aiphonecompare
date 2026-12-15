@@ -30,11 +30,12 @@ test('Ruby, Viva AI and small-business snippets lead with a price already on the
   const low = lowestMonthlyListing(vendors);
   const amount = lowestMonthly(low.starting_price);
   const lowText = `$${amount}`;
-  assert.match(small, /Small-business AI receptionist from \$\{lowText\}\/mo/);
-  const title = `Small-business AI receptionist from ${lowText}/mo`;
+  const title = 'AI receptionist for small business';
+  assert.ok(small.includes(`const title = '${title}';`), title);
+  assert.doesNotMatch(small, /Small-business AI receptionist from/);
   assert.ok((title + BRAND).length <= 60, title);
-  const checkedShort = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${low.last_checked}T00:00:00Z`));
-  const description = `For a small business, the lowest published monthly price here is ${lowText}/mo (${low.name}), checked ${checkedShort}. Unknown prices say Not verified.`;
+  const description = 'Compare AI receptionists for small businesses by the monthly starting price published in each listing. Unknown prices are marked Not verified.';
+  assert.ok(small.includes(description), description);
   assert.ok(description.length <= 155, `${description.length} ${description}`);
 });
 
