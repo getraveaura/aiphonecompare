@@ -1643,6 +1643,12 @@
             "title": "AI receptionist 'Emma' is driving people away from their doctors' surgeries, NHS bosses are told",
             "date": "2026-12-10",
             "publisher": "Teesside Live"
+          },
+          {
+            "url": "https://www.bbc.com/news/articles/cq1mdy1evdrko",
+            "title": "Teesside patients would rather wait in A&E than use 'AI Emma'",
+            "date": "2026-12-15",
+            "publisher": "BBC News"
           }
         ]
       },
@@ -1656,6 +1662,12 @@
             "title": "AI receptionist 'Emma' is driving people away from their doctors' surgeries, NHS bosses are told",
             "date": "2026-12-10",
             "publisher": "Teesside Live"
+          },
+          {
+            "url": "https://www.bbc.com/news/articles/cq1mdy1evdrko",
+            "title": "Teesside patients would rather wait in A&E than use 'AI Emma'",
+            "date": "2026-12-15",
+            "publisher": "BBC News"
           }
         ]
       },
@@ -1679,6 +1691,13 @@
         "title": "AI receptionist 'Emma' is driving people away from their doctors' surgeries, NHS bosses are told",
         "date": "2026-12-10",
         "publisher": "Teesside Live",
+        "archive_url": null
+      },
+      {
+        "url": "https://www.bbc.com/news/articles/cq1mdy1evdrko",
+        "title": "Teesside patients would rather wait in A&E than use 'AI Emma'",
+        "date": "2026-12-15",
+        "publisher": "BBC News",
         "archive_url": null
       }
     ],
