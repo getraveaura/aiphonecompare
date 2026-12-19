@@ -202,6 +202,7 @@ const vendorOptions = [...vendors].sort((a, b) => a.name.localeCompare(b.name));
 
 <script>
   import { LEAD_ENDPOINT, validEmail } from '../lib/leads.mjs';
+  import { newsletterPayload } from '../../supabase/functions/_shared/capture-consent.mjs';
   import { track } from '../lib/analytics.mjs';
 
   const EVENT_FOR = {
@@ -289,7 +290,7 @@ const vendorOptions = [...vendors].sort((a, b) => a.name.localeCompare(b.name));
         payload.role = String(data.get('role') || '');
         payload.message = String(data.get('message') || '');
         payload.newsletter_opt_in = data.get('newsletter_opt_in') === 'yes';
-        if (payload.newsletter_opt_in) edition = 'vendor';
+        if (payload.newsletter_opt_in) { edition = 'vendor'; payload.edition = 'vendor'; }
       } else if (kind === 'price_alert') {
         payload.source = 'price_alert';
         payload.vendor_slug = vendorSlug;
@@ -320,11 +321,11 @@ const vendorOptions = [...vendors].sort((a, b) => a.name.localeCompare(b.name));
         }
         payload.trade = trade;
         if (buyer || vendor) {
-          source = vendor && !buyer ? 'newsletter_vendor' : 'newsletter_buyer';
-          payload.source = source;
-          edition = source === 'newsletter_vendor' ? 'vendor' : 'buyer';
-          if (buyer && vendor) payload.also_vendor_edition = true;
-          if (alertOn) { payload.price_alert_opt_in = true; payload.vendor_slug = alertVendor; }
+          // editions lists every ticked edition, so ticking both keeps both.
+          const nl = newsletterPayload({ buyer, vendor, alertOn, alertVendor, trade });
+          Object.assign(payload, nl);
+          source = nl.source;
+          edition = nl.editions.length === 2 ? 'buyer+vendor' : nl.editions[0];
         } else {
           source = 'price_alert';
           payload.source = 'price_alert';

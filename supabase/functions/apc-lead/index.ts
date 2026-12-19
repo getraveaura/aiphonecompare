@@ -7,6 +7,7 @@
 // New capture sources (vendor_claim, calculator, price_alert, newsletter_*)
 // are handled by handleNewSource and never email the submitter.
 import { button, esc, json, sendEmail, sha256, shell, sql, SITE } from "../_shared/common.ts";
+import { consentEditions, newsletterRows, primaryEdition } from "../_shared/capture-consent.mjs";
 
 const ALLOWED_ORIGINS = new Set([
   "https://aiphonecompare.com",
@@ -312,9 +313,15 @@ async function handleNewSource(source: string, body: Record<string, unknown>, re
   const newsletterOptIn = isNewsletterSource || truthy(body.newsletter_opt_in);
   const priceAlertOptIn = source === "price_alert" || truthy(body.price_alert_opt_in);
   const consented = newsletterOptIn || priceAlertOptIn;
-  const edition = source === "newsletter_vendor" || cleanText(body.edition, 20) === "vendor"
-    ? "vendor"
-    : (newsletterOptIn ? "buyer" : null);
+  // Editions this submission signs up for. A vendor_claim opt-in is the vendor
+  // edition (Market Watch); calculator / price_alert opt-ins are the buyer edition.
+  const editions: string[] = consentEditions(source, body);
+  const bothEditions = (source === "newsletter_buyer" || source === "newsletter_vendor") && editions.length === 2;
+  const edition: string | null = bothEditions ? "buyer" : primaryEdition(editions);
+  const submissionId = bothEditions ? crypto.randomUUID() : null;
+  const rowsToStore: { source: string; edition: string | null; submission_id?: string }[] = bothEditions
+    ? newsletterRows(source, editions, submissionId as string)
+    : [{ source, edition }];
 
   let status: string | null = consented ? "subscribed" : null;
   let domainMatch: boolean | null = null;
@@ -370,6 +377,8 @@ async function handleNewSource(source: string, body: Record<string, unknown>, re
       consented_at: consented ? now : null,
       consent_source: consented ? source : null,
       edition,
+      editions,
+      submission_id: submissionId,
       trade,
       vendor_slug: vendorSlug || null,
     },
@@ -379,14 +388,24 @@ async function handleNewSource(source: string, body: Record<string, unknown>, re
     internal_alert: null as any,
   };
 
-  const inserted = await sql`
-    insert into aiphonecompare.leads
-      (email, name, business, industry, source, stage, payload, status, consented_at, consent_source, edition, trade, vendor_slug, work_email_domain_match)
-    values
-      (${email}, ${name || null}, ${business || null}, ${trade}, ${source}, 'lead', ${sql.json(payload)},
-       ${status}, ${consented ? now : null}, ${consented ? source : null}, ${edition}, ${trade}, ${vendorSlug || null}, ${domainMatch})
-    returning id`;
-  const leadId = inserted[0].id as string;
+  // One row per edition for newsletter signups (both editions -> two rows that
+  // share payload.consent.submission_id); every other source stores one row.
+  const leadIds: string[] = [];
+  for (const row of rowsToStore) {
+    const rowPayload = {
+      ...payload,
+      consent: { ...payload.consent, edition: row.edition, consent_source: consented ? row.source : null },
+    };
+    const inserted = await sql`
+      insert into aiphonecompare.leads
+        (email, name, business, industry, source, stage, payload, status, consented_at, consent_source, edition, trade, vendor_slug, work_email_domain_match)
+      values
+        (${email}, ${name || null}, ${business || null}, ${trade}, ${row.source}, 'lead', ${sql.json(rowPayload as any)},
+         ${status}, ${consented ? now : null}, ${consented ? row.source : null}, ${row.edition}, ${trade}, ${vendorSlug || null}, ${domainMatch})
+      returning id`;
+    leadIds.push(inserted[0].id as string);
+  }
+  const leadId = leadIds[0];
 
   // Internal heads-up only (to our own inbox, never to the submitter).
   let alert: Record<string, unknown>;
@@ -402,6 +421,8 @@ async function handleNewSource(source: string, body: Record<string, unknown>, re
       ["Trade", trade || "(none)"],
       ["Status", status || "(none)"],
       ["Newsletter opt-in", newsletterOptIn ? "yes" : "no"],
+      ["Editions", editions.length ? editions.join(" + ") : "(none)"],
+      ...(leadIds.length > 1 ? [["Rows stored", leadIds.join(", ")]] : []),
       ["Price-alert opt-in", priceAlertOptIn ? "yes" : "no"],
       ...(claim ? [
         ["Work-email domain matches vendor", domainMatch ? "yes" : "no"],
@@ -423,7 +444,7 @@ async function handleNewSource(source: string, body: Record<string, unknown>, re
   } catch (err) {
     alert = { ok: false, error: cleanText(err instanceof Error ? err.message : String(err), 200), at: new Date().toISOString() };
   }
-  await sql`update aiphonecompare.leads set payload = payload || ${sql.json({ internal_alert: alert } as any)} where id = ${leadId}`;
+  await sql`update aiphonecompare.leads set payload = payload || ${sql.json({ internal_alert: alert } as any)} where id = any(${leadIds}::uuid[])`;
 
   return json({ ok: true, status }, 200, headers);
 }
