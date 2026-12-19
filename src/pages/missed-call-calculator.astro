@@ -10,6 +10,7 @@ import { firstPublished } from '../lib/first-published.mjs';
 import { formatDate } from '../lib/stories.mjs';
 import AuditCta from '../components/AuditCta.astro';
 import PricePlans from '../components/PricePlans.astro';
+import Capture from '../components/Capture.astro';
 const cheapest = byPublishedMonthlyPrice(data)
   .filter((v) => lowestMonthly(v.starting_price) != null)
   .slice(0, 5)
@@ -87,6 +88,7 @@ const jsonld = {
         <p>Enter all four numbers. The result uses only those inputs.</p>
       </div>
     </div>
+    <Capture variant="calculator" page="/missed-call-calculator/" idPrefix="mcc" />
     <section aria-labelledby="cheapest-heading">
       <h2 id="cheapest-heading" class="section-title">Cheapest verified monthly prices</h2>
       <p class="note">These are the five listings with the lowest monthly dollar amount written in the published price. Checked dates are on each vendor page. This is not a ranking of quality.</p>

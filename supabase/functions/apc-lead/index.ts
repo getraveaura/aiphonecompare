@@ -4,6 +4,8 @@
 // strict validation, and per-IP / per-email / global rate limits.
 // source "audit" (free call coverage check form on /audit/) has its own branch
 // below; every other source follows the original overpaying/stories path.
+// New capture sources (vendor_claim, calculator, price_alert, newsletter_*)
+// are handled by handleNewSource and never email the submitter.
 import { button, esc, json, sendEmail, sha256, shell, sql, SITE } from "../_shared/common.ts";
 
 const ALLOWED_ORIGINS = new Set([
@@ -183,6 +185,249 @@ ${button(`${SITE}/done-for-you/`, "See how done-for-you setup works")}
   return json({ ok: true, welcome: sent.ok }, 200, headers);
 }
 
+
+// ---------------------------------------------------------------------------
+// New capture sources (Dec 19 2026): vendor_claim, calculator, price_alert,
+// newsletter_buyer, newsletter_vendor ("newsletter" + edition also accepted).
+// These NEVER email the person who submitted: no welcome, result, newsletter or
+// alert email goes out until a CAN-SPAM mailing address is confirmed and the
+// first send is approved. Only the internal timothy@ alert is sent, and only
+// when apc_resend_api_key is in this project's Vault. Claims are stored as
+// status "pending_review" and never change a listing.
+const NEW_SOURCES = new Set(["vendor_claim", "calculator", "price_alert", "newsletter_buyer", "newsletter_vendor"]);
+const VENDOR_DOMAINS = new Map<string, string>([
+  ["smith-ai", "smith.ai"],
+  ["goodcall", "goodcall.com"],
+  ["dialzara", "dialzara.com"],
+  ["ruby", "ruby.com"],
+  ["justcall", "justcall.io"],
+  ["arini", "arini.ai"],
+  ["weave", "getweave.com"],
+  ["peerlogic", "peerlogic.com"],
+  ["viva-ai", "getviva.ai"],
+  ["dentina", "dentina.ai"],
+  ["keragon", "keragon.com"],
+  ["rondah-ai", "rondah.ai"],
+  ["nexhealth", "nexhealth.com"],
+  ["mango-voice-margo", "mangovoice.com"],
+  ["voicestack", "voicestack.com"],
+  ["dental-intelligence", "dentalintel.com"],
+  ["lexidesk", "lexidesk.ai"],
+  ["abby-connect", "abby.com"],
+  ["rosie", "heyrosie.com"],
+  ["my-ai-front-desk", "myaifrontdesk.com"],
+  ["legalclerk-ai", "legalclerk.ai"],
+  ["hona-voice-ai", "hona.com"],
+  ["nextphone", "getnextphone.com"],
+  ["avoca", "avoca.ai"],
+  ["sameday-ai", "sameday.ai"],
+  ["oncrew", "oncrew.ai"],
+  ["pickupbell", "pickupbell.com"],
+  ["turnkey-dispatch", "turnkeydispatch.com"],
+  ["upfirst", "upfirst.ai"],
+  ["byvoice", "byvoice.io"],
+  ["allo", "withallo.com"],
+  ["futuro-ai", "futurocorp.com"],
+  ["serviceagent", "serviceagent.ai"],
+  ["bland-ai", "bland.ai"],
+  ["the-dbt-ai", "thedbt.ai"],
+  ["jobber-ai-receptionist", "getjobber.com"],
+  ["housecall-pro-csr-ai", "housecallpro.com"],
+  ["servicetitan-ai-voice-agent", "servicetitan.com"],
+  ["agentzap", "agentzap.ai"],
+  ["elevenlabs-ai-receptionist", "elevenlabs.io"],
+  ["phonely", "phonely.ai"],
+  ["assort-health", "assorthealth.com"],
+  ["synthflow", "synthflow.ai"],
+  ["parakeet-health", "parakeethealth.com"],
+  ["zinng-ai", "zinng.ai"],
+  ["marlie-ai", "marlie.ai"],
+  ["autoleap-air", "autoleap.com"],
+  ["shopmonkey-concierge", "shopmonkey.io"],
+  ["callpad", "callpad.ai"],
+  ["glossgenius-reception", "glossgenius.com"],
+  ["avec-peanut", "avecpeanut.com"],
+  ["after-hours-ai", "afterhai.com"],
+  ["callflo", "callflo.ai"],
+  ["ringcentral-ai-receptionist", "ringcentral.com"],
+  ["skipcalls", "skipcalls.com"],
+  ["ai-receptionist", "ai-receptionist.com"],
+  ["merrows", "merrows.ai"],
+  ["cloudtalk-ai-receptionist", "cloudtalk.io"],
+]);
+const TRADES = new Set([
+  "all", "dental", "medical", "legal", "plumbing", "hvac", "roofing", "home-services",
+  "med-spa", "chiropractic", "auto-repair", "property-management", "other",
+]);
+const FREE_MAIL = new Set([
+  "gmail.com", "googlemail.com", "yahoo.com", "outlook.com", "hotmail.com", "live.com",
+  "icloud.com", "me.com", "aol.com", "proton.me", "protonmail.com", "msn.com",
+]);
+
+function baseDomain(host: string): string {
+  const parts = host.toLowerCase().replace(/\.$/, "").split(".").filter(Boolean);
+  return parts.length > 2 ? parts.slice(-2).join(".") : parts.join(".");
+}
+
+function truthy(v: unknown): boolean {
+  return v === true || v === "true" || v === "on" || v === "yes" || v === 1;
+}
+
+function resolveNewSource(body: Record<string, unknown>): string {
+  const raw = cleanText(body.source, 40);
+  if (raw === "newsletter") return cleanText(body.edition, 20) === "vendor" ? "newsletter_vendor" : "newsletter_buyer";
+  return raw;
+}
+
+async function handleNewSource(source: string, body: Record<string, unknown>, req: Request, headers: Record<string, string>): Promise<Response> {
+  const email = cleanText(body.email, 254).toLowerCase();
+  if (!EMAIL_RE.test(email)) return json({ ok: false, error: "email" }, 400, headers);
+  const name = cleanText(body.name, 60);
+  const business = cleanText(body.business, 120);
+  const vendorSlug = cleanText(body.vendor_slug, 80).toLowerCase();
+  const tradeRaw = cleanText(body.trade ?? body.industry, 60).toLowerCase();
+  const trade = TRADES.has(tradeRaw) ? tradeRaw : null;
+  const emailDomain = email.split("@")[1] ?? "";
+
+  if ((source === "vendor_claim" || source === "price_alert") && !VENDOR_DOMAINS.has(vendorSlug)) {
+    return json({ ok: false, error: "vendor_slug" }, 400, headers);
+  }
+
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+  const ipHash = (await sha256(`apc:${ip}`)).slice(0, 32);
+  const emailHash = (await sha256(`apc:${email}`)).slice(0, 32);
+  if (await rateLimited([
+    [`ip:${ipHash}`, 5, "1 hour"],
+    [`email:${emailHash}`, 3, "1 day"],
+    [`new:${source}`, 100, "1 day"],
+    ["global", 300, "1 day"],
+  ])) {
+    return json({ ok: false, error: "rate_limited" }, 429, headers);
+  }
+
+  const now = new Date().toISOString();
+  // Consent: the newsletter / price-alert opt-ins are separate checkboxes.
+  // A dedicated newsletter signup is itself the opt-in.
+  const isNewsletterSource = source === "newsletter_buyer" || source === "newsletter_vendor";
+  const newsletterOptIn = isNewsletterSource || truthy(body.newsletter_opt_in);
+  const priceAlertOptIn = source === "price_alert" || truthy(body.price_alert_opt_in);
+  const consented = newsletterOptIn || priceAlertOptIn;
+  const edition = source === "newsletter_vendor" || cleanText(body.edition, 20) === "vendor"
+    ? "vendor"
+    : (newsletterOptIn ? "buyer" : null);
+
+  let status: string | null = consented ? "subscribed" : null;
+  let domainMatch: boolean | null = null;
+  const extra: Record<string, unknown> = {};
+
+  if (source === "vendor_claim") {
+    status = "pending_review";
+    const vendorDomain = VENDOR_DOMAINS.get(vendorSlug) ?? "";
+    domainMatch = Boolean(vendorDomain) && !FREE_MAIL.has(emailDomain) &&
+      (emailDomain === vendorDomain || emailDomain.endsWith("." + vendorDomain) || baseDomain(emailDomain) === baseDomain(vendorDomain));
+    const message = cleanText(body.message ?? body.update, 1500);
+    const role = cleanText(body.role, 80);
+    // Duplicate / competing claims: same vendor, earlier claim, different email.
+    const prior = await sql`
+      select count(*)::int as total,
+             count(*) filter (where lower(email) <> ${email})::int as other_emails,
+             count(*) filter (where lower(email) = ${email})::int as same_email
+      from aiphonecompare.leads
+      where source = 'vendor_claim' and vendor_slug = ${vendorSlug}`;
+    const p = prior[0] ?? { total: 0, other_emails: 0, same_email: 0 };
+    extra.claim = {
+      message,
+      role,
+      vendor_domain: vendorDomain,
+      email_domain: emailDomain,
+      free_email_domain: FREE_MAIL.has(emailDomain),
+      prior_claims: p.total,
+      duplicate_same_email: p.same_email > 0,
+      competing_claim: p.other_emails > 0,
+      review: "pending_review: listing is not marked claimed or pricing verified until manually confirmed",
+    };
+  }
+
+  if (source === "calculator") {
+    const inputs = body.inputs && typeof body.inputs === "object" ? body.inputs as Record<string, unknown> : {};
+    const cleanInputs: Record<string, number | null> = {};
+    for (const [k, v] of Object.entries(inputs).slice(0, 12)) {
+      const key = cleanText(k, 40).replace(/[^a-z0-9_]/gi, "");
+      if (key) cleanInputs[key] = num(v, 0, 100000000);
+    }
+    extra.calculator = {
+      page: cleanText(body.page, 120),
+      inputs: cleanInputs,
+      result_summary: cleanText(body.result_summary, 600),
+    };
+  }
+
+  const payload = {
+    ...extra,
+    consent: {
+      newsletter_opt_in: newsletterOptIn,
+      price_alert_opt_in: priceAlertOptIn,
+      consented_at: consented ? now : null,
+      consent_source: consented ? source : null,
+      edition,
+      trade,
+      vendor_slug: vendorSlug || null,
+    },
+    page: cleanText(body.page, 120),
+    user_agent: cleanText(req.headers.get("user-agent"), 200),
+    submitter_email: "skipped: new capture sources never email the submitter",
+    internal_alert: null as any,
+  };
+
+  const inserted = await sql`
+    insert into aiphonecompare.leads
+      (email, name, business, industry, source, stage, payload, status, consented_at, consent_source, edition, trade, vendor_slug, work_email_domain_match)
+    values
+      (${email}, ${name || null}, ${business || null}, ${trade}, ${source}, 'lead', ${sql.json(payload)},
+       ${status}, ${consented ? now : null}, ${consented ? source : null}, ${edition}, ${trade}, ${vendorSlug || null}, ${domainMatch})
+    returning id`;
+  const leadId = inserted[0].id as string;
+
+  // Internal heads-up only (to our own inbox, never to the submitter).
+  let alert: Record<string, unknown>;
+  try {
+    const claim = extra.claim as Record<string, unknown> | undefined;
+    const rows = [
+      ["Source", source],
+      ["Lead", leadId],
+      ["Email", email],
+      ["Name", name || "(not given)"],
+      ["Business", business || "(not given)"],
+      ["Vendor", vendorSlug || "(none)"],
+      ["Trade", trade || "(none)"],
+      ["Status", status || "(none)"],
+      ["Newsletter opt-in", newsletterOptIn ? "yes" : "no"],
+      ["Price-alert opt-in", priceAlertOptIn ? "yes" : "no"],
+      ...(claim ? [
+        ["Work-email domain matches vendor", domainMatch ? "yes" : "no"],
+        ["Earlier claims for this vendor", String(claim.prior_claims)],
+        ["Competing claim (different email)", claim.competing_claim ? "yes" : "no"],
+        ["Message", String(claim.message || "(none)")],
+      ] : []),
+    ];
+    const sent = await sendEmail({
+      to: "timothy@aiphonecompare.com",
+      subject: `New ${source.replace(/_/g, " ")}${vendorSlug ? `: ${vendorSlug}` : ""}${status === "pending_review" ? " (pending review)" : ""}`,
+      html: shell(`<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14px;">${
+        rows.map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#6b6b66;">${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")
+      }</table><p>No email was sent to the person who submitted.</p>`),
+      text: rows.map(([k, v]) => `${k}: ${v}`).join("\n") + "\n\nNo email was sent to the person who submitted.",
+      tags: [{ name: "type", value: "internal" }, { name: "source", value: source }],
+    });
+    alert = { ...sent, at: new Date().toISOString() };
+  } catch (err) {
+    alert = { ok: false, error: cleanText(err instanceof Error ? err.message : String(err), 200), at: new Date().toISOString() };
+  }
+  await sql`update aiphonecompare.leads set payload = payload || ${sql.json({ internal_alert: alert } as any)} where id = ${leadId}`;
+
+  return json({ ok: true, status }, 200, headers);
+}
+
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
   const headers = cors(origin);
@@ -203,6 +448,9 @@ Deno.serve(async (req) => {
   if (cleanText(body.company_website, 200) !== "") return json({ ok: true }, 200, headers);
 
   if (cleanText(body.source, 40) === "audit") return handleAudit(body, req, headers);
+
+  const newSource = resolveNewSource(body);
+  if (NEW_SOURCES.has(newSource)) return handleNewSource(newSource, body, req, headers);
 
   const email = cleanText(body.email, 254).toLowerCase();
   if (!EMAIL_RE.test(email)) return json({ ok: false, error: "email" }, 400, headers);

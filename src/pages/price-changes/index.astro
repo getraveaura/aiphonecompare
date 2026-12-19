@@ -7,6 +7,7 @@ import vendors from '../../data/vendors.json';
 import { formatDate } from '../../lib/stories.mjs';
 import { changesByWeek, weekRangeLabel, priceChangeHeadline, summaryRest } from '../../lib/price-changes.mjs';
 import { breadcrumbNode } from '../../lib/answers.mjs';
+import Capture from '../../components/Capture.astro';
 
 const names = Object.fromEntries(vendors.map((vendor) => [vendor.slug, vendor.name]));
 const today = new Date().toISOString().slice(0, 10);
@@ -104,5 +105,8 @@ const jsonld = {
         </section>
       ))
     )}
+  </div>
+  <div class="wrap stack">
+    <Capture variant="newsletter" page="/price-changes/" idPrefix="pc" />
   </div>
 </Base>

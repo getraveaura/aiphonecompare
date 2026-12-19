@@ -13,6 +13,7 @@ import Faq from '../../components/Faq.astro';
 import SetupNextStep from '../../components/SetupNextStep.astro';
 import { PAGE_UPDATED } from '../../lib/seo-files.mjs';
 import { marketFindings, sbRangeText } from '../../lib/quotable.mjs';
+import Capture from '../../components/Capture.astro';
 const quote = quoteDirectory(vendors, models, DEFAULT_INPUT);
 const hire = hireQuote();
 const hireAi = lowestReadyMonthly(quote.priced);
@@ -136,6 +137,7 @@ const jsonld = {
     </noscript>
     <p id="calc-summary">{quoteSummary(quote)}</p>
       <p class="note referral-note">{REFERRAL_NOTE} A Visit link sits on the same line as <a href="/vendors/oncrew/">OnCrew</a>, <a href="/vendors/nextphone/">NextPhone</a>, or <a href="/vendors/rosie/">Rosie</a> when that vendor is in the table.</p>
+    <Capture variant="calculator" page="/cost/calculator/" idPrefix="costcalc" />
     <h2 class="section-title">Assumptions</h2>
     <ul id="assumptions">
       {quote.assumptions.map((item) => <li set:html={linkVendorNames(item)} />)}

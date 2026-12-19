@@ -2,7 +2,7 @@
 // easy to change. Results are already on the page; the email is optional.
 import { MAX_OPTIONS, overpayingUrl } from './overpaying.mjs';
 
-export const LEAD_ENDPOINT = 'https://muupitrhtaatzgaeghyg.supabase.co/functions/v1/apc-lead';
+export const LEAD_ENDPOINT = 'https://hpompriqkgekgsvhznci.supabase.co/functions/v1/apc-lead';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

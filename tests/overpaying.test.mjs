@@ -155,7 +155,7 @@ test('lead payload: absolute results url, matches capped at five, honeypot passe
   const input = { industry: 'dental', cost: 1000, calls: 10, minutes: 3 };
   const result = checkOverpaying(v, m, input);
   const payload = buildLeadPayload({ email: ' a@b.co ', name: ' Sam ', business: '', honeypot: 'spam.example' }, result);
-  assert.equal(LEAD_ENDPOINT, 'https://muupitrhtaatzgaeghyg.supabase.co/functions/v1/apc-lead');
+  assert.equal(LEAD_ENDPOINT, 'https://hpompriqkgekgsvhznci.supabase.co/functions/v1/apc-lead');
   assert.equal(payload.email, 'a@b.co');
   assert.equal(payload.name, 'Sam');
   assert.equal(payload.business, '');
