@@ -53,6 +53,7 @@ import { demoCallFor, pageModified } from '../../lib/demo-calls.mjs';
 import { demoCallTestFor } from '../../lib/demo-call-test.mjs';
 import { multilingualSlugs } from '../../lib/multilingual.mjs';
 import VendorProfile from '../../components/VendorProfile.astro';
+import Capture from '../../components/Capture.astro';
 import { profileFor } from '../../lib/vendor-profiles.mjs';
 import { boldParts } from '../../lib/summary-points.mjs';
 export function getStaticPaths(){ return data.map((v) => ({ params: { slug: v.slug }, props: { v } })); }
@@ -354,6 +355,14 @@ const jsonld = {
         <Checklist catches={vendorCatches} />
       </>
     )}
+    <Capture
+      variant="claim"
+      vendorSlug={v.slug}
+      vendorName={v.name}
+      vendorDomain={(() => { try { return new URL(v.website).hostname.replace(/^www\./, ''); } catch { return ''; } })()}
+      page={'/vendors/' + v.slug + '/'}
+      idPrefix="vendor"
+    />
     <section>
       <h2 class="section-title">Sources</h2>
       <ul class="sources">{v.sources.map((s) => <li><a href={s} rel="nofollow noopener">{shortUrl(s)}</a></li>)}</ul>

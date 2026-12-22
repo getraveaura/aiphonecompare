@@ -24,6 +24,7 @@ import { demoCallsForSlugs } from '../lib/demo-calls.mjs';
 import { formatDate } from '../lib/stories.mjs';
 import MultilingualArticle from './MultilingualArticle.astro';
 import { multilingualRows, MULTILINGUAL_CHECKED } from '../lib/multilingual.mjs';
+import Capture from './Capture.astro';
 const { page } = Astro.props;
 const called = demoCallsForSlugs((page.vendors || []).map((v) => v.slug));
 const calledDate = called[0]?.date || '';
@@ -180,6 +181,7 @@ const jsonld = {
     />
     <Faq items={page.faqs} />
     <AuditCta />
+    <Capture variant="newsletter" trade={page.industryKey || ''} page={page.path || Astro.url.pathname} idPrefix="best" />
   </div>
   )}
 </Base>

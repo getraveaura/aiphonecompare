@@ -1,0 +1,374 @@
+---
+// Capture forms added Dec 19 2026 (vendor claim + capture spec).
+// variant: "claim" (vendor page), "calculator", "newsletter".
+// Newsletter and price-alert opt-ins are separate checkboxes, unchecked by default.
+// New sources never email the person who submits; see supabase/functions/apc-lead.
+import vendors from '../data/vendors.json';
+
+interface Props {
+  variant: 'claim' | 'calculator' | 'newsletter';
+  vendorSlug?: string;
+  vendorName?: string;
+  vendorDomain?: string;
+  trade?: string;
+  page?: string;
+  idPrefix?: string;
+}
+const { variant, vendorSlug = '', vendorName = '', vendorDomain = '', trade = '', page = '', idPrefix = variant } = Astro.props;
+const trades = [
+  ['all', 'All industries'],
+  ['dental', 'Dental'],
+  ['medical', 'Medical'],
+  ['legal', 'Legal'],
+  ['home-services', 'Home services (plumbing, HVAC, roofing)'],
+  ['med-spa', 'Med spa'],
+  ['chiropractic', 'Chiropractic'],
+  ['auto-repair', 'Auto repair'],
+  ['property-management', 'Property management'],
+  ['other', 'Other'],
+];
+const tradeValue = trades.some(([v]) => v === trade) ? trade : '';
+const p = idPrefix;
+const vendorOptions = [...vendors].sort((a, b) => a.name.localeCompare(b.name));
+---
+{variant === 'claim' && (
+  <section class="capture-block story-card" id="claim-listing" aria-labelledby={p + '-claim-heading'} data-capture-block>
+    <h2 id={p + '-claim-heading'} class="section-title">Claim or update this listing</h2>
+    <p>Work at {vendorName}? Tell us what to confirm or correct. We check every request by hand before anything on this page changes, so sending this form does not change the listing.</p>
+    <form class="calc-form capture-form" data-capture="vendor_claim" data-vendor-slug={vendorSlug} data-vendor-domain={vendorDomain} data-page={page} novalidate>
+      <div>
+        <label for={p + '-claim-name'}>Your name</label>
+        <input id={p + '-claim-name'} name="name" type="text" autocomplete="name" maxlength="60">
+      </div>
+      <div>
+        <label for={p + '-claim-email'}>Work email</label>
+        <input id={p + '-claim-email'} name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby={p + '-claim-email-hint ' + p + '-claim-domain'}>
+        <p id={p + '-claim-email-hint'} class="hint">An email at {vendorDomain || (vendorName + "'s own website domain")} helps us confirm you work there.</p>
+        <p id={p + '-claim-domain'} class="hint capture-domain" aria-live="polite"></p>
+      </div>
+      <div>
+        <label for={p + '-claim-role'}>Your role (optional)</label>
+        <input id={p + '-claim-role'} name="role" type="text" autocomplete="organization-title" maxlength="80">
+      </div>
+      <div>
+        <label for={p + '-claim-message'}>What should we confirm or update?</label>
+        <textarea id={p + '-claim-message'} name="message" rows="4" maxlength="1500" placeholder="For example: our starting price changed, or please confirm the details are right."></textarea>
+      </div>
+      <fieldset class="capture-opts">
+        <legend>Optional email updates</legend>
+        <label for={p + '-claim-news'}>
+          <input id={p + '-claim-news'} name="newsletter_opt_in" type="checkbox" value="yes">
+          <span>Also send me AI Receptionist Market Watch, the biweekly vendor edition on competitor price and feature changes.</span>
+        </label>
+      </fieldset>
+      <div class="vh" aria-hidden="true">
+        <label for={p + '-claim-hp'}>Company website</label>
+        <input id={p + '-claim-hp'} name="company_website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+      <button class="btn btn-primary" type="submit">Send for review</button>
+      <p class="capture-status note" role="status" aria-live="polite" tabindex="-1"></p>
+    </form>
+    <p class="note">We store your request in a database table the public can't read and review it by hand. We don't email you from this form. Details are in the <a href="/privacy/">privacy policy</a>.</p>
+
+    <div class="capture-sub" id="price-alerts">
+      <h3 id={p + '-alert-heading'}>Get price-change alerts for {vendorName}</h3>
+      <p>Leave your email and we'll note that you want to hear when {vendorName}'s listed price changes. Alerts start only after we confirm our mailing setup.</p>
+      <form class="calc-form capture-form" data-capture="price_alert" data-vendor-slug={vendorSlug} data-page={page} novalidate aria-labelledby={p + '-alert-heading'}>
+        <div>
+          <label for={p + '-alert-email'}>Email</label>
+          <input id={p + '-alert-email'} name="email" type="email" autocomplete="email" required maxlength="254">
+        </div>
+        <fieldset class="capture-opts">
+          <legend>Optional</legend>
+          <label for={p + '-alert-news'}>
+            <input id={p + '-alert-news'} name="newsletter_opt_in" type="checkbox" value="yes">
+            <span>Also send me Missed Call Money, the biweekly buyer edition on price changes and hidden fees.</span>
+          </label>
+        </fieldset>
+        <div class="vh" aria-hidden="true">
+          <label for={p + '-alert-hp'}>Company website</label>
+          <input id={p + '-alert-hp'} name="company_website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+        <button class="btn btn-ghost" type="submit">Get price-change alerts</button>
+        <p class="capture-status note" role="status" aria-live="polite" tabindex="-1"></p>
+      </form>
+      <p class="note">See the full log on <a href="/price-changes/">price changes</a>. <a href="/badge/#share-kit">Vendor? Get your free "Listed on aiphonecompare" badge and share kit</a>. Details are in the <a href="/privacy/">privacy policy</a>.</p>
+    </div>
+  </section>
+)}
+
+{variant === 'calculator' && (
+  <section class="capture-block story-card" id="email-breakdown" aria-labelledby={p + '-calc-heading'} data-capture-block>
+    <h2 id={p + '-calc-heading'} class="section-title">Save my cost breakdown + cheaper alternatives</h2>
+    <p>Leave your email and we'll save the numbers you entered with your request. Nothing is emailed to you yet.</p>
+    <form class="calc-form capture-form" data-capture="calculator" data-page={page} novalidate>
+      <div>
+        <label for={p + '-calc-email'}>Email</label>
+        <input id={p + '-calc-email'} name="email" type="email" autocomplete="email" required maxlength="254">
+      </div>
+      <fieldset class="capture-opts">
+        <legend>Optional email updates</legend>
+        <label for={p + '-calc-news'}>
+          <input id={p + '-calc-news'} name="newsletter_opt_in" type="checkbox" value="yes">
+          <span>Also send me Missed Call Money, the biweekly buyer edition on price changes and hidden fees.</span>
+        </label>
+      </fieldset>
+      <div class="vh" aria-hidden="true">
+        <label for={p + '-calc-hp'}>Company website</label>
+        <input id={p + '-calc-hp'} name="company_website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+      <button class="btn btn-primary" type="submit">Save my breakdown</button>
+      <p class="capture-status note" role="status" aria-live="polite" tabindex="-1"></p>
+    </form>
+    <p class="note">We store your email and the numbers you entered in a database table the public can't read. Details are in the <a href="/privacy/">privacy policy</a>.</p>
+  </section>
+)}
+
+{variant === 'newsletter' && (
+  <section class="capture-block story-card" id="price-index-signup" aria-labelledby={p + '-news-heading'} data-capture-block>
+    <h2 id={p + '-news-heading'} class="section-title">Biweekly AI Receptionist Price Index &amp; alerts</h2>
+    <p>Every two weeks: price changes, hidden fees, and best-value picks from our dated price checks. Pick the edition that fits you.</p>
+    <form class="calc-form capture-form" data-capture="newsletter" data-page={page} novalidate>
+      <div>
+        <label for={p + '-news-email'}>Email</label>
+        <input id={p + '-news-email'} name="email" type="email" autocomplete="email" required maxlength="254">
+      </div>
+      <div>
+        <label for={p + '-news-trade'}>Your industry</label>
+        <select id={p + '-news-trade'} name="trade">
+          {trades.map(([value, label]) => <option value={value} selected={value === tradeValue}>{label}</option>)}
+        </select>
+      </div>
+      <fieldset class="capture-opts">
+        <legend>Which edition? (optional)</legend>
+        <label for={p + '-news-buyer'}>
+          <input id={p + '-news-buyer'} name="edition_buyer" type="checkbox" value="yes">
+          <span>Missed Call Money: buyer edition for business owners.</span>
+        </label>
+        <label for={p + '-news-vendor'}>
+          <input id={p + '-news-vendor'} name="edition_vendor" type="checkbox" value="yes">
+          <span>AI Receptionist Market Watch: vendor edition for AI receptionist companies.</span>
+        </label>
+      </fieldset>
+      <fieldset class="capture-opts">
+        <legend>Price-change alerts (optional)</legend>
+        <label for={p + '-news-alert-on'}>
+          <input id={p + '-news-alert-on'} name="price_alert_opt_in" type="checkbox" value="yes">
+          <span>Also alert me when one vendor's listed price changes:</span>
+        </label>
+        <label for={p + '-news-vendor-slug'} class="capture-select-label">Vendor</label>
+        <select id={p + '-news-vendor-slug'} name="vendor_slug">
+          <option value="">Choose a vendor</option>
+          {vendorOptions.map((v) => <option value={v.slug}>{v.name}</option>)}
+        </select>
+      </fieldset>
+      <div class="vh" aria-hidden="true">
+        <label for={p + '-news-hp'}>Company website</label>
+        <input id={p + '-news-hp'} name="company_website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+      <button class="btn btn-primary" type="submit">Sign up</button>
+      <p class="capture-status note" role="status" aria-live="polite" tabindex="-1"></p>
+    </form>
+    <p class="note">Signing up means you agree to receive the edition you picked. We store your email, industry and choices in a database table the public can't read. Issues start only after we confirm our mailing setup. Details are in the <a href="/privacy/">privacy policy</a>.</p>
+  </section>
+)}
+
+<style>
+  .capture-block { display: grid; gap: 10px; }
+  .capture-block > p { margin: 0; }
+  .capture-block .section-title { margin-bottom: 0; }
+  .capture-form { max-width: 36rem; }
+  .capture-form textarea {
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font: 1rem/1.4 var(--sans);
+    resize: vertical;
+  }
+  .capture-form .btn { justify-self: start; }
+  .capture-opts { border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px 8px; margin: 0; }
+  .capture-select-label { font-weight: 600; margin-top: 6px; }
+  .capture-domain:empty { display: none; }
+  .capture-sub { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 6px; display: grid; gap: 8px; }
+  .capture-sub h3 { margin: 0; font-size: 1.2rem; }
+  .capture-sub p { margin: 0; }
+  .capture-status:empty { display: none; }
+  .capture-status[data-state="error"] { color: #8a2f1d; }
+  .capture-status:focus { outline: 2px solid var(--pine); outline-offset: 2px; }
+</style>
+
+<script>
+  import { LEAD_ENDPOINT, validEmail } from '../lib/leads.mjs';
+  import { newsletterPayload } from '../../supabase/functions/_shared/capture-consent.mjs';
+  import { track } from '../lib/analytics.mjs';
+
+  const EVENT_FOR = {
+    vendor_claim: 'vendor_claim_submit',
+    price_alert: 'price_alert_submit',
+    calculator: 'calculator_capture_submit',
+    newsletter: 'newsletter_submit',
+  };
+
+  function calculatorSnapshot(page) {
+    const val = (id) => {
+      const el = document.getElementById(id);
+      if (!el || el.value === '') return null;
+      const n = Number(el.value);
+      return Number.isFinite(n) ? n : null;
+    };
+    const inputs = {};
+    if (page.startsWith('/missed-call-calculator')) {
+      inputs.calls_per_week = val('calls');
+      inputs.missed_pct = val('missed');
+      inputs.booking_pct = val('customers');
+      inputs.job_value = val('job');
+      const est = (document.getElementById('estimate')?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 600);
+      return { inputs, trade: '', summary: est };
+    }
+    inputs.calls = val('calls');
+    inputs.minutes = val('minutes');
+    inputs.after_hours_pct = val('after');
+    const ind = document.getElementById('industry');
+    return { inputs, trade: ind?.value || '', summary: (document.getElementById('calc-summary')?.textContent || '').trim().slice(0, 600) };
+  }
+
+  document.querySelectorAll('form.capture-form').forEach((form) => {
+    const kind = form.dataset.capture || '';
+    const status = form.querySelector('.capture-status');
+    const button = form.querySelector('button[type="submit"]');
+    const emailInput = form.querySelector('input[name="email"]');
+    if (!status || !button || !emailInput) return;
+
+    if (kind === 'vendor_claim') {
+      const domain = (form.dataset.vendorDomain || '').toLowerCase();
+      const hint = form.querySelector('.capture-domain');
+      emailInput.addEventListener('input', () => {
+        if (!hint) return;
+        const d = (emailInput.value.split('@')[1] || '').toLowerCase().trim();
+        if (!d || !domain) { hint.textContent = ''; return; }
+        const base = (h) => h.split('.').slice(-2).join('.');
+        hint.textContent = d === domain || d.endsWith('.' + domain) || base(d) === base(domain)
+          ? 'Thanks, this email matches the vendor website domain.'
+          : 'This email is not on the vendor website domain. You can still send it; we may ask for one more detail to confirm.';
+      });
+    }
+
+    const say = (text, state) => {
+      status.textContent = text;
+      status.dataset.state = state;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const email = String(data.get('email') || '').trim();
+      emailInput.removeAttribute('aria-invalid');
+      if (!validEmail(email)) {
+        say('Please enter an email address like name@company.com.', 'error');
+        emailInput.setAttribute('aria-invalid', 'true');
+        emailInput.focus();
+        return;
+      }
+      const page = form.dataset.page || location.pathname;
+      const payload = {
+        email: email.toLowerCase(),
+        company_website: String(data.get('company_website') || ''),
+        page,
+      };
+      let source = kind;
+      let edition = '';
+      let trade = '';
+      const vendorSlug = form.dataset.vendorSlug || '';
+
+      if (kind === 'vendor_claim') {
+        payload.source = 'vendor_claim';
+        payload.vendor_slug = vendorSlug;
+        payload.name = String(data.get('name') || '');
+        payload.role = String(data.get('role') || '');
+        payload.message = String(data.get('message') || '');
+        payload.newsletter_opt_in = data.get('newsletter_opt_in') === 'yes';
+        if (payload.newsletter_opt_in) { edition = 'vendor'; payload.edition = 'vendor'; }
+      } else if (kind === 'price_alert') {
+        payload.source = 'price_alert';
+        payload.vendor_slug = vendorSlug;
+        payload.newsletter_opt_in = data.get('newsletter_opt_in') === 'yes';
+      } else if (kind === 'calculator') {
+        const snap = calculatorSnapshot(page);
+        payload.source = 'calculator';
+        payload.inputs = snap.inputs;
+        payload.result_summary = snap.summary;
+        if (snap.trade) { payload.trade = snap.trade; trade = snap.trade; }
+        payload.newsletter_opt_in = data.get('newsletter_opt_in') === 'yes';
+        if (payload.newsletter_opt_in) edition = 'buyer';
+      } else if (kind === 'newsletter') {
+        const buyer = data.get('edition_buyer') === 'yes';
+        const vendor = data.get('edition_vendor') === 'yes';
+        const alertOn = data.get('price_alert_opt_in') === 'yes';
+        const alertVendor = String(data.get('vendor_slug') || '');
+        trade = String(data.get('trade') || '');
+        if (!buyer && !vendor && !alertOn) {
+          say('Please tick at least one edition, or the price-change alert.', 'error');
+          form.querySelector('input[name="edition_buyer"]')?.focus();
+          return;
+        }
+        if (alertOn && !alertVendor) {
+          say('Please choose the vendor for price-change alerts, or untick that option.', 'error');
+          form.querySelector('select[name="vendor_slug"]')?.focus();
+          return;
+        }
+        payload.trade = trade;
+        if (buyer || vendor) {
+          // editions lists every ticked edition, so ticking both keeps both.
+          const nl = newsletterPayload({ buyer, vendor, alertOn, alertVendor, trade });
+          Object.assign(payload, nl);
+          source = nl.source;
+          edition = nl.editions.length === 2 ? 'buyer+vendor' : nl.editions[0];
+        } else {
+          source = 'price_alert';
+          payload.source = 'price_alert';
+          payload.vendor_slug = alertVendor;
+        }
+      }
+
+      button.disabled = true;
+      say('Sending…', 'ok');
+      let code = 0;
+      let ok = false;
+      try {
+        const response = await fetch(LEAD_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        code = response.status;
+        const body = await response.json().catch(() => null);
+        ok = response.ok && body?.ok === true;
+      } catch {
+        code = 0;
+      }
+      button.disabled = false;
+      const props = { source };
+      if (edition) props.edition = edition;
+      if (trade) props.trade = trade;
+      const vs = String(payload.vendor_slug || vendorSlug || '');
+      if (vs) props.vendor_slug = vs;
+      if (ok) {
+        say(kind === 'vendor_claim'
+          ? 'Thanks. Your request is saved and waiting for review. Nothing on this listing changes until we check it.'
+          : 'Thanks. Your request is saved. We will not email you until our mailing setup is confirmed.', 'ok');
+        form.reset();
+        status.focus();
+        track(EVENT_FOR[kind] || 'lead_submit', props);
+      } else {
+        say(code === 429
+          ? 'Too many tries from this connection. Please wait a bit, then try again.'
+          : 'That did not save. Please try again, or email timothy@aiphonecompare.com.', 'error');
+        status.focus();
+        track('capture_submit_failed', { ...props, status: code });
+      }
+    });
+  });
+</script>

@@ -5,15 +5,17 @@ import { breadcrumbNode } from '../lib/answers.mjs';
 const SITE = 'https://aiphonecompare.com';
 const pageUrl = new URL('/badge/', Astro.site).href;
 const site = new URL('/', Astro.site).href;
-const description = 'A free badge for AI receptionist vendors listed on aiphonecompare, linking to their verified listing.';
+const description = 'A free badge for AI receptionist vendors listed on aiphonecompare, linking to their listing.';
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebPage', name: 'Listed on aiphonecompare badge', url: pageUrl, description, isPartOf: { '@id': `${site}#website` } },
+    { '@type': 'WebPage', name: 'Listed on aiphonecompare badge', url: pageUrl, description, isPartOf: { '@id': '${site}#website' } },
     breadcrumbNode([['Home', site], ['Badge', pageUrl]]),
   ],
 };
 const snip = (v) => `<a href="${SITE}/vendors/${v.slug}/" rel="noopener"><img src="${SITE}/badge.svg" alt="Listed on aiphonecompare" width="200" height="44"></a>`;
+const social = (v) => `${v.name} is listed on aiphonecompare, an independent comparison of AI receptionist prices. See our listing with sourced, dated pricing: ${SITE}/vendors/${v.slug}/`;
+const email = (v) => `Subject: ${v.name} is listed on aiphonecompare\n\nHi,\n\n${v.name} is listed on aiphonecompare, an independent comparison of AI receptionist prices for small businesses. Our listing shows the pricing we found on its own pages, with the source and the date we checked it:\n${SITE}/vendors/${v.slug}/\n\nIf anything on the listing is out of date, you can ask us to review it here: ${SITE}/vendors/${v.slug}/#claim-listing`;
 ---
 <Base title="Listed on aiphonecompare badge" description={description} jsonld={jsonld}>
   <header class="page-intro">
@@ -24,14 +26,92 @@ const snip = (v) => `<a href="${SITE}/vendors/${v.slug}/" rel="noopener"><img sr
   </header>
   <div class="wrap stack">
     <p><img src="/badge.svg" alt="Listed on aiphonecompare" width="200" height="44"/></p>
-    <p class="note">Snippets use https://aiphonecompare.com.</p>
+    <p class="note">The badge says only that a vendor is listed here. It is not an endorsement, a ranking, or a "pricing verified" mark. If we confirm a vendor's pricing with that vendor, any verified note will show the date it was checked. Snippets use https://aiphonecompare.com.</p>
+
+    <section class="story-card share-kit" id="share-kit" aria-labelledby="share-kit-heading">
+      <h2 id="share-kit-heading" class="section-title">Vendor share kit</h2>
+      <p>Pick your company to get a ready-to-use social post and email blurb. Please keep the wording neutral: the badge means "listed", not "recommended".</p>
+      <div class="share-pick">
+        <label for="share-vendor">Your company</label>
+        <select id="share-vendor">
+          {data.map((v) => <option value={v.slug}>{v.name}</option>)}
+        </select>
+      </div>
+      {data.map((v, i) => (
+        <div class="share-for" data-share-for={v.slug} hidden={i !== 0}>
+          <p class="note" id={'soc-l-' + v.slug}>Social post for {v.name}</p>
+          <pre tabindex="0" aria-labelledby={'soc-l-' + v.slug}><code id={'soc-' + v.slug}>{social(v)}</code></pre>
+          <button class="btn btn-ghost copy-btn" type="button" data-copy={'soc-' + v.slug} data-kind="social" data-vendor={v.slug}>Copy social post</button>
+          <p class="note" id={'em-l-' + v.slug}>Email blurb for {v.name}</p>
+          <pre tabindex="0" aria-labelledby={'em-l-' + v.slug}><code id={'em-' + v.slug}>{email(v)}</code></pre>
+          <button class="btn btn-ghost copy-btn" type="button" data-copy={'em-' + v.slug} data-kind="email" data-vendor={v.slug}>Copy email blurb</button>
+          <p class="note"><a href={'/vendors/' + v.slug + '/#claim-listing'}>Claim or update the {v.name} listing</a></p>
+        </div>
+      ))}
+      <p class="copy-status note" role="status" aria-live="polite"></p>
+      <p class="note">Already claimed your listing? If you want more visibility, see the <a href="/get-featured/">sponsored spotlight</a> or a <a href="/competitor-check-up/">competitor check-up</a>. Sponsored spots are always labeled and never change listings, order or verified prices.</p>
+    </section>
+
     <h2 class="section-title">Embed snippets</h2>
     {data.map((v) => (
       <section class="snippet">
-        <h3 id={v.slug}><a href={`/vendors/${v.slug}/`}>{v.name}</a></h3>
-        <p class="note" id={`l-${v.slug}`}>HTML embed code for {v.name}</p>
-        <pre id={`s-${v.slug}`} tabindex="0" aria-labelledby={`l-${v.slug}`}><code>{snip(v)}</code></pre>
+        <h3 id={v.slug}><a href={'/vendors/' + v.slug + '/'}>{v.name}</a></h3>
+        <p class="note" id={'l-' + v.slug}>HTML embed code for {v.name}</p>
+        <pre id={'s-' + v.slug} tabindex="0" aria-labelledby={'l-' + v.slug}><code>{snip(v)}</code></pre>
+        <p><button class="btn btn-ghost copy-btn" type="button" data-copy={'s-' + v.slug} data-kind="embed" data-vendor={v.slug}>Copy embed code</button></p>
       </section>
     ))}
+    <p class="copy-status note" role="status" aria-live="polite"></p>
   </div>
 </Base>
+
+<style>
+  .share-kit { display: grid; gap: 10px; }
+  .share-kit p { margin: 0; }
+  .share-pick { display: grid; gap: 4px; max-width: 24rem; }
+  .share-pick label { font-weight: 600; }
+  .share-pick select { min-height: 2.75rem; padding: 0.4rem 0.7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: 1rem/1.4 var(--sans); }
+  .share-for { display: grid; gap: 8px; justify-items: start; }
+  .share-for[hidden] { display: none; }
+  .share-for pre { width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .snippet pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .copy-status:empty { display: none; }
+</style>
+
+<script>
+  import { track } from '../lib/analytics.mjs';
+  const picker = document.getElementById('share-vendor');
+  picker?.addEventListener('change', () => {
+    document.querySelectorAll('[data-share-for]').forEach((el) => { el.hidden = el.dataset.shareFor !== picker.value; });
+  });
+  if (picker && location.hash.length > 1) {
+    const want = decodeURIComponent(location.hash.slice(1));
+    if ([...picker.options].some((o) => o.value === want)) {
+      picker.value = want;
+      picker.dispatchEvent(new Event('change'));
+    }
+  }
+  document.querySelectorAll('button.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const target = document.getElementById(btn.dataset.copy || '');
+      const text = target?.textContent || '';
+      const local = btn.closest('.share-kit')?.querySelector('.copy-status')
+        || btn.parentElement?.parentElement?.querySelector('.copy-status')
+        || document.querySelector('.copy-status');
+      try {
+        await navigator.clipboard.writeText(text);
+        if (local) local.textContent = 'Copied.';
+        track('badge_copy', { kind: btn.dataset.kind || '', vendor_slug: btn.dataset.vendor || '' });
+      } catch {
+        if (local) local.textContent = 'Copy did not work in this browser. Select the code and copy it yourself.';
+        if (target) {
+          const range = document.createRange();
+          range.selectNodeContents(target);
+          const sel = window.getSelection();
+          sel?.removeAllRanges();
+          sel?.addRange(range);
+        }
+      }
+    });
+  });
+</script>
