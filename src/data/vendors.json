@@ -1448,7 +1448,7 @@
     "free_trial": "",
     "human_handoff": "Urgent calls are transferred to whoever is on call. The pages say a very upset caller or an odd question is handed to you, or it takes a message.",
     "hipaa_baa": "",
-    "integrations": "Books into Google Calendar and Outlook. Jobber, Housecall Pro, and ServiceTitan are named only as “ask on the setup call what I can connect today.” The contractor page also names JobNimbus and Buildertrend that way.",
+    "integrations": "Books into Google Calendar and Outlook. Jobber, Housecall Pro, ServiceTitan, JobNimbus, and Buildertrend work via MCP.",
     "industries": [
       "plumbing"
     ],
