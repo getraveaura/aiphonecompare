@@ -1581,22 +1581,25 @@
     "name": "AI Receptionist",
     "website": "https://ai-receptionist.com",
     "starting_price": "Essential $14/mo for 75 voice minutes ($140/year); Starter $39/mo for 200 voice minutes ($399/year); Solopreneur $99/mo for 350 voice minutes ($999/year); Business $199/mo for 1,000 voice minutes ($1,999/year); extra minutes $0.25/min",
-    "billing_model": "Monthly plan for included voice minutes, then $0.25 a minute",
-    "free_trial": "7-day free trial, no card. The trial includes 30 minutes of live calls",
-    "human_handoff": "Every plan lists call transfers. Essential transfers to one number",
+    "billing_model": "Monthly plan for included voice minutes, then $0.25 a minute via Booster Pack",
+    "free_trial": "7-day free trial, no card, 30 minutes of live calls",
+    "human_handoff": "Every plan lists call transfers. Essential, Starter, and Solopreneur transfer to a single number. Business transfers to multiple numbers",
     "hipaa_baa": "",
-    "integrations": "Google Calendar on every plan. Zapier and MCP connected apps from Starter up",
+    "integrations": "Google Calendar on every plan. Google Voice forwarding on every plan. Zapier and MCP connected apps from Starter up",
     "industries": [],
-    "notes": "Sold at ai-receptionist.com. No setup fee. The page says service is for the United States and Canada. Extra minutes are a Booster Pack at $0.25 a minute. The page does not print a minimum pack size. Transfer minutes and text messages have separate rates that depend on the destination, so they are not one printed price.",
+    "notes": "Sold at ai-receptionist.com. This is not aireceptionist.com. No setup fee. The page says service is for the United States and Canada, billed in US dollars. Extra minutes are a Booster Pack at $0.25 a minute. The page does not print a minimum pack size. Transfer minutes and text messages have separate rates that depend on the destination, so they are not one printed price. The official site says 30 languages.",
     "sponsored": false,
     "sources": [
-      "https://ai-receptionist.com/pricing"
+      "https://ai-receptionist.com/pricing",
+      "https://ai-receptionist.com/",
+      "https://ai-receptionist.com/help/",
+      "https://ai-receptionist.com/reviews/"
     ],
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-28",
     "price_check": {
-      "date": "2026-12-07",
+      "date": "2026-12-28",
       "result": "confirmed",
-      "note": "Read on ai-receptionist.com/pricing on 7 December 2026. Essential is $14 a month for 75 voice minutes, Starter $39 for 200, Solopreneur $99 for 350, and Business $199 for 1,000. Each plan prints extra minutes at $0.25 a minute."
+      "note": "Read on 28 December 2026. ai-receptionist.com/pricing: Essential is $14 a month for 75 voice minutes, Starter $39 for 200, Solopreneur $99 for 350, and Business $199 for 1,000. Each plan prints extra minutes at $0.25 a minute. Booster Pack minutes never expire. The page does not print a minimum pack size. 7-day free trial, no credit card, 30 minutes of live calls. No setup fees or contracts. Service is for the United States and Canada. Official pages say 30 languages. HIPAA or a BAA is not mentioned on the homepage, pricing, help, or reviews pages checked that day."
     }
   },
   {
