@@ -1,0 +1,225 @@
+---
+import {
+  AI_RECEPTIONIST_ANSWERS,
+  AI_RECEPTIONIST_BILLING,
+  AI_RECEPTIONIST_BILLS,
+  AI_RECEPTIONIST_PLAN_ADDS,
+  AI_RECEPTIONIST_PLANS,
+  AI_RECEPTIONIST_SOURCES,
+  AI_RECEPTIONIST_WATCH,
+} from '../lib/ai-receptionist.mjs';
+const { minutes, trial, volume, goodcall, echowin } = AI_RECEPTIONIST_ANSWERS;
+---
+<section class="airc" aria-labelledby="airc-plans">
+  <h3 id="airc-plans">What each plan costs</h3>
+  <p>The $14 plan is real. Here is what each plan buys, from the official pricing page checked December 28, 2026. A starting price is not a monthly bill.</p>
+  <div class="tablewrap" tabindex="0">
+    <table class="compare">
+      <caption>AI-Receptionist.com plans as printed on <a href={AI_RECEPTIONIST_SOURCES.pricing} rel="nofollow noopener">ai-receptionist.com/pricing</a>, checked December 28, 2026. Extra minutes are $0.25 each on every paid plan.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Plan</th>
+          <th scope="col">Monthly</th>
+          <th scope="col">Yearly</th>
+          <th scope="col">Voice minutes / month</th>
+          <th scope="col">Extra minutes</th>
+          <th scope="col">Calls at once</th>
+        </tr>
+      </thead>
+      <tbody>
+        {AI_RECEPTIONIST_PLANS.map((row) => (
+          <tr>
+            <th scope="row">{row.name}</th>
+            <td data-label="Monthly">{row.monthly}</td>
+            <td data-label="Yearly">{row.yearly}</td>
+            <td data-label="Voice minutes / month">{row.minutes}</td>
+            <td data-label="Extra minutes">{row.extra}</td>
+            <td data-label="Calls at once">{row.calls}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="takeaway">Takeaway: Essential is $14 for 75 voice minutes. The higher plans buy more minutes and more calls at once.</p>
+
+  <h3 id="airc-adds">What you get as you move up</h3>
+  <p>The official feature table lists what each plan adds. Only those rows are here.</p>
+  <ul class="airc-list">
+    {AI_RECEPTIONIST_PLAN_ADDS.map((row) => (
+      <li><strong>{row.plan}.</strong> {row.text}</li>
+    ))}
+  </ul>
+  <p class="takeaway">Takeaway: Google Calendar booking is on every plan. Zapier and MCP connected apps start at Starter.</p>
+
+  <h3 id="airc-minutes">Ran out of minutes? Here's what happens</h3>
+  <p>{minutes}</p>
+  <p>Each plan also has monthly limits for transferred minutes and texts: 40 / 50 / 175 / 500 on Essential, Starter, Solopreneur, and Business. Those rates depend on the destination.</p>
+  <div class="airc-watch">
+    {AI_RECEPTIONIST_WATCH.map((item) => (
+      <aside class="airc-callout" role="note">
+        <p class="airc-callout-label">Watch out for</p>
+        <p><strong>{item.title}.</strong> {item.text}</p>
+      </aside>
+    ))}
+  </div>
+  <p class="takeaway">Takeaway: extra voice minutes are $0.25 each, pack size is not published, and transfers and texts are billed separately.</p>
+
+  <h3 id="airc-examples">What your real bill looks like</h3>
+  <p>{volume}</p>
+  <p>These examples use this site's usual assumption: calls of 3 minutes. They are our calculation from the printed plan prices and the $0.25 extra-minute rate. Because Booster Pack size is not published, a real bill depends on the pack the buyer chooses. Transfer and text charges are not included. The same totals are on the <a href="/cost/">cost page</a>.</p>
+  <div class="airc-bills">
+    {AI_RECEPTIONIST_BILLS.map((row) => (
+      <article class="airc-card">
+        <p class="airc-kicker">{row.calls} calls a month</p>
+        <p class="airc-bill">{row.bill}</p>
+        <p>{row.minutes} minutes</p>
+        <p class="airc-math">{row.math}</p>
+        <p class="airc-fine">our calculation · voice minutes only · Booster Pack size not published</p>
+      </article>
+    ))}
+  </div>
+  <div class="tablewrap" tabindex="0">
+    <table class="compare">
+      <caption>Lowest AI-Receptionist.com bill at 50, 150, and 300 calls of 3 minutes. Our calculation from printed rates, checked December 28, 2026. Voice minutes only.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Calls a month</th>
+          <th scope="col">Minutes</th>
+          <th scope="col">Lowest AI-Receptionist.com bill</th>
+          <th scope="col">How</th>
+        </tr>
+      </thead>
+      <tbody>
+        {AI_RECEPTIONIST_BILLS.map((row) => (
+          <tr>
+            <th scope="row">{row.calls}</th>
+            <td data-label="Minutes">{row.minutes}</td>
+            <td data-label="Lowest AI-Receptionist.com bill">{row.bill} (our calculation)</td>
+            <td data-label="How">{row.math}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="takeaway">Takeaway: 50 calls lands on Essential plus extra minutes, 150 on Starter plus extra minutes, and 300 fits Business.</p>
+
+  <h3 id="airc-compare">Three services, three ways of billing</h3>
+  <p>{goodcall}</p>
+  <p>{echowin}</p>
+  <div class="airc-bills airc-models">
+    {AI_RECEPTIONIST_BILLING.map((row) => (
+      <article class="airc-card">
+        <p class="airc-kicker">{row.rule}</p>
+        <h4>{row.internal ? <a href={row.internal}>{row.name}</a> : row.name}</h4>
+        <dl>
+          <div><dt>Starting price</dt><dd>{row.start}</dd></div>
+          <div><dt>What's included</dt><dd>{row.included}</dd></div>
+          <div><dt>Extra usage</dt><dd>{row.extra}</dd></div>
+          <div><dt>Number fee</dt><dd>{row.number}</dd></div>
+          <div><dt>Trial</dt><dd>{row.trial}</dd></div>
+        </dl>
+        <p class="airc-fine"><a href={row.href} rel="nofollow noopener">{row.source}</a> · checked December 28, 2026</p>
+      </article>
+    ))}
+  </div>
+  <p>Different billing rules mean the lowest starting price is not always the lowest bill.</p>
+  <div class="tablewrap" tabindex="0">
+    <table class="compare">
+      <caption>How AI-Receptionist.com, Goodcall, and echowin bill. Regular prices from each company's own pricing page, checked December 28, 2026. No overall winner.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Company</th>
+          <th scope="col">How it bills</th>
+          <th scope="col">Starting price</th>
+          <th scope="col">What's included</th>
+          <th scope="col">Extra usage</th>
+          <th scope="col">Number fee</th>
+          <th scope="col">Trial</th>
+        </tr>
+      </thead>
+      <tbody>
+        {AI_RECEPTIONIST_BILLING.map((row) => (
+          <tr>
+            <th scope="row">{row.internal ? <a href={row.internal}>{row.name}</a> : row.name}</th>
+            <td data-label="How it bills">{row.rule}</td>
+            <td data-label="Starting price">{row.start}</td>
+            <td data-label="What's included">{row.included}</td>
+            <td data-label="Extra usage">{row.extra}</td>
+            <td data-label="Number fee">{row.number}</td>
+            <td data-label="Trial">{row.trial}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Goodcall counts each phone number once a month, however many times that person calls, so a call count alone is not its bill. echowin adds $10 a month for a number and bills per started minute. Compare the billing styles on <a href="/cost/billing-models/">how answering services bill</a>. Goodcall's listing is on <a href="/vendors/goodcall/">Goodcall pricing and review</a>. Other Goodcall options are on <a href="/alternatives/goodcall/">Goodcall alternatives</a>.</p>
+  <p class="takeaway">Takeaway: compare your own minutes and number of different callers. Do not pick from the starting price alone.</p>
+
+  <h3 id="airc-trial">Try it for a week before you pay a cent</h3>
+  <p>{trial}</p>
+  <p>The pricing FAQ says you can change plans at any time. Plans can be upgraded or downgraded from the dashboard.</p>
+  <p class="takeaway">Takeaway: you can test live calls for a week with no card, and the pricing page says there is no setup fee or contract.</p>
+</section>
+
+<style>
+  .airc h3 { margin: 1.6rem 0 0.45rem; }
+  .airc h3:first-child { margin-top: 0; }
+  .airc h4 { margin: 0 0 0.6rem; font-size: 1.15rem; }
+  .airc-list { margin: 0.4rem 0 0; padding-left: 1.2rem; display: grid; gap: 8px; }
+  .airc-list li { line-height: 1.5; }
+  .takeaway { color: var(--ink-soft); }
+  .airc-watch { display: grid; gap: 10px; margin: 14px 0; }
+  .airc-callout {
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--pine);
+    border-radius: var(--radius);
+  }
+  .airc-callout p { margin: 0; }
+  .airc-callout-label {
+    margin: 0 0 4px;
+    color: var(--pine-deep);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .airc-bills {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0 18px;
+  }
+  .airc-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 18px 18px;
+    box-shadow: var(--shadow);
+  }
+  .airc-card p { margin: 0 0 6px; }
+  .airc-kicker {
+    color: var(--pine-deep);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .airc-bill {
+    font-size: 1.7rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--pine-deep);
+    line-height: 1.2;
+  }
+  .airc-math { color: var(--ink-soft); }
+  .airc-fine { color: var(--muted); font-size: 0.88rem; }
+  .airc-card dl { margin: 0; display: grid; gap: 8px; }
+  .airc-card dl div { display: grid; gap: 2px; }
+  .airc-card dt { color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+  .airc-card dd { margin: 0; }
+  @media (max-width: 800px) {
+    .airc-bills { grid-template-columns: 1fr; }
+  }
+</style>

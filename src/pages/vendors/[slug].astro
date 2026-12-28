@@ -29,6 +29,7 @@ import { vendorSummary, vendorFaqs, sourceLinks, articleNode, productNode, bread
 import AirPaths from '../../components/AirPaths.astro';
 import CloudtalkBundles from '../../components/CloudtalkBundles.astro';
 import EchowinBill from '../../components/EchowinBill.astro';
+import AiReceptionistDetails from '../../components/AiReceptionistDetails.astro';
 import Faq from '../../components/Faq.astro';
 import {
   RINGCENTRAL_ANSWERS,
@@ -60,6 +61,17 @@ import {
   ECHOWIN_TITLE,
   ECHOWIN_VERDICT,
 } from '../../lib/echowin.mjs';
+import {
+  AI_RECEPTIONIST_ANSWERS,
+  AI_RECEPTIONIST_DISAMBIGUATION,
+  AI_RECEPTIONIST_FAQS,
+  AI_RECEPTIONIST_H1,
+  AI_RECEPTIONIST_INTRO,
+  AI_RECEPTIONIST_LEAD,
+  AI_RECEPTIONIST_SLUG,
+  AI_RECEPTIONIST_TITLE,
+  AI_RECEPTIONIST_VERDICT,
+} from '../../lib/ai-receptionist.mjs';
 import DemoCall from '../../components/DemoCall.astro';
 import { demoCallFor, pageModified } from '../../lib/demo-calls.mjs';
 import { demoCallTestFor } from '../../lib/demo-call-test.mjs';
@@ -106,10 +118,12 @@ if (bestLinks.length < 2) {
 const isAir = v.slug === RINGCENTRAL_SLUG;
 const isCloudtalk = v.slug === CLOUDTALK_SLUG;
 const isEchowin = v.slug === ECHOWIN_SLUG;
+const isAiCom = v.slug === AI_RECEPTIONIST_SLUG;
+const heading = isAiCom ? AI_RECEPTIONIST_H1 : v.name;
 // Hand-written, vendor-specific copy for the most-seen pages (see vendor-profiles.mjs).
-const profile = isAir || isCloudtalk || isEchowin ? null : profileFor(v.slug);
-const summary = isAir ? RINGCENTRAL_LEAD : isCloudtalk ? CLOUDTALK_LEAD : isEchowin ? ECHOWIN_LEAD : vendorSummary(v, priceLog.changes);
-const faqs = isAir ? RINGCENTRAL_FAQS : isCloudtalk ? CLOUDTALK_FAQS : isEchowin ? ECHOWIN_FAQS : profile ? profile.faqs : vendorFaqs(v, priceLog.changes);
+const profile = isAir || isCloudtalk || isEchowin || isAiCom ? null : profileFor(v.slug);
+const summary = isAir ? RINGCENTRAL_LEAD : isCloudtalk ? CLOUDTALK_LEAD : isEchowin ? ECHOWIN_LEAD : isAiCom ? AI_RECEPTIONIST_LEAD : vendorSummary(v, priceLog.changes);
+const faqs = isAir ? RINGCENTRAL_FAQS : isCloudtalk ? CLOUDTALK_FAQS : isEchowin ? ECHOWIN_FAQS : isAiCom ? AI_RECEPTIONIST_FAQS : profile ? profile.faqs : vendorFaqs(v, priceLog.changes);
 const summarySources = sourceLinks(v.sources, 3);
 // Title and meta for these four pages lead with pricing. Dollar amounts appear
 // only when the same figure is already on this page and on the vendor's own
@@ -142,6 +156,9 @@ const seoCopy = {
   [ECHOWIN_SLUG]: {
     title: ECHOWIN_TITLE,
     description: ECHOWIN_DESCRIPTION,
+  },
+  [AI_RECEPTIONIST_SLUG]: {
+    title: AI_RECEPTIONIST_TITLE,
   },
   ruby: {
     title: 'Ruby live receptionist from $255/mo',
@@ -192,7 +209,7 @@ const webPage = {
 };
 if (modified) webPage.dateModified = modified;
 const pageYear = (v.last_checked || '').slice(0, 4);
-const pageTitle = seo?.title || `${v.name} pricing & review${pageYear ? ` (${pageYear})` : ''}`;
+const pageTitle = isAiCom ? AI_RECEPTIONIST_TITLE : (seo?.title || `${v.name} pricing & review${pageYear ? ` (${pageYear})` : ''}`);
 // Keragon and Arini share cards use the full page title, including " | aiphonecompare".
 const socialTitleMatchesPage = v.slug === 'keragon' || v.slug === 'arini';
 const datasetId = new URL('/data/#dataset', Astro.site).href;
@@ -227,14 +244,15 @@ const jsonld = {
         <ol>
           <li><a href="/">Home</a></li>
           <li><a href="/vendors/">Vendors</a></li>
-          <li><span aria-current="page">{v.name}</span></li>
+          <li><span aria-current="page">{heading}</span></li>
         </ol>
       </nav>
       <VerifyStrip />
-      <h1 class="with-mark"><VendorMark slug={v.slug} name={v.name} />{v.name}</h1>
+      <h1 class="with-mark"><VendorMark slug={v.slug} name={heading} />{heading}</h1>
       {v.sponsored && <p><span class="badge">Sponsored</span></p>}
       {siteOffline(v) && <p class="offline-note" role="note"><span class="badge badge-warn">{offlineLabel(v)}</span> {v.site_status.note}</p>}
-      <PlainIntro text={isAir ? RINGCENTRAL_INTRO : isCloudtalk ? CLOUDTALK_INTRO : isEchowin ? ECHOWIN_INTRO : profile ? profile.intro : `What ${v.name} costs, what it does and how it compares, taken from its own public pages.`} secondary={['/vendors/', 'Compare with others']} />
+      <PlainIntro text={isAir ? RINGCENTRAL_INTRO : isCloudtalk ? CLOUDTALK_INTRO : isEchowin ? ECHOWIN_INTRO : isAiCom ? AI_RECEPTIONIST_INTRO : profile ? profile.intro : `What ${v.name} costs, what it does and how it compares, taken from its own public pages.`} secondary={['/vendors/', 'Compare with others']} />
+      {isAiCom && <p class="note">{AI_RECEPTIONIST_DISAMBIGUATION}</p>}
       {profile ? (
         <div class="answer-box" data-answer-summary>
           <span class="answer-label">In short</span>
@@ -253,6 +271,15 @@ const jsonld = {
             {ECHOWIN_VERDICT.map((line) => <li>{line}</li>)}
           </ul>
         </div>
+      )}
+      {isAiCom && (
+        <aside class="answer-box" aria-label="Quick verdict">
+          <span class="answer-label">Quick verdict</span>
+          <ul class="answer-points">
+            {AI_RECEPTIONIST_VERDICT.map((item) => <li><strong>{item.label}.</strong> {item.text}</li>)}
+          </ul>
+          <p class="answer-meta">Last checked December 28, 2026</p>
+        </aside>
       )}
       {outbound && <p class="vendor-visit"><a class="btn btn-ghost" href={outbound.href} rel={outbound.rel} data-vendor-slug={v.slug} data-vendor-referral={outbound.isReferral ? "1" : "0"}>Visit {(v.website || outbound.href).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} <span aria-hidden="true">↗</span></a></p>}
       {outbound?.isReferral && <p class="note referral-note">{REFERRAL_NOTE}</p>}
@@ -283,6 +310,7 @@ const jsonld = {
               {isAir && <p>{RINGCENTRAL_ANSWERS.cost}</p>}
               {isCloudtalk && <p>{CLOUDTALK_ANSWERS.cost}</p>}
               {isEchowin && <p>{ECHOWIN_ANSWERS.cost}</p>}
+              {isAiCom && <p>{AI_RECEPTIONIST_ANSWERS.cost}</p>}
               <PricePlans vendor={v} meta />
             </section>
           ) : (
@@ -291,12 +319,14 @@ const jsonld = {
               <p>{val || <span class="missing">Not verified</span>}</p>
               {isAir && label.startsWith('HIPAA') && <p>How this site reads a privacy agreement is on <a href="/about/">about</a>. This is not a medical claim.</p>}
               {isEchowin && label.startsWith('HIPAA') && <p>How this site reads a privacy agreement is on <a href="/about/">about</a>. This is not a medical claim. Ask echowin about a BAA in writing.</p>}
+              {isAiCom && label.startsWith('HIPAA') && <p>{AI_RECEPTIONIST_ANSWERS.baa}</p>}
             </section>
           ))}
         </div>
         {isAir && <AirPaths />}
         {isCloudtalk && <CloudtalkBundles />}
         {isEchowin && <EchowinBill />}
+        {isAiCom && <AiReceptionistDetails />}
         <dl class="record">
           {details.map(([label, val]) => (
             <div>
@@ -331,6 +361,14 @@ const jsonld = {
           <p>
             Compare billing styles on <a href="/vendors/goodcall/">Goodcall</a> and <a href="/vendors/ai-receptionist/">AI-Receptionist.com</a>.
             See also <a href="/cost/">cost and pricing</a>, <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost</a>, <a href="/best/under-50/">cheapest under $50 a month</a>, <a href="/best/under-100/">AI receptionists under $100</a>, <a href="/best/ai-phone-receptionists/">best AI phone receptionists</a>, <a href="/price-index/">the price index</a>, <a href="/small-business/">small business</a>, <a href="/alternatives/goodcall/">Goodcall alternatives</a>, and <a href="/vendors/">all vendors</a>.
+          </p>
+        )}
+        {isAiCom && (
+          <p>
+            Run your own volume on the <a href="/cost/calculator/">cost calculator</a>.
+            Extra-minute charges are the kind of extra listed on <a href="/cost/hidden-fees/">hidden fees</a>.
+            Compare a live receptionist on <a href="/cost/ai-vs-live-receptionist/">AI vs live receptionist cost</a>.
+            This listing is also on <a href="/best/under-50/">cheapest under $50 a month</a>, <a href="/best/ai-phone-receptionists/">best AI phone receptionists</a>, and <a href="/price-index/">the price index</a>.
           </p>
         )}
         {v.slug === 'smith-ai' && (
