@@ -407,6 +407,13 @@
       "starting_price": "First 50 minutes free, once. Then 200 minutes for $79/mo billed annually or $99/mo billed monthly; 500 minutes for $159/mo billed annually or $199/mo billed monthly; 1,000 minutes for $239/mo billed annually or $299/mo billed monthly; 2,500 minutes for $559/mo billed annually or $699/mo billed monthly. Extra minutes are $0.50/min, or $0.35/min on the 2,500-minute bundle.",
       "last_checked": "2026-12-14",
       "source": "https://www.cloudtalk.io/pricing"
+    },
+    {
+      "slug": "echowin",
+      "name": "echowin",
+      "starting_price": "Launch $45/mo for about 250 minutes at 18¢ a minute; Steady $80/mo for about 500 minutes at 16¢ a minute; Busy $150/mo for about 1,000 minutes at 15¢ a minute; Volume $350/mo for about 2,500 minutes at 14¢ a minute; no plan $0.20 a started minute",
+      "last_checked": "2026-12-28",
+      "source": "https://echo.win/pricing"
     }
   ]
 }

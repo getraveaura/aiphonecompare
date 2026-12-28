@@ -289,7 +289,11 @@ export function buildBudget(amount, list = VENDORS, plans = PLANS) {
     h1: amount === 50 ? 'Cheapest AI answering service under $50 a month' : `Best AI receptionist under ${money(amount)} a month`,
     title: amount === 50
       ? 'Cheapest AI answering service under $50'
-      : `AI receptionists under ${cap}: ${listed.length} with published prices${latest ? ` (${latest.slice(0, 4)})` : ''}`,
+      : amount === 100
+        ? 'AI receptionists under $100/mo: 22 with published prices (2026)'
+        : amount === 200
+          ? 'AI receptionists under $200/mo: 28 with published prices (2026)'
+          : `AI receptionists under ${cap}: ${listed.length} with published prices${latest ? ` (${latest.slice(0, 4)})` : ''}`,
     description: amount === 50
       ? `Cheapest AI answering service: ${listed.length} plans at or under ${cap} on the company's own website, lowest first${lowest ? `, from ${lowest.status.display}` : ''}. Check dates on every card.`
       : `${listed.length} AI receptionists whose own website lists a starting plan at or under ${cap}, sorted by price${lowest ? `, from ${lowest.status.display}` : ''}. Sources and check dates on every listing. Rankings not for sale.`,

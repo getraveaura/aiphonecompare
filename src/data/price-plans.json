@@ -768,6 +768,37 @@
         }
       ],
       "note": "Prices exclude tax. Annual billing is a one-year commitment; monthly billing is rolling."
+    },
+    "echowin": {
+      "basis": "Launch $45/mo for about 250 minutes at 18¢ a minute; Steady $80/mo for about 500 minutes at 16¢ a minute; Busy $150/mo for about 1,000 minutes at 15¢ a minute; Volume $350/mo for about 2,500 minutes at 14¢ a minute; no plan $0.20 a started minute",
+      "from": "$45/mo",
+      "plans": [
+        {
+          "name": "Launch",
+          "price": "$45/mo",
+          "includes": "about 250 minutes",
+          "extra": "18¢ a minute"
+        },
+        {
+          "name": "Steady",
+          "price": "$80/mo",
+          "includes": "about 500 minutes",
+          "extra": "16¢ a minute"
+        },
+        {
+          "name": "Busy",
+          "price": "$150/mo",
+          "includes": "about 1,000 minutes",
+          "extra": "15¢ a minute"
+        },
+        {
+          "name": "Volume",
+          "price": "$350/mo",
+          "includes": "about 2,500 minutes",
+          "extra": "14¢ a minute"
+        }
+      ],
+      "note": "No plan is $0.20 a started minute. A phone number is billed separately."
     }
   }
 }

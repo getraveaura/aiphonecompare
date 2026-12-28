@@ -1,0 +1,238 @@
+---
+import {
+  ECHOWIN_ANSWERS,
+  ECHOWIN_BILL_CARDS,
+  ECHOWIN_BILL_TABLE,
+  ECHOWIN_COMPARE,
+  ECHOWIN_PLANS,
+  ECHOWIN_SOURCES,
+} from '../lib/echowin.mjs';
+const { numberFee, billing, bills, vsGoodcall, trial } = ECHOWIN_ANSWERS;
+---
+<section class="echo-block" aria-labelledby="echo-plans">
+  <h3 id="echo-plans">Four plans, one balance each</h3>
+  <p>Four plans, one balance each, and every feature in all of them. Plans differ by balance and rate, not by feature. A plan is a monthly balance spent at that plan's call rate. Calls, chat, and texts all draw from the balance. The balance resets each month and does not carry over.</p>
+  <div class="tablewrap" tabindex="0">
+    <table class="compare paths echo-table">
+      <caption>Regular monthly prices from <a href={ECHOWIN_SOURCES.pricing} rel="nofollow noopener">echo.win/pricing</a>, checked December 28, 2026. Yearly billing is the monthly price times 12: Launch $540, Steady $960, Busy $1,800, Volume $4,200. A yearly plan is the same price, and the balance still arrives each month.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Plan</th>
+          <th scope="col">Monthly</th>
+          <th scope="col">About minutes of calls</th>
+          <th scope="col">Call rate</th>
+          <th scope="col">Chat</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ECHOWIN_PLANS.map((row) => (
+          <tr>
+            <th scope="row">{row.plan}</th>
+            <td data-label="Monthly">{row.monthly}</td>
+            <td data-label="About minutes of calls">{row.minutes}</td>
+            <td data-label="Call rate">{row.rate}</td>
+            <td data-label="Chat">{row.chat}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Launch $45 at 18¢ a minute is about 250 minutes. Steady $80 at 16¢ is about 500. Busy $150 at 15¢ is about 1,000. Volume $350 at 14¢ is about 2,500. Custom contracts start at $0.12 a minute. That is not the public starting price. Agency grey label is $149.99 a month plus usage, and white label is $499.99 a month plus usage. Those are agency plans, not the small-business plans in the table.</p>
+</section>
+
+<section class="echo-block" aria-labelledby="echo-number">
+  <h3 id="echo-number">The $10 a month that isn't in the plan price</h3>
+  <p>{numberFee}</p>
+  <aside class="echo-watch" role="note">
+    <p class="echo-watch-label">Watch out for: the $10 number fee</p>
+    <p>The plan price doesn't include it. The pricing page says "Plus $10 a month for your number." It does not say that forwarding your existing number removes the fee, so ask before you sign.</p>
+  </aside>
+  <p>Texts are 2¢ a message part. Once a call is transferred to a person, the rest is billed at half the rate ($0.10 a minute on pay as you go). Calls the agent makes are $0.20 a minute on every plan. Writing or improving instructions with AI, and an agent health check, are $0.50 each time.</p>
+  <p>Texting from your own numbers can add carrier registration fees: a $50 registration processing admin fee, then a $50 campaign fee and a $20 monthly subscription once approved. Those texting fees are separate. They are not in the worked voice bills below, and they apply only if the business sends texts from its own numbers. The number fee and extra charges are the kind of cost listed on <a href="/cost/hidden-fees/">hidden fees</a>.</p>
+</section>
+
+<section class="echo-block" aria-labelledby="echo-minute">
+  <h3 id="echo-minute">Why a 40-second call still costs a full minute</h3>
+  <p>{billing}</p>
+  <aside class="echo-watch" role="note">
+    <p class="echo-watch-label">Watch out for: started-minute rounding</p>
+    <p>echowin's own examples: a 40-second call is one minute, and a 2-minute-40 call is three. Our worked bills assume each call is exactly 3 minutes. If your calls don't land on an exact minute, the bill can be higher.</p>
+  </aside>
+  <p>The receptionist page also says a 2-minute-30 call is 3. Automatic top-up is optional. A voice-only example is not the whole bill if the business also uses chat or texts.</p>
+</section>
+
+<section class="echo-block" aria-labelledby="echo-bills">
+  <h3 id="echo-bills">What you'll actually pay at 50, 150, and 300 calls</h3>
+  <p>{bills}</p>
+  <div class="echo-cards">
+    {ECHOWIN_BILL_CARDS.map((card) => (
+      <article class="echo-card">
+        <p class="echo-card-kicker">{card.calls}</p>
+        <p class="echo-card-bill">{card.bill}</p>
+        <p class="echo-card-choice">{card.choice}</p>
+        <p class="echo-card-math">{card.math}</p>
+        <p class="echo-card-note">{card.highlight}</p>
+      </article>
+    ))}
+  </div>
+  <p class="note">Our calculation. Exact 3-minute calls, voice only, $10 number included.</p>
+  <div class="tablewrap" tabindex="0">
+    <table class="compare paths echo-table">
+      <caption>Our calculation from echo.win rates checked December 28, 2026. Each call is exactly 3 minutes, so a started minute adds nothing. Voice only, before chat, texts, transfers, toll-free extra, or texting registration. $10 number included.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Calls a month</th>
+          <th scope="col">Minutes</th>
+          <th scope="col">No plan</th>
+          <th scope="col">Launch</th>
+          <th scope="col">Steady</th>
+          <th scope="col">Busy</th>
+          <th scope="col">Volume</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ECHOWIN_BILL_TABLE.map((row) => (
+          <tr>
+            <th scope="row">{row.calls}</th>
+            <td data-label="Minutes">{row.minutes}</td>
+            <td data-label="No plan">{row.noPlan}</td>
+            <td data-label="Launch">{row.launch}</td>
+            <td data-label="Steady">{row.steady}</td>
+            <td data-label="Busy">{row.busy}</td>
+            <td data-label="Volume">{row.volume}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>If a call is not an exact number of minutes, it rounds up to the next started minute, and the bill is higher than these figures. These are estimates for exact 3-minute calls. The pricing page's own estimator adds about half a minute a call for that rounding. Same 3-minute assumption as the <a href="/cost/">cost page</a>. Run your own volume on the <a href="/cost/calculator/">cost calculator</a>. echowin is not in that calculator yet.</p>
+</section>
+
+<section class="echo-block" aria-labelledby="echo-compare">
+  <h3 id="echo-compare">echowin vs Goodcall: two very different bills</h3>
+  <p>{vsGoodcall}</p>
+  <div class="echo-models">
+    <article class="echo-model">
+      <h4>echowin</h4>
+      <p>Pays by the minute. Each call rounds up to the next started minute. Adds $10 a month for a number.</p>
+    </article>
+    <article class="echo-model">
+      <h4>Goodcall</h4>
+      <p>Pays by the different caller. The same person calling five times counts once. No per-minute charges. Every plan includes a local number.</p>
+    </article>
+    <article class="echo-model">
+      <h4>AI-Receptionist.com</h4>
+      <p>Pays by the minute from $14 for 75 minutes, then $0.25 a minute. Worked bills already used on this site, 3-minute calls: $32.75 at 50 calls, $101.50 at 150, $199.00 at 300.</p>
+    </article>
+  </div>
+  <p>So a starting price alone doesn't tell you which bill is lower. Goodcall counts each caller once a month, so a call count alone is not its bill. Do not turn a call count into a Goodcall bill unless the unique-caller assumption is stated. echowin bills minutes and adds $10 for a number. See <a href="/vendors/goodcall/">Goodcall pricing and review</a>, <a href="/vendors/ai-receptionist/">AI-Receptionist.com</a>, and <a href="/cost/billing-models/">how answering services bill</a>.</p>
+  <div class="tablewrap" tabindex="0">
+    <table class="compare paths echo-table">
+      <caption>Billing rules and starting prices from each company's own pricing page, checked December 28, 2026. No winner. A starting price is not a monthly bill.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Company</th>
+          <th scope="col">How it bills</th>
+          <th scope="col">Starting price</th>
+          <th scope="col">What is included</th>
+          <th scope="col">Extra usage</th>
+          <th scope="col">Number fee</th>
+          <th scope="col">Trial</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ECHOWIN_COMPARE.map((row) => (
+          <tr>
+            <th scope="row">{row.href ? <a href={row.href}>{row.name}</a> : row.name}</th>
+            <td data-label="How it bills">{row.bills}</td>
+            <td data-label="Starting price">{row.start}</td>
+            <td data-label="What is included">{row.included}</td>
+            <td data-label="Extra usage">{row.extra}</td>
+            <td data-label="Number fee">{row.number}</td>
+            <td data-label="Trial">{row.trial}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="echo-block" aria-labelledby="echo-trial">
+  <h3 id="echo-trial">Try it free, and leave anytime</h3>
+  <p>{trial}</p>
+  <p>A holiday offer is on the page: first month free on a monthly plan started by January 3, or 25% off the first year when paid yearly, ending January 3. The number fee and anything past the balance are charged as usual during that offer. The holiday offer is not the regular price. Launch stays $45 a month after a free first month, unless you cancel.</p>
+</section>
+
+<style>
+  .echo-block { display: grid; gap: 12px; }
+  .echo-block h3 { margin: 0; font-size: 1.28rem; line-height: 1.25; }
+  .echo-block p { margin: 0; max-width: 68ch; }
+  .echo-watch {
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--pine);
+    border-radius: var(--radius);
+  }
+  .echo-watch-label {
+    margin: 0 0 6px;
+    color: var(--pine-deep);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .echo-watch p:last-child { margin: 0; }
+  .echo-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .echo-card {
+    padding: 16px 16px 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+  .echo-card-kicker {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 650;
+  }
+  .echo-card-bill {
+    margin: 6px 0 0;
+    color: var(--pine-deep);
+    font-size: 2rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .echo-card-choice { margin: 6px 0 0; font-weight: 650; }
+  .echo-card-math, .echo-card-note { margin: 6px 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+  .echo-models {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .echo-model {
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .echo-model h4 { margin: 0 0 8px; font-size: 1.05rem; }
+  .echo-model p { margin: 0; }
+  .compare.paths.echo-table { table-layout: auto; }
+  @media (min-width: 641px) {
+    .compare.paths.echo-table { min-width: 42rem; }
+  }
+  @media (max-width: 640px) {
+    .compare.paths.echo-table { min-width: 0; width: 100%; }
+    .tablewrap { overflow-x: visible; }
+  }
+  @media (max-width: 800px) {
+    .echo-cards, .echo-models { grid-template-columns: 1fr; }
+  }
+</style>
