@@ -705,6 +705,37 @@
         }
       ]
     },
+    "ai-receptionist": {
+      "basis": "Essential $14/mo for 75 voice minutes ($140/year); Starter $39/mo for 200 voice minutes ($399/year); Solopreneur $99/mo for 350 voice minutes ($999/year); Business $199/mo for 1,000 voice minutes ($1,999/year); extra minutes $0.25/min",
+      "from": "$14/mo",
+      "plans": [
+        {
+          "name": "Essential",
+          "price": "$14/mo",
+          "includes": "75 voice minutes",
+          "extra": "then $0.25/min"
+        },
+        {
+          "name": "Starter",
+          "price": "$39/mo",
+          "includes": "200 voice minutes",
+          "extra": "then $0.25/min"
+        },
+        {
+          "name": "Solopreneur",
+          "price": "$99/mo",
+          "includes": "350 voice minutes",
+          "extra": "then $0.25/min"
+        },
+        {
+          "name": "Business",
+          "price": "$199/mo",
+          "includes": "1,000 voice minutes",
+          "extra": "then $0.25/min"
+        }
+      ],
+      "note": "Yearly prices are $140, $399, $999, and $1,999. Extra minutes are a Booster Pack. Pack size is not published."
+    },
     "ringcentral-ai-receptionist": {
       "basis": "Standalone $49/mo for 100 minutes, then $0.50/min; RingEX add-on $39/mo for 100 minutes, then $0.50/min, plus a RingEX seat (US Core is $20 a user when billed annually, or $30 a user when you pay each month); Spectrum Business Connect add-on $39 per 100-minute bundle",
       "from": "$49/mo",
