@@ -1654,5 +1654,35 @@
       "result": "confirmed",
       "note": "Read on 14 December 2026. cloudtalk.io/pricing defaults to euros and offers a USD view. The AI Receptionist amounts are unchanged from 12 December 2026: first 50 minutes free, then 200 minutes at $79/month billed annually or $99 billed monthly, 500 at $159 or $199, 1,000 at $239 or $299, 2,500 at $559 or $699. The rate ladder lists $0.50 a minute over the bundle on 200, 500 and 1,000 minutes and $0.35 on 2,500. cloudtalk.io/ai-receptionist still says 50 minutes free."
     }
+  },
+  {
+    "slug": "echowin",
+    "name": "echowin",
+    "website": "https://echo.win",
+    "starting_price": "Launch $45/mo for about 250 minutes at 18¢ a minute; Steady $80/mo for about 500 minutes at 16¢ a minute; Busy $150/mo for about 1,000 minutes at 15¢ a minute; Volume $350/mo for about 2,500 minutes at 14¢ a minute; no plan $0.20 a started minute",
+    "billing_model": "Monthly plan balance at the plan's call rate, billed per started minute, plus $10 a month for a number. Or no plan, at $0.20 a started minute.",
+    "free_trial": "Building and testing free; $5 of usage when a card is added to go live",
+    "human_handoff": "Transfers are listed. After a transfer, the rest of the call is billed at half.",
+    "hipaa_baa": "Not verified. The pricing page, homepage, privacy policy, and terms checked December 28, 2026, do not say whether echowin signs a BAA. A November 6, 2026 news post says echowin partnered with Sythe Labs to build a HIPAA compliance program, and that BAA questions should go to echowin.",
+    "integrations": "Calendar booking, transfers and texts, workflows, webhooks and Zapier, REST API and MCP server, recordings, transcripts and summaries. Knowledge from the website and documents.",
+    "industries": [],
+    "notes": "Sold at echo.win. Plus $10 a month for a local or toll-free number in the US and Canada. Toll-free calls are 3¢ a minute more. Calls bill per started minute: a 40-second call is one minute, and a 2-minute-40 call is three. Our calculation, exact 3-minute calls, $10 number included: $40.00 at 50 calls with no plan, $90.00 at 150 calls on Steady, $154.00 at 300 calls on Steady. Numbers in the US and Canada only. Language count: not published on the official pages checked. No setup fee, no seats, and no minimum term. A holiday offer ending January 3 is not the regular price.",
+    "sponsored": false,
+    "sources": [
+      "https://echo.win/pricing",
+      "https://echo.win/",
+      "https://echo.win/faq",
+      "https://echo.win/use-cases/ai-receptionist",
+      "https://echo.win/use-cases/virtual-receptionist",
+      "https://echo.win/products/ai-phone-agent",
+      "https://echo.win/docs/language-support",
+      "https://echo.win/news/sythe-labs-echowin-compliance-case-study"
+    ],
+    "last_checked": "2026-12-28",
+    "price_check": {
+      "date": "2026-12-28",
+      "result": "confirmed",
+      "note": "Read on echo.win/pricing on 28 December 2026. Launch is $45 a month for about 250 minutes at 18¢ a minute, Steady $80 for about 500 at 16¢, Busy $150 for about 1,000 at 15¢, and Volume $350 for about 2,500 at 14¢. No plan is $0.20 a started minute. Plus $10 a month for a number. Building and testing are free. No setup fee, no seats and no minimum term."
+    }
   }
 ]
