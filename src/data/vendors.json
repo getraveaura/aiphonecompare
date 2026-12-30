@@ -1684,5 +1684,59 @@
       "result": "confirmed",
       "note": "Read on echo.win/pricing on 28 December 2026. Launch is $45 a month for about 250 minutes at 18¢ a minute, Steady $80 for about 500 at 16¢, Busy $150 for about 1,000 at 15¢, and Volume $350 for about 2,500 at 14¢. No plan is $0.20 a started minute. Plus $10 a month for a number. Building and testing are free. No setup fee, no seats and no minimum term."
     }
+  },
+  {
+    "slug": "veradial",
+    "name": "VeraDial",
+    "website": "https://veradial.com",
+    "starting_price": "Vera Lite $19.99/mo for 200 calls answered by Vera and 150 calling minutes; Vera Plus $29.99/mo for 400 calls and 300 calling minutes; Vera Business $59.99/mo for unlimited answering under fair use and 900 calling minutes",
+    "billing_model": "Monthly plan counted per answered call. A call counts once when the caller speaks. Calling minutes are a separate allowance for calls the owner makes or takes.",
+    "free_trial": "7-day free trial on Vera Lite and Vera Plus, card required. Vera Business has no free trial.",
+    "human_handoff": "The homepage says Vera can put the caller through to you. The pricing page says that when Lite or Plus hits the answered-call cap, calls ring you in the app, using calling minutes.",
+    "hipaa_baa": "Not verified. The pricing page, homepage, fair-use policy, and privacy policy checked December 30, 2026, do not say whether VeraDial signs a BAA.",
+    "integrations": "Lite lists call forwarding and ChatGPT or Claude read-only access. Plus adds Google Calendar, Outlook, Calendly or Square booking, HubSpot call activities, Zoho CRM notes, Zapier and Make.",
+    "industries": [],
+    "notes": "AI answering is counted per call, not per minute. A two-minute call is one call when the caller speaks. Silent calls and flagged robocalls do not count. Calling minutes cover connected customer legs, including the owner leg after Vera screens a call. Our calculation, answered calls only: $19.99 at 50 calls on Lite, $19.99 at 150 calls on Lite, $29.99 at 300 calls on Plus. US and Canadian numbers. Lite answers in English or Canadian French. The homepage says English lines can switch to Spanish. No seat fees. Extra lines $9.99 a month. Number swap $4.99.",
+    "sponsored": false,
+    "sources": [
+      "https://veradial.com/pricing",
+      "https://veradial.com/",
+      "https://veradial.com/fair-use",
+      "https://veradial.com/privacy"
+    ],
+    "last_checked": "2026-12-30",
+    "price_check": {
+      "date": "2026-12-30",
+      "result": "confirmed",
+      "note": "Read on veradial.com/pricing on 30 December 2026. Vera Lite is $19.99 a month for 200 calls answered by Vera and 150 calling minutes. Vera Plus is $29.99 for 400 calls and 300 calling minutes. Vera Business is $59.99 for unlimited answering under fair use and 900 calling minutes. A call counts once when the caller speaks. Silent calls and flagged robocalls do not count. Lite and Plus have a 7-day free trial. Business has no free trial."
+    }
+  },
+  {
+    "slug": "vantaweb",
+    "name": "VantaWeb",
+    "website": "https://vantaweb.io",
+    "starting_price": "Pay per use $0.41/min standard voice, each call rounded up to a whole minute; receptionist number $45/mo; setup $99 once",
+    "billing_model": "Pay per use by the minute, each call rounded up to a whole minute, plus $45 a month for a receptionist number and $99 setup once. No plans or bundles.",
+    "free_trial": "No free trial. The pricing page says new sign-ups are paused.",
+    "human_handoff": "The pricing page says escalation can include your number, a dispatcher, or an emergency contact. A live human backup from VantaWeb is not listed.",
+    "hipaa_baa": "Not verified. The pricing page, homepage, and privacy policy checked December 30, 2026, do not say whether VantaWeb signs a BAA. The homepage says VantaWeb is not for healthcare or patient information.",
+    "integrations": "Google Calendar or VantaWeb's own scheduler. The pricing page says there is no CRM or field-service connection.",
+    "industries": [
+      "auto"
+    ],
+    "notes": "Sold at vantaweb.io. Premium voice is $0.51 a minute. Calls under 10 seconds are free. Texts $0.09 a segment. Website chat $0.04 a message. Optional website $24 a month plus $120 setup. Our calculation, exact 3-minute calls, standard voice, $45 number included, setup not included: $106.50 at 50 calls, $229.50 at 150 calls, $414.00 at 300 calls. Homepage: answers forwarded calls, asks intake questions, books into Google Calendar or its own scheduler, emails the owner a summary. Spanish on the phone is not offered. No public reviews found to cite. Has its own auto repair page.",
+    "sponsored": false,
+    "sources": [
+      "https://vantaweb.io/pricing/",
+      "https://vantaweb.io/",
+      "https://vantaweb.io/best-ai-receptionist-auto-repair/",
+      "https://vantaweb.io/privacy"
+    ],
+    "last_checked": "2026-12-30",
+    "price_check": {
+      "date": "2026-12-30",
+      "result": "confirmed",
+      "note": "Read on vantaweb.io/pricing on 30 December 2026. Standard voice is $0.41 a minute. Premium voice is $0.51 a minute. Each call is rounded up to a whole minute. Calls under 10 seconds are free. The receptionist number is $45 a month. Setup is $99 once. No plans or bundles. No free trial. New sign-ups are paused."
+    }
   }
 ]

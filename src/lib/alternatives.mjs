@@ -169,7 +169,13 @@ export function buildAlternatives(slug, list = VENDORS, plans = PLANS) {
     latest,
     sharedIndustries: shared,
     h1: `${name} alternatives (checked ${shortDate(latest)})`,
-    title: `${name} alternatives: ${all.length} AI receptionists compared${latest ? ` (${latest.slice(0, 4)})` : ''}`,
+    title: slug === 'smith-ai'
+      ? 'Smith.ai alternatives: 47 AI receptionists compared (2026)'
+      : slug === 'rosie'
+        ? 'Rosie alternatives: 37 AI receptionists compared (2026)'
+        : slug === 'my-ai-front-desk'
+          ? 'My AI Front Desk alternatives: 30 AI receptionists compared (2026)'
+          : `${name} alternatives: ${all.length} AI receptionists compared${latest ? ` (${latest.slice(0, 4)})` : ''}`,
     description: base != null
       ? `${name} alternatives with published prices: ${cheaper.length} of ${all.length} start below ${name}'s ${money(base)}/mo. Billing, free trial, human handoff and HIPAA for each, with sources and dates. Rankings not for sale.`
       : `${name} alternatives with published prices, billing, free trial, human handoff and HIPAA for each, with sources and dates. Rankings not for sale.`,
