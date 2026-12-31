@@ -414,6 +414,13 @@
       "starting_price": "Launch $45/mo for about 250 minutes at 18¢ a minute; Steady $80/mo for about 500 minutes at 16¢ a minute; Busy $150/mo for about 1,000 minutes at 15¢ a minute; Volume $350/mo for about 2,500 minutes at 14¢ a minute; no plan $0.20 a started minute",
       "last_checked": "2026-12-28",
       "source": "https://echo.win/pricing"
+    },
+    {
+      "slug": "veradial",
+      "name": "VeraDial",
+      "starting_price": "Vera Lite $19.99/mo for 200 calls answered by Vera and 150 calling minutes; Vera Plus $29.99/mo for 400 calls and 300 calling minutes; Vera Business $59.99/mo for unlimited answering under fair use and 900 calling minutes",
+      "last_checked": "2026-12-30",
+      "source": "https://veradial.com/pricing"
     }
   ]
 }

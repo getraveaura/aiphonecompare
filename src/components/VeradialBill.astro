@@ -1,0 +1,221 @@
+---
+import {
+  VERADIAL_ANSWERS,
+  VERADIAL_BILL_CARDS,
+  VERADIAL_BILL_TABLE,
+  VERADIAL_COMPARE,
+  VERADIAL_PLANS,
+  VERADIAL_SOURCES,
+} from '../lib/veradial.mjs';
+const { perCall, calling, bills, vsSkip, trial } = VERADIAL_ANSWERS;
+---
+<section class="echo-block" aria-labelledby="vera-plans">
+  <h3 id="vera-plans">Three monthly plans, counted by the answered call</h3>
+  <p>VeraDial sells a business line with Vera answering. Lite and Plus cap how many calls Vera answers. Business is unlimited answering under fair use. Calling minutes are a separate allowance. Prices below are the monthly amounts on the pricing page.</p>
+  <div class="tablewrap" tabindex="0">
+    <table class="compare paths echo-table">
+      <caption>Monthly prices from <a href={VERADIAL_SOURCES.pricing} rel="nofollow noopener">veradial.com/pricing</a>, checked December 30, 2026. The page also lists annual billing. These figures are the monthly prices.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Plan</th>
+          <th scope="col">Monthly</th>
+          <th scope="col">Calls answered by Vera</th>
+          <th scope="col">Calling minutes</th>
+          <th scope="col">Lines</th>
+        </tr>
+      </thead>
+      <tbody>
+        {VERADIAL_PLANS.map((row) => (
+          <tr>
+            <th scope="row">{row.plan}</th>
+            <td data-label="Monthly">{row.monthly}</td>
+            <td data-label="Calls answered by Vera">{row.calls}</td>
+            <td data-label="Calling minutes">{row.calling}</td>
+            <td data-label="Lines">{row.lines}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Lite and Plus include one line. Plus can add a second line for $9.99 a month. Business includes three lines and can grow to five for $9.99 per added line. Changing a number costs $4.99. Annual prices on the same page are a different checkout, not the monthly bill used here.</p>
+</section>
+
+<section class="echo-block" aria-labelledby="vera-call">
+  <h3 id="vera-call">A two-minute call still counts as one call</h3>
+  <p>{perCall}</p>
+  <aside class="echo-watch" role="note">
+    <p class="echo-watch-label">Watch out for: per-call counting</p>
+    <p>AI answering is not billed by the minute. A two-minute call is one call when the caller speaks. Silent calls and flagged robocalls do not count. Our worked bills count answered calls only.</p>
+  </aside>
+  <p>{calling}</p>
+</section>
+
+<section class="echo-block" aria-labelledby="vera-bills">
+  <h3 id="vera-bills">What you'll actually pay at 50, 150, and 300 calls</h3>
+  <p>{bills}</p>
+  <div class="echo-cards">
+    {VERADIAL_BILL_CARDS.map((card) => (
+      <article class="echo-card">
+        <p class="echo-card-kicker">{card.calls}</p>
+        <p class="echo-card-bill">{card.bill}</p>
+        <p class="echo-card-choice">{card.choice}</p>
+        <p class="echo-card-math">{card.math}</p>
+        <p class="echo-card-note">{card.highlight}</p>
+      </article>
+    ))}
+  </div>
+  <p class="note">Our calculation. Each answered call counts once. Call length does not add extra answered calls.</p>
+  <div class="tablewrap" tabindex="0">
+    <table class="compare paths echo-table">
+      <caption>Our calculation from veradial.com rates checked December 30, 2026. Each answered call counts once. Calling minutes are not used by Vera answering. Voice answering only.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Calls a month</th>
+          <th scope="col">Vera Lite</th>
+          <th scope="col">Vera Plus</th>
+          <th scope="col">Vera Business</th>
+        </tr>
+      </thead>
+      <tbody>
+        {VERADIAL_BILL_TABLE.map((row) => (
+          <tr>
+            <th scope="row">{row.calls}</th>
+            <td data-label="Vera Lite">{row.lite}</td>
+            <td data-label="Vera Plus">{row.plus}</td>
+            <td data-label="Vera Business">{row.business}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Same 50, 150, and 300 call counts as the <a href="/cost/">cost page</a>. Run your own volume on the <a href="/cost/calculator/">cost calculator</a>. VeraDial is not in that calculator yet. Confirm the live price on <a href={VERADIAL_SOURCES.pricing} rel="nofollow noopener">veradial.com/pricing</a>, checked December 30, 2026.</p>
+</section>
+
+<section class="echo-block" aria-labelledby="vera-compare">
+  <h3 id="vera-compare">VeraDial vs SkipCalls: two call-based bills</h3>
+  <p>{vsSkip}</p>
+  <div class="echo-models">
+    <article class="echo-model">
+      <h4>VeraDial</h4>
+      <p>Pays by the answered call. A call counts once when the caller speaks. Calling minutes are separate.</p>
+    </article>
+    <article class="echo-model">
+      <h4>SkipCalls</h4>
+      <p>Starter is $29.99 a month for up to 200 calls. PRO is $49.99 for up to 350 calls.</p>
+    </article>
+    <article class="echo-model">
+      <h4>AI-Receptionist.com</h4>
+      <p>Pays by the minute from $14 for 75 minutes, then $0.25 a minute. A starting price is not a monthly bill at 150 calls.</p>
+    </article>
+  </div>
+  <p>A starting price alone does not tell you which bill is lower. See <a href="/vendors/skipcalls/">SkipCalls pricing</a>, <a href="/vendors/ai-receptionist/">AI-Receptionist.com</a>, and <a href="/cost/billing-models/">how answering services bill</a>.</p>
+  <div class="tablewrap" tabindex="0">
+    <table class="compare paths echo-table">
+      <caption>Billing rules and starting prices from each company's own pricing page, checked December 30, 2026 for VeraDial. SkipCalls and AI-Receptionist.com figures are the ones already listed on this site. No winner.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Company</th>
+          <th scope="col">How it bills</th>
+          <th scope="col">Starting price</th>
+          <th scope="col">What is included</th>
+          <th scope="col">Extra usage</th>
+          <th scope="col">Number fee</th>
+          <th scope="col">Trial</th>
+        </tr>
+      </thead>
+      <tbody>
+        {VERADIAL_COMPARE.map((row) => (
+          <tr>
+            <th scope="row">{row.href ? <a href={row.href}>{row.name}</a> : row.name}</th>
+            <td data-label="How it bills">{row.bills}</td>
+            <td data-label="Starting price">{row.start}</td>
+            <td data-label="What is included">{row.included}</td>
+            <td data-label="Extra usage">{row.extra}</td>
+            <td data-label="Number fee">{row.number}</td>
+            <td data-label="Trial">{row.trial}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="echo-block" aria-labelledby="vera-trial">
+  <h3 id="vera-trial">Try Lite or Plus free for 7 days</h3>
+  <p>{trial}</p>
+  <p>Next step: open <a href={VERADIAL_SOURCES.pricing} rel="nofollow noopener">veradial.com/pricing</a>, checked December 30, 2026, and confirm the monthly price, the answered-call cap, and the calling-minute allowance before you start a trial.</p>
+</section>
+
+<style>
+  .echo-block { display: grid; gap: 12px; }
+  .echo-block h3 { margin: 0; font-size: 1.28rem; line-height: 1.25; }
+  .echo-block p { margin: 0; max-width: 68ch; }
+  .echo-watch {
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--pine);
+    border-radius: var(--radius);
+  }
+  .echo-watch-label {
+    margin: 0 0 6px;
+    color: var(--pine-deep);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .echo-watch p:last-child { margin: 0; }
+  .echo-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .echo-card {
+    padding: 16px 16px 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+  .echo-card-kicker {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 650;
+  }
+  .echo-card-bill {
+    margin: 6px 0 0;
+    color: var(--pine-deep);
+    font-size: 2rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .echo-card-choice { margin: 6px 0 0; font-weight: 650; }
+  .echo-card-math, .echo-card-note { margin: 6px 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+  .echo-models {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .echo-model {
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .echo-model h4 { margin: 0 0 8px; font-size: 1.05rem; }
+  .echo-model p { margin: 0; }
+  .compare.paths.echo-table { table-layout: auto; }
+  @media (min-width: 641px) {
+    .compare.paths.echo-table { min-width: 42rem; }
+  }
+  @media (max-width: 640px) {
+    .compare.paths.echo-table { min-width: 0; width: 100%; }
+    .tablewrap { overflow-x: visible; }
+  }
+  @media (max-width: 800px) {
+    .echo-cards, .echo-models { grid-template-columns: 1fr; }
+  }
+</style>
