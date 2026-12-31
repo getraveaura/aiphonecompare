@@ -855,19 +855,6 @@
         }
       ],
       "note": "A call counts once when the caller speaks. Calling minutes are a separate allowance."
-    },
-    "vantaweb": {
-      "basis": "Pay per use $0.41/min standard voice, each call rounded up to a whole minute; receptionist number $45/mo; setup $99 once",
-      "from": "$45/mo",
-      "plans": [
-        {
-          "name": "Receptionist number",
-          "price": "$45/mo",
-          "includes": "required for voice and texts",
-          "extra": "$0.41/min standard voice"
-        }
-      ],
-      "note": "Setup is $99 once. No plans or bundles."
     }
   }
 }

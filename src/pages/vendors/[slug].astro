@@ -30,7 +30,6 @@ import AirPaths from '../../components/AirPaths.astro';
 import CloudtalkBundles from '../../components/CloudtalkBundles.astro';
 import EchowinBill from '../../components/EchowinBill.astro';
 import VeradialBill from '../../components/VeradialBill.astro';
-import VantawebBill from '../../components/VantawebBill.astro';
 import AiReceptionistDetails from '../../components/AiReceptionistDetails.astro';
 import Faq from '../../components/Faq.astro';
 import {
@@ -74,17 +73,6 @@ import {
   VERADIAL_TITLE,
   VERADIAL_VERDICT,
 } from '../../lib/veradial.mjs';
-import {
-  VANTAWEB_ANSWERS,
-  VANTAWEB_ASK,
-  VANTAWEB_DESCRIPTION,
-  VANTAWEB_FAQS,
-  VANTAWEB_INTRO,
-  VANTAWEB_LEAD,
-  VANTAWEB_SLUG,
-  VANTAWEB_TITLE,
-  VANTAWEB_VERDICT,
-} from '../../lib/vantaweb.mjs';
 import {
   AI_RECEPTIONIST_ANSWERS,
   AI_RECEPTIONIST_DISAMBIGUATION,
@@ -143,13 +131,12 @@ const isAir = v.slug === RINGCENTRAL_SLUG;
 const isCloudtalk = v.slug === CLOUDTALK_SLUG;
 const isEchowin = v.slug === ECHOWIN_SLUG;
 const isVeradial = v.slug === VERADIAL_SLUG;
-const isVantaweb = v.slug === VANTAWEB_SLUG;
 const isAiCom = v.slug === AI_RECEPTIONIST_SLUG;
 const heading = isAiCom ? AI_RECEPTIONIST_H1 : v.name;
 // Hand-written, vendor-specific copy for the most-seen pages (see vendor-profiles.mjs).
-const profile = isAir || isCloudtalk || isEchowin || isVeradial || isVantaweb || isAiCom ? null : profileFor(v.slug);
-const summary = isAir ? RINGCENTRAL_LEAD : isCloudtalk ? CLOUDTALK_LEAD : isEchowin ? ECHOWIN_LEAD : isVeradial ? VERADIAL_LEAD : isVantaweb ? VANTAWEB_LEAD : isAiCom ? AI_RECEPTIONIST_LEAD : vendorSummary(v, priceLog.changes);
-const faqs = isAir ? RINGCENTRAL_FAQS : isCloudtalk ? CLOUDTALK_FAQS : isEchowin ? ECHOWIN_FAQS : isVeradial ? VERADIAL_FAQS : isVantaweb ? VANTAWEB_FAQS : isAiCom ? AI_RECEPTIONIST_FAQS : profile ? profile.faqs : vendorFaqs(v, priceLog.changes);
+const profile = isAir || isCloudtalk || isEchowin || isVeradial || isAiCom ? null : profileFor(v.slug);
+const summary = isAir ? RINGCENTRAL_LEAD : isCloudtalk ? CLOUDTALK_LEAD : isEchowin ? ECHOWIN_LEAD : isVeradial ? VERADIAL_LEAD : isAiCom ? AI_RECEPTIONIST_LEAD : vendorSummary(v, priceLog.changes);
+const faqs = isAir ? RINGCENTRAL_FAQS : isCloudtalk ? CLOUDTALK_FAQS : isEchowin ? ECHOWIN_FAQS : isVeradial ? VERADIAL_FAQS : isAiCom ? AI_RECEPTIONIST_FAQS : profile ? profile.faqs : vendorFaqs(v, priceLog.changes);
 const summarySources = sourceLinks(v.sources, 3);
 // Title and meta for these four pages lead with pricing. Dollar amounts appear
 // only when the same figure is already on this page and on the vendor's own
@@ -186,10 +173,6 @@ const seoCopy = {
   [VERADIAL_SLUG]: {
     title: VERADIAL_TITLE,
     description: VERADIAL_DESCRIPTION,
-  },
-  [VANTAWEB_SLUG]: {
-    title: VANTAWEB_TITLE,
-    description: VANTAWEB_DESCRIPTION,
   },
   [AI_RECEPTIONIST_SLUG]: {
     title: AI_RECEPTIONIST_TITLE,
@@ -285,7 +268,7 @@ const jsonld = {
       <h1 class="with-mark"><VendorMark slug={v.slug} name={heading} />{heading}</h1>
       {v.sponsored && <p><span class="badge">Sponsored</span></p>}
       {siteOffline(v) && <p class="offline-note" role="note"><span class="badge badge-warn">{offlineLabel(v)}</span> {v.site_status.note}</p>}
-      <PlainIntro text={isAir ? RINGCENTRAL_INTRO : isCloudtalk ? CLOUDTALK_INTRO : isEchowin ? ECHOWIN_INTRO : isVeradial ? VERADIAL_INTRO : isVantaweb ? VANTAWEB_INTRO : isAiCom ? AI_RECEPTIONIST_INTRO : profile ? profile.intro : `What ${v.name} costs, what it does and how it compares, taken from its own public pages.`} secondary={['/vendors/', 'Compare with others']} />
+      <PlainIntro text={isAir ? RINGCENTRAL_INTRO : isCloudtalk ? CLOUDTALK_INTRO : isEchowin ? ECHOWIN_INTRO : isVeradial ? VERADIAL_INTRO : isAiCom ? AI_RECEPTIONIST_INTRO : profile ? profile.intro : `What ${v.name} costs, what it does and how it compares, taken from its own public pages.`} secondary={['/vendors/', 'Compare with others']} />
       {isAiCom && <p class="note">{AI_RECEPTIONIST_DISAMBIGUATION}</p>}
       {profile ? (
         <div class="answer-box" data-answer-summary>
@@ -311,14 +294,6 @@ const jsonld = {
           <span class="answer-label">Quick verdict</span>
           <ul class="answer-points">
             {VERADIAL_VERDICT.map((line) => <li>{line}</li>)}
-          </ul>
-        </div>
-      )}
-      {isVantaweb && (
-        <div class="answer-box echo-verdict" data-quick-verdict>
-          <span class="answer-label">Quick verdict</span>
-          <ul class="answer-points">
-            {VANTAWEB_VERDICT.map((line) => <li>{line}</li>)}
           </ul>
         </div>
       )}
@@ -361,7 +336,6 @@ const jsonld = {
               {isCloudtalk && <p>{CLOUDTALK_ANSWERS.cost}</p>}
               {isEchowin && <p>{ECHOWIN_ANSWERS.cost}</p>}
               {isVeradial && <p>{VERADIAL_ANSWERS.cost}</p>}
-              {isVantaweb && <p>{VANTAWEB_ANSWERS.cost}</p>}
               {isAiCom && <p>{AI_RECEPTIONIST_ANSWERS.cost}</p>}
               <PricePlans vendor={v} meta />
             </section>
@@ -372,7 +346,6 @@ const jsonld = {
               {isAir && label.startsWith('HIPAA') && <p>How this site reads a privacy agreement is on <a href="/about/">about</a>. This is not a medical claim.</p>}
               {isEchowin && label.startsWith('HIPAA') && <p>How this site reads a privacy agreement is on <a href="/about/">about</a>. This is not a medical claim. Ask echowin about a BAA in writing.</p>}
               {isVeradial && label.startsWith('HIPAA') && <p>How this site reads a privacy agreement is on <a href="/about/">about</a>. This is not a medical claim. Ask VeraDial about a BAA in writing.</p>}
-              {isVantaweb && label.startsWith('HIPAA') && <p>How this site reads a privacy agreement is on <a href="/about/">about</a>. This is not a medical claim. Ask VantaWeb about a BAA in writing.</p>}
               {isAiCom && label.startsWith('HIPAA') && <p>{AI_RECEPTIONIST_ANSWERS.baa}</p>}
             </section>
           ))}
@@ -381,7 +354,6 @@ const jsonld = {
         {isCloudtalk && <CloudtalkBundles />}
         {isEchowin && <EchowinBill />}
         {isVeradial && <VeradialBill />}
-        {isVantaweb && <VantawebBill />}
         {isAiCom && <AiReceptionistDetails />}
         <dl class="record">
           {details.map(([label, val]) => (
@@ -423,12 +395,6 @@ const jsonld = {
           <p>
             Compare call-based billing on <a href="/vendors/skipcalls/">SkipCalls</a> and minute billing on <a href="/vendors/ai-receptionist/">AI-Receptionist.com</a>.
             See also <a href="/cost/">cost and pricing</a>, <a href="/best/under-50/">cheapest under $50 a month</a>, <a href="/best/under-100/">AI receptionists under $100</a>, <a href="/best/ai-phone-receptionists/">best AI phone receptionists</a>, <a href="/price-index/">the price index</a>, <a href="/small-business/">small business</a>, and <a href="/vendors/">all vendors</a>.
-          </p>
-        )}
-        {isVantaweb && (
-          <p>
-            Compare minute billing on <a href="/vendors/ai-receptionist/">AI-Receptionist.com</a>.
-            See also <a href="/industries/auto-repair/">auto repair shops</a>, <a href="/cost/">cost and pricing</a>, <a href="/best/under-50/">cheapest under $50 a month</a>, <a href="/best/ai-phone-receptionists/">best AI phone receptionists</a>, <a href="/price-index/">the price index</a>, and <a href="/vendors/">all vendors</a>.
           </p>
         )}
         {isAiCom && (
@@ -505,13 +471,6 @@ const jsonld = {
             <h2 id="vera-ask" class="section-title">Two more questions for VeraDial</h2>
             <p>These are questions to ask. They are not claims about a vendor.</p>
             <ol class="questions">{VERADIAL_ASK.map((q) => <li>{q}</li>)}</ol>
-          </section>
-        )}
-        {isVantaweb && (
-          <section aria-labelledby="vanta-ask">
-            <h2 id="vanta-ask" class="section-title">Two more questions for VantaWeb</h2>
-            <p>These are questions to ask. They are not claims about a vendor.</p>
-            <ol class="questions">{VANTAWEB_ASK.map((q) => <li>{q}</li>)}</ol>
           </section>
         )}
       </>
